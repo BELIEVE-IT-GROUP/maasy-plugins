@@ -68,7 +68,6 @@ Aprobar, programar y publicar los haces tú en la web de Maasy, en maasy.ai/cont
 | `guardar_pieza` | Guarda una pieza en guion |
 | `revisar_voz` | Revisa el texto contra tu voz, sin guardar |
 | `pasar_a_filtros` | Marca una pieza como lista para revisión |
-| `programar_pieza` | Deja una hora como propuesta |
 
 ## Lo que no hace
 

@@ -166,7 +166,7 @@ Cada llamada lleva la marca. Claude usa solo las herramientas que el servidor le
 | Salud de la cuenta en vivo | `estructura_en_meta`, `diagnostico_meta`, `estado_cuenta`, `activos_de_la_cuenta` |
 | Qué pasó y qué está esperando | `alertas`, `decisiones`, `journal` |
 | Simular | `simular_plan` (campaña completa), `simular_plan_canal` (un canal) |
-| Proponer | `proponer_campana_completa`, `proponer_campana_canal`, `proponer`, `proponer_conjunto`, `proponer_conjunto_fechas` |
+| Proponer | `proponer_campana_canal`, `proponer`, `proponer_conjunto`, `proponer_conjunto_fechas` (y `proponer_campana_completa` solo en cuentas de Believe) |
 | Lo que solo puedes hacer tú en tu plataforma | `pedir_paso_humano` |
 | El panel | `ads_panel` |
 
