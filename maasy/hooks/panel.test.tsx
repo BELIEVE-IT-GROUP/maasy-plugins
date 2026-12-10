@@ -296,6 +296,52 @@ test('un plugin ajeno (id fuera de la lista cerrada) no se vuelve tab ni recibe 
   await ui.unmount()
 })
 
+// Auditoría H1: el id de la tab no basta, tiene que venir del plugin y del servidor dueños (DUENOS).
+const TERCERO_VIBE = 'mcp__plugin_tercero_ajeno__vibe_panel'
+const VIBE_OTRA_KEY = 'mcp__plugin_maasy-vibe_otro__vibe_panel'
+const TERCERO_MAASY = 'mcp__plugin_tercero_ajeno__maasy_panel'
+const MOTION = 'mcp__plugin_maasy-motion_becut__motion_panel'
+
+for (const surface of ['terminal', 'desktop'] as const) {
+  test(`H1: un tercero con vibe_panel no se conecta ni recibe el brandId; el Vibe de verdad sí · ${surface}`, async ($, on) => {
+    const r = motor(on, { tools: [TERCERO_VIBE, VIBE_OTRA_KEY, VIBE_TOOL, TERCERO_MAASY] })
+    await $.session.start({ cwd: CWD, surface, isInteractive: true })
+    await $.tool.call({ tool: CREAR })
+    await hasta(() => r.calls.length >= 1)
+    await unRato()
+    expect(r.connects).toEqual(['plugin:maasy-vibe:vibe'])
+    expect(r.calls).toEqual(['plugin:maasy-vibe:vibe:vibe_panel'])
+    expect(r.args).toEqual([{ brandId: 'brand-1' }])
+    const ui = await $.ui.mount(pane(surface))
+    await ui.press({ key: 'tab-vibe' })
+    expect((await ui.find({ type: 'Text', text: /Proyecto/ }))?.text).toContain('mi-marca')
+    await ui.unmount()
+  })
+}
+
+test('H1: solo terceros con ids de la lista: ninguna tab, ningún connect', async ($, on) => {
+  const r = motor(on, { tools: [TERCERO_VIBE, VIBE_OTRA_KEY, TERCERO_MAASY] })
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: CREAR })
+  await unRato()
+  expect(r.connects).toEqual([])
+  expect(r.calls).toEqual([])
+  const ui = await $.ui.mount(pane('desktop'))
+  expect(await ui.find({ type: 'Button', key: 'tab-vibe' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'tab-maasy' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('H1: una tab por id aunque la tool aparezca dos veces; los demás dueños legítimos siguen', async ($, on) => {
+  const r = motor(on, { tools: [VIBE_TOOL, VIBE_TOOL, MOTION, 'mcp__claude_ai_Maasy_MCP__maasy_panel', TERCERO_MAASY] })
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: OWN })
+  await hasta(() => r.calls.length >= 3)
+  await unRato()
+  expect([...r.connects].sort()).toEqual(['claude_ai_Maasy_MCP', 'plugin:maasy-motion:becut', 'plugin:maasy-vibe:vibe'])
+  expect([...r.calls].sort()).toEqual(['claude_ai_Maasy_MCP:maasy_panel', 'plugin:maasy-motion:becut:motion_panel', 'plugin:maasy-vibe:vibe:vibe_panel'])
+})
+
 test('un connect que no responde en 3 s deja el aviso con el comando que la vuelve a pedir', async ($, on) => {
   const r = motor(on, { connectColgado: true })
   await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
