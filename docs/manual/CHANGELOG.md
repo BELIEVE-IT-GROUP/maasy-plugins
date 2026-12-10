@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.3 (2026-12-10)
+
+- **Ads** también se usa en `vibe.maasy.ai`: conectar una cuenta publicitaria y aprobar o rechazar las tarjetas es en `vibe.maasy.ai/control/ads`. Con eso, todo lo que haces tú en Feed, Reply, Games y Ads queda en `vibe.maasy.ai`. El manual decía `maasy.ai/control/ads` (capítulos 7 y 15).
+- Describe `maasy-ads` 0.2.1, que manda a la misma dirección en sus comandos y en su skill.
+
 ## 1.4.2 (2026-12-10)
 
 - **Llaves, Feed y Reply**: conectar Instagram, aprobar y programar las piezas de la semana y activar los borradores de Reply es en `vibe.maasy.ai/control/llaves`, `/control/feed` y `/control/reply`, los enlaces que devuelven los servidores de Feed y Reply. El manual decía `maasy.ai/control/...` (capítulos 7, 12 y 13).

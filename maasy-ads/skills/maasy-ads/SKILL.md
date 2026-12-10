@@ -22,7 +22,7 @@ Cada llamada lleva `marca` (el slug que devuelve `marcas`).
 | Salud en vivo de la cuenta | `estructura_en_meta`, `diagnostico_meta`, `estado_cuenta`, `activos_de_la_cuenta` |
 | Qué pasó y qué espera | `alertas`, `decisiones`, `journal` |
 
-- Si `marcas` devuelve la lista vacía, no es un error. Di: "Todavía no tienes cuentas publicitarias conectadas. Conéctalas en https://maasy.ai/control/ads y vuelve aquí", y no sigas con lecturas ni planes.
+- Si `marcas` devuelve la lista vacía, no es un error. Di: "Todavía no tienes cuentas publicitarias conectadas. Conéctalas en https://vibe.maasy.ai/control/ads y vuelve aquí", y no sigas con lecturas ni planes.
 - Las cifras se citan como vienen de las tools. No las calcules ni sumes monedas distintas.
 - Si una tool no aparece o no responde, dilo. No rellenes con supuestos.
 
@@ -48,7 +48,7 @@ Una propuesta crea una **tarjeta**. No toca la plataforma publicitaria.
 
 ## Aprobar y aplicar
 
-Lo hace la persona en la web. Las cuentas propias de Maasy aprueban en `/claude/ads` (próximamente); las marcas que opera Believe, en el panel de BeAds. Aprobar usa el permiso de control `ads:control`, que es interno y solo tiene la web. El plugin pide únicamente `ads:read` y `ads:propose`. Nunca digas que algo está activo o publicado sin verlo en una lectura.
+Lo hace la persona en la web. Las cuentas propias de Maasy aprueban en `https://vibe.maasy.ai/control/ads` (próximamente); las marcas que opera Believe, en el panel de BeAds. Aprobar usa el permiso de control `ads:control`, que es interno y solo tiene la web. El plugin pide únicamente `ads:read` y `ads:propose`. Nunca digas que algo está activo o publicado sin verlo en una lectura.
 
 ## Panel
 
@@ -56,4 +56,4 @@ Lo hace la persona en la web. Las cuentas propias de Maasy aprueban en `/claude/
 
 ## Conectar cuentas
 
-Las cuentas publicitarias se conectan en la web: https://maasy.ai/control/ads. Desde aquí no conectes nada ni pidas llaves o tokens.
+Las cuentas publicitarias se conectan en la web: https://vibe.maasy.ai/control/ads. Desde aquí no conectes nada ni pidas llaves o tokens.

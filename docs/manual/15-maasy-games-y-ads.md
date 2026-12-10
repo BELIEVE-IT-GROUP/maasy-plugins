@@ -68,7 +68,7 @@ La pestaña **Games** del panel de `maasy` muestra los juegos de tu marca. La ap
 
 `maasy-ads` conecta tu Claude con BeAds, el sistema que opera la pauta. Claude lee tus cuentas publicitarias, simula un plan contra el mandato que fijaste y propone los cambios como tarjetas. Nada toca la plataforma publicitaria hasta que tú apruebas la tarjeta en la web de Maasy.
 
-> Disponible en la tienda (versión 0.2.0).
+> Disponible en la tienda (versión 0.2.1).
 
 ### Para qué sirve
 
@@ -86,7 +86,7 @@ La pestaña **Games** del panel de `maasy` muestra los juegos de tu marca. La ap
       <div class="vx-node">Claude lee<small>Métricas, alertas y tu mandato</small></div>
       <div class="vx-node">Claude simula<small>El plan contra tus reglas. No escribe nada</small></div>
       <div class="vx-node">Claude propone<small>Queda una tarjeta, no un cambio</small></div>
-      <div class="vx-node vx-key">Tú apruebas<small>En maasy.ai/control/ads</small></div>
+      <div class="vx-node vx-key">Tú apruebas<small>En vibe.maasy.ai/control/ads</small></div>
     </div>
   </div>
   <figcaption>Claude lee, simula y propone. Nada llega a la plataforma sin que una persona apruebe la tarjeta en la web de Maasy.</figcaption>
@@ -109,7 +109,7 @@ El plugin pide solo dos permisos: leer (`ads:read`) y proponer (`ads:propose`). 
 
 ### Conectar tu cuenta publicitaria
 
-Se hace en la web de Maasy, en **maasy.ai/control/ads**, y no en Claude. Claude no conecta cuentas ni te pide llaves.
+Se hace en la web de Maasy, en **vibe.maasy.ai/control/ads**, y no en Claude. Claude no conecta cuentas ni te pide llaves.
 
 1. En **Conectar cuenta** eliges la plataforma: Google Ads, TikTok Ads o LinkedIn Ads. Se conecta por Zernio, a nombre de Maasy. El gasto lo cobra la plataforma a tu medio de pago.
 2. Al volver, eliges qué cuenta publicitaria usa tu marca con **Usar esta cuenta**.
@@ -128,14 +128,14 @@ Meta todavía no aparece entre los botones de conexión.
 | `/maasy-ads:proponer [cambio]` | Crea una tarjeta para que la apruebes, solo con tu sí explícito |
 | `/maasy-ads:tarjetas [marca]` | Lista las tarjetas que esperan tu decisión |
 
-Ninguno aprueba ni enciende nada: eso lo haces tú en maasy.ai/control/ads.
+Ninguno aprueba ni enciende nada: eso lo haces tú en vibe.maasy.ai/control/ads.
 
 También puedes pedirlo con tus palabras, por ejemplo "revisa mi pauta" o "arma un plan de campaña": la skill de Ads se activa sola. Si escribes la marca o el pedido en el comando, Claude no te lo vuelve a preguntar.
 
 ### Paso a paso
 
 1. **Sesión.** Claude consulta tus marcas en BeAds. Si no estás conectado, inicia el ingreso y te pide terminar en el navegador. Si no ofrece esa opción, escribe `/mcp`, elige ads, pulsa **Authenticate** y vuelve a escribir `/maasy-ads:start`. Sin sesión no sigue.
-2. **Marca.** Si tienes varias, te pregunta cuál. Si no tienes ninguna, te lo dice y se detiene: todavía no hay cuentas publicitarias conectadas, y te manda a maasy.ai/control/ads.
+2. **Marca.** Si tienes varias, te pregunta cuál. Si no tienes ninguna, te lo dice y se detiene: todavía no hay cuentas publicitarias conectadas, y te manda a vibe.maasy.ai/control/ads.
 3. **Revisión.** Lee el mandato, las métricas, las alertas, las decisiones y el calendario. Te resume en pocas líneas y te pregunta qué quieres hacer.
 4. **Simular.** Antes de armar un plan lee tu mandato y tu calendario, y pide a Maasy el contexto de la marca: ADN, design.md y lo que funcionó antes. Escribe el plan con el texto en el idioma de salida de tu marca, aunque conversen en otro, y lo simula contra tus reglas. Simular no escribe nada.
 5. **Proponer.** Te muestra el plan simulado y espera tu sí explícito. Con tu sí crea la tarjeta. Al terminar te dice que quedó propuesta, no aplicada, y te da el enlace.
@@ -192,9 +192,9 @@ Cada llamada lleva la marca. Claude usa solo las herramientas que el servidor le
 
 **¿Puede Claude gastar mi presupuesto?** No. Claude propone y tú apruebas. Un cambio solo llega a la plataforma cuando apruebas su tarjeta en la web de Maasy.
 
-**¿Dónde apruebo?** En maasy.ai/control/ads, en **Tarjetas pendientes**. Si la sección te dice que las tarjetas se aprueban ahí pronto, esa parte todavía no está activa para tu cuenta: pídele a Claude que te las muestre en el chat.
+**¿Dónde apruebo?** En vibe.maasy.ai/control/ads, en **Tarjetas pendientes**. Si la sección te dice que las tarjetas se aprueban ahí pronto, esa parte todavía no está activa para tu cuenta: pídele a Claude que te las muestre en el chat.
 
-**Claude dice que no tengo cuentas publicitarias.** Todavía no hay ninguna conectada a tu marca. Conéctala en maasy.ai/control/ads y vuelve a escribir `/maasy-ads:start`.
+**Claude dice que no tengo cuentas publicitarias.** Todavía no hay ninguna conectada a tu marca. Conéctala en vibe.maasy.ai/control/ads y vuelve a escribir `/maasy-ads:start`.
 
 **Conecté la cuenta y Claude no propone nada.** Falta firmar el mandato. Mientras tanto, BeAds no la lee ni propone cambios.
 
