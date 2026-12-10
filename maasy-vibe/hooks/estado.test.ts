@@ -1,4 +1,4 @@
-// Regresión de la auditoría 2026-12-09 (H01, H02, H03) sobre la lógica pura del panel.
+// Regresión de la lógica pura del panel: checklist (H01), login (H02) y tools propias (H03).
 // Corre con: claude plugin test maasy-vibe
 import { expect, test } from 'claude-code/testing'
 import { accionDeTool, leerProyecto, siguientePaso, type Checklist, type Estado } from './estado.ts'
@@ -8,7 +8,7 @@ const ok = (id: string) => ({ id, grupo: 'web' as const, titulo: id, estado: 'ok
 const validado: Checklist = { url: URL, lista: true, items: [ok('https'), ok('meta')] }
 const estado = (checklist: Checklist | null): Estado => ({
   sesion: { sesion: true },
-  proyecto: { nombre: 'mi-app', publishId: 'mi-app', url: URL, modo: null, que: null, dominios: 1, tieneLogin: false },
+  proyecto: { nombre: 'mi-app', publishId: 'mi-app', url: URL, modo: null, que: null, dominios: 1, login: null },
   checklist,
   cambios: false
 })
@@ -27,16 +27,22 @@ test('H01: con el checklist validado de esta publicación sí está lista', () =
 
 test('H02: el template sin modificar (Supabase de serie) no cuenta como login', () => {
   const template = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2.45.0', react: '^19' } })
-  expect(leerProyecto(template, null, '/tmp/app')?.tieneLogin).toBe(false)
+  expect(leerProyecto(template, null, '/tmp/app')?.login).toBe(null)
   const appwrite = JSON.stringify({ name: 'app', dependencies: { appwrite: '^16' } })
-  expect(leerProyecto(appwrite, null, '/tmp/app')?.tieneLogin).toBe(false)
+  expect(leerProyecto(appwrite, null, '/tmp/app')?.login).toBe(null)
 })
 
-test('H02: una librería de autenticación sí cuenta como login', () => {
+test('H02: una librería de autenticación es solo un SDK detectado, no un login hecho', () => {
   for (const dep of ['@supabase/ssr', 'better-auth', '@clerk/nextjs', 'next-auth', '@auth/core']) {
     const pkg = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2', [dep]: '*' } })
-    expect(leerProyecto(pkg, null, '/tmp/app')?.tieneLogin).toBe(true)
+    expect(leerProyecto(pkg, null, '/tmp/app')?.login).toBe('sdk')
   }
+})
+
+test('H02: los helpers de login del template cuentan como login hecho', () => {
+  const pkg = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2' } })
+  const supabaseTs = 'export async function signIn(email: string, password: string) {}\n'
+  expect(leerProyecto(pkg, null, '/tmp/app', supabaseTs)?.login).toBe('template')
 })
 
 test('H03: solo las tools de este plugin son nuestras', () => {

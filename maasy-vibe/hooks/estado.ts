@@ -38,8 +38,15 @@ export interface Proyecto {
   /** Qué se construye (`que` de /maasy-vibe:start), si quedó guardado. */
   que: string | null
   dominios: number
-  tieneLogin: boolean
+  /**
+   * Qué se sabe del login (R02), nunca si es seguro: 'template' hay helpers de login en el código (los del template,
+   * src/lib/supabase.ts); 'sdk' solo una librería de autenticación en package.json, sin saber si hay login hecho;
+   * null nada de eso.
+   */
+  login: Login
 }
+
+export type Login = 'template' | 'sdk' | null
 
 export interface ItemCheck {
   id: string
@@ -62,6 +69,8 @@ export interface Estado {
   checklist: Checklist | null
   /** Hubo ediciones desde la última publicación. */
   cambios: boolean
+  /** Lo que corre ahora desde el panel: mientras se comprueba, ningún checklist vale todavía (R01). */
+  ocupado?: 'publicar' | 'check' | null
 }
 
 export type Accion = { tipo: 'prompt'; texto: string } | { tipo: 'link'; href: string } | { tipo: 'checklist' }
@@ -85,10 +94,12 @@ const MODOS: Record<string, string> = {
 
 export const modoLegible = (m: string | null): string => (m ? (MODOS[m] ?? m) : 'sin modo guardado')
 
-// ponytail: "tiene login" mira solo las dependencias; un login escrito a mano sin SDK no se ve.
-// Solo librerías que existen para autenticar (H02): los SDK generales (supabase-js, appwrite, firebase) no cuentan,
-// porque el template trae supabase-js de serie y eso no es login. Esto sugiere, no certifica: la seguridad real
-// (rutas privadas, RLS) no se ve desde package.json.
+// R02 · El login se mira en dos niveles y ninguno certifica seguridad (rutas privadas, RLS no se ven desde aquí):
+// - implementado ('template'): src/lib/supabase.ts exporta los helpers de login del template (template/AUTH.md).
+// - SDK ('sdk'): una librería que existe para autenticar. Los SDK generales (supabase-js, appwrite, firebase) no
+//   cuentan, porque el template trae supabase-js de serie y eso no es login (H02). Un SDK solo no prueba que haya login.
+// ponytail: un login escrito a mano sin SDK ni los helpers del template no se ve.
+const HELPERS_LOGIN = /export\s+(?:async\s+)?function\s+(?:signIn|signUp|signInWithGoogle)\b/
 const LOGIN_DEPS = /^(@supabase\/ssr|@supabase\/auth-.+|better-auth|@clerk\/.+|next-auth|@auth\/.+)$/
 // Lo que se construye que pide cuentas de usuario (ids de la pregunta "que" de /maasy-vibe:start).
 const QUE_CON_LOGIN = new Set(['plataforma', 'dashboard'])
@@ -115,8 +126,11 @@ export const MARCA_TEMPLATE = '<!-- believable:reglas:inicio'
 export const esProyectoBelievable = (projectJson: string | null, claudeMd: string | null): boolean =>
   projectJson !== null || (claudeMd ?? '').includes(MARCA_TEMPLATE)
 
-/** El proyecto de la carpeta, de su package.json y .believable/project.json. Sin package.json no hay proyecto. */
-export function leerProyecto(packageJson: string | null, projectJson: string | null, carpeta: string): Proyecto | null {
+/**
+ * El proyecto de la carpeta, de su package.json, .believable/project.json y src/lib/supabase.ts (los helpers de login
+ * del template, si se copiaron). Sin package.json no hay proyecto.
+ */
+export function leerProyecto(packageJson: string | null, projectJson: string | null, carpeta: string, supabaseTs: string | null = null): Proyecto | null {
   const pkg = objeto(packageJson)
   if (!pkg) return null
   const p = objeto(projectJson) ?? {}
@@ -130,7 +144,7 @@ export function leerProyecto(packageJson: string | null, projectJson: string | n
     modo: texto(p.modo),
     que: texto(p.que),
     dominios: Array.isArray(p.domains) ? p.domains.length : 0,
-    tieneLogin: deps.some((d) => LOGIN_DEPS.test(d))
+    login: HELPERS_LOGIN.test(supabaseTs ?? '') ? 'template' : deps.some((d) => LOGIN_DEPS.test(d)) ? 'sdk' : null
   }
 }
 
@@ -213,18 +227,30 @@ export function siguientePaso(e: Estado): Paso {
   if (e.sesion && !e.sesion.sesion) return { id: 'entrar', titulo: 'Entra a tu cuenta de Believable', boton: 'Entrar', accion: { tipo: 'prompt', texto: '/maasy-vibe:login' } }
   const p = e.proyecto
   if (!p) return { id: 'empezar', titulo: 'Sin app en esta carpeta', boton: 'Empezar', accion: { tipo: 'prompt', texto: '/maasy-vibe:start' } }
+  if (e.ocupado === 'publicar') return { id: 'publicar', titulo: 'Publicando…', boton: null, accion: null }
   if (!p.publishId) return { id: 'publicar', titulo: 'Publica tu app', boton: 'Publicar', accion: { tipo: 'prompt', texto: '/maasy-vibe:publish' } }
   if (e.cambios) return { id: 'publicar', titulo: 'Hay cambios sin publicar', boton: 'Publicar', accion: { tipo: 'prompt', texto: '/maasy-vibe:publish' } }
-  if (p.que && QUE_CON_LOGIN.has(p.que) && !p.tieneLogin)
+  const privada = !!p.que && QUE_CON_LOGIN.has(p.que)
+  if (privada && !p.login)
     return { id: 'login', titulo: 'Agrega login', boton: 'Pedirlo', accion: { tipo: 'prompt', texto: 'Agrega login a esta app: que las personas puedan crear su cuenta, entrar y salir.' } }
   // H01: solo vale el checklist de esta publicación (vibe_check revisa la URL del publishId salvo que le pasen otra),
   // y la app está lista solo si ese checklist dice `lista`. Sin checklist, o con uno de otra URL, falta comprobarla.
+  // R01: mientras corre una comprobación el checklist anterior ya no vale (el panel lo borra) y la respuesta llega luego.
+  if (e.ocupado === 'check') return { id: 'checklist', titulo: 'Comprobando el checklist…', boton: 'Ver', accion: { tipo: 'checklist' } }
   const sinBarra = (u: string): string => u.replace(/\/+$/, '')
   const c = e.checklist && p.url && sinBarra(e.checklist.url) === sinBarra(p.url) ? e.checklist : null
   const f = faltan(c)
   if (f.length) return { id: 'checklist', titulo: `Faltan ${f.length} del checklist`, boton: 'Ver', accion: { tipo: 'checklist' } }
   if (!c?.lista) return { id: 'checklist', titulo: 'Falta comprobar el checklist', boton: 'Ver', accion: { tipo: 'checklist' } }
   if (p.dominios === 0) return { id: 'dominio', titulo: 'Conecta tu dominio', boton: 'Dominios', accion: { tipo: 'link', href: `${CONTROL_PLANE}/p/${p.publishId}/dominios` } }
+  // R02: una librería de auth en package.json no prueba que haya login; una app privada no se da por lista con eso.
+  if (privada && p.login === 'sdk')
+    return {
+      id: 'login',
+      titulo: 'Comprueba el login',
+      boton: 'Pedirlo',
+      accion: { tipo: 'prompt', texto: 'Revisa el login de esta app: que las personas puedan crear su cuenta, entrar y salir, y que las páginas privadas pidan sesión. Si falta algo, agrégalo.' }
+    }
   return { id: 'listo', titulo: 'Tu app está lista', boton: null, accion: null }
 }
 

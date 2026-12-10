@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Puerta de calidad de maasy-plugins (auditoría 2026-12-09: H07 de este repo y H6 de la de canvas). CI la corre en
-# cada PR, paso por paso, y en local se corre igual:
+# Puerta de calidad de maasy-plugins. CI la corre en cada PR, paso por paso, y en local se corre igual:
 #   scripts/ci/check.sh                 todos los pasos
 #   scripts/ci/check.sh lens shellcheck solo esos
 # Pasos: manifiestos, paneles, lens, manual, shellcheck, vibe. Ninguno usa red ni secretos.

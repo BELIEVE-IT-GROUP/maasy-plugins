@@ -1,4 +1,4 @@
-# Puerta de calidad de los plugins (auditoría 2026-12-09: H06 y H07 de este repo, H6 y H7 de la de canvas).
+# Puerta de calidad de los plugins: manifiestos, paneles, manual, scripts y el origen de maasy-vibe.
 # Cada paso es scripts/ci/check.sh <paso>: lo mismo se corre en local con scripts/ci/check.sh.
 name: Calidad
 
@@ -59,20 +59,29 @@ jobs:
       - name: Maasy Lens (instalación transaccional)
         run: scripts/ci/check.sh lens
 
-  # Reconstruye el bundle de maasy-vibe en el commit de believable que declara y compara los bytes. believable es
-  # privado: corre solo si el repo tiene el secreto BELIEVABLE_READ_TOKEN (lectura de believable). Hoy no existe y
-  # este job se salta; agregarlo es una decisión aparte, ver el PR que creó este workflow.
+  # Reconstruye maasy-vibe en el commit de believable que declara su sello (<base>+<commit>) y compara el bundle y cada
+  # archivo de build.json. believable es privado: se clona con BELIEVABLE_DEPLOY_KEY, una deploy key SSH de solo
+  # lectura. En push a main, a mano y en PR del propio repo, sin la llave el job falla; solo un PR desde un fork (que no
+  # recibe secretos) lo salta con un aviso.
   vibe-fuente:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      TOKEN: ${{ secrets.BELIEVABLE_READ_TOKEN }}
+      LLAVE: ${{ secrets.BELIEVABLE_DEPLOY_KEY }}
+      EVENTO: ${{ github.event_name }}
+      ORIGEN_PR: ${{ github.event.pull_request.head.repo.full_name }}
+      REPO: ${{ github.repository }}
     steps:
-      - name: ¿Hay acceso a believable?
+      - name: ¿Hay llave de believable?
         id: acceso
         run: |
-          if [ -n "$TOKEN" ]; then echo "si=1" >> "$GITHUB_OUTPUT"
-          else echo "::notice::Sin BELIEVABLE_READ_TOKEN: no se reconstruye el bundle de maasy-vibe contra believable."; fi
+          if [ -n "$LLAVE" ]; then echo "si=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$EVENTO" = pull_request ] && [ "$ORIGEN_PR" != "$REPO" ]; then
+            echo "::warning::PR desde un fork ($ORIGEN_PR): sin BELIEVABLE_DEPLOY_KEY no se reconstruye maasy-vibe contra believable."
+            exit 0
+          fi
+          echo "::error::Falta el secreto BELIEVABLE_DEPLOY_KEY: no se puede reconstruir maasy-vibe contra believable."
+          exit 1
       - uses: actions/checkout@v4
         if: steps.acceso.outputs.si
       - id: commit
@@ -82,7 +91,8 @@ jobs:
         if: steps.acceso.outputs.si
         with:
           repository: BELIEVE-IT-GROUP/believable
-          token: ${{ secrets.BELIEVABLE_READ_TOKEN }}
+          ssh-key: ${{ secrets.BELIEVABLE_DEPLOY_KEY }}
+          persist-credentials: false
           path: believable
           fetch-depth: 0
       # El commit va corto (8 caracteres), como lo estampa believable: se resuelve con la historia completa.
@@ -96,5 +106,6 @@ jobs:
       - if: steps.acceso.outputs.si
         run: npm ci --ignore-scripts
         working-directory: believable
-      - if: steps.acceso.outputs.si
+      - name: Reconstruir maasy-vibe y comparar con build.json
+        if: steps.acceso.outputs.si
         run: BELIEVABLE_DIR=believable node scripts/ci/vibe-bundle.mjs

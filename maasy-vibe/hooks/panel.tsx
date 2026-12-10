@@ -41,8 +41,8 @@ const FONDO = '#161f36'
 // Lo que cambia la app en disco: después de esto el sitio publicado queda atrás.
 const EDITAN = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
 
-const INICIAL: Panel = { sesion: null, proyecto: null, checklist: null, cambios: false, ocupado: null, confirmar: false, mensaje: null }
-const panel = atom({ plugin: 'maasy-vibe', key: 'panel' } as const, INICIAL, { shape: 'panel-1' })
+const INICIAL: Panel = { sesion: null, proyecto: null, checklist: null, cambios: false, ocupado: null, confirmar: false, mensaje: null, solicitud: 0 }
+const panel = atom({ plugin: 'maasy-vibe', key: 'panel' } as const, INICIAL, { shape: 'panel-2' })
 const franjaOculta = atom({ plugin: 'maasy-vibe', key: 'franjaOculta' } as const, false)
 const otroTema = atom({ plugin: 'maasy-vibe', key: 'otroTema' } as const, false)
 // La carpeta es un proyecto de Believable: solo entonces hay tema, paneles al abrir y franja.
@@ -71,6 +71,13 @@ export const LOOK: ThemeSetArgs = { colors: theme }
 
 const cambiar = ($: Engine, f: (p: Panel) => Partial<Panel>) => update($, panel, (p) => ({ ...p, ...f(p) }))
 
+/**
+ * R01 · Lo que deja de valer al publicar, al empezar otra comprobación o al cambiar de publicación: el checklist y la
+ * comprobación en curso, cuya respuesta ya no se aplica (sube `solicitud`). Una republicación conserva la URL, así que
+ * la URL sola no distingue el checklist de un build del de otro.
+ */
+const invalidar = (p: Panel): Partial<Panel> => ({ checklist: null, solicitud: p.solicitud + 1, ocupado: p.ocupado === 'check' ? null : p.ocupado })
+
 const textoDe = (r: McpToolResult): string =>
   r.content
     .map((b) => (b.type === 'text' && 'text' in b ? String(b.text) : ''))
@@ -88,10 +95,12 @@ async function llamar($: Engine, tool: string, args?: Record<string, unknown>): 
 async function refrescarProyecto($: Engine): Promise<boolean> {
   const cwd = await $.session.cwd()
   const leer = (f: string): Promise<string | null> => $.fs.read(`${cwd}/${f}`).then((t: unknown) => (typeof t === 'string' ? t : null), () => null)
-  const [pkg, proj, claudeMd] = await Promise.all([leer('package.json'), leer('.believable/project.json'), leer('CLAUDE.md')])
-  const proyecto = leerProyecto(pkg, proj, cwd)
+  const archivos = ['package.json', '.believable/project.json', 'CLAUDE.md', 'src/lib/supabase.ts'].map(leer)
+  const [pkg, proj, claudeMd, supabaseTs] = await Promise.all(archivos)
+  const proyecto = leerProyecto(pkg, proj, cwd, supabaseTs)
   const es = esProyectoBelievable(proj, claudeMd)
-  await cambiar($, (p) => ({ proyecto, checklist: proyecto?.publishId ? p.checklist : null }))
+  // Otra publicación (u otro proyecto): el checklist y la comprobación en curso eran de la anterior.
+  await cambiar($, (p) => (proyecto?.publishId && proyecto.publishId === p.proyecto?.publishId ? { proyecto } : { proyecto, ...invalidar(p) }))
   if (es !== (await read($, activo))) await update($, activo, () => es)
   return es
 }
@@ -113,30 +122,39 @@ async function refrescarSesion($: Engine): Promise<void> {
 }
 
 async function correrCheck($: Engine): Promise<void> {
-  const p = await read($, panel)
-  if (!p.proyecto?.publishId || p.ocupado) return
-  await cambiar($, () => ({ ocupado: 'check' }))
+  // R01: empezar invalida el checklist anterior (y otra comprobación en curso) y deja el panel en "comprobando". La
+  // respuesta se aplica solo si sigue siendo la última solicitud para la misma publicación; si no, se descarta.
+  const pedido = { solicitud: 0, publishId: '' }
+  await cambiar($, (p) => {
+    if (!p.proyecto?.publishId || p.ocupado === 'publicar') return {}
+    const nuevo = invalidar(p)
+    pedido.solicitud = nuevo.solicitud ?? 0
+    pedido.publishId = p.proyecto.publishId
+    return { ...nuevo, ocupado: 'check', mensaje: null }
+  })
+  if (!pedido.publishId) return
+  let resultado: Partial<Panel>
   try {
     const r = await llamar($, 'vibe_check', { path: await $.session.cwd() })
     const checklist = r && !r.isError ? checklistDeResultado(r) : null
-    // Si la revisión falla, el checklist anterior deja de valer: con él la franja diría que la app está lista (H01).
-    await cambiar($, () => (checklist ? { checklist, mensaje: null } : { checklist: null, mensaje: r ? mensajeDeCheck(textoDe(r)) : 'No encontré el servidor del plugin de Maasy Vibe.' }))
+    // Si la revisión falla, el checklist queda vacío: con el anterior la franja diría que la app está lista (H01).
+    resultado = checklist ? { checklist, mensaje: null } : { checklist: null, mensaje: r ? mensajeDeCheck(textoDe(r)) : 'No encontré el servidor del plugin de Maasy Vibe.' }
   } catch (err) {
-    await cambiar($, () => ({ checklist: null, mensaje: `No pude correr el checklist: ${String(err)}` }))
-  } finally {
-    await cambiar($, () => ({ ocupado: null }))
+    resultado = { checklist: null, mensaje: `No pude correr el checklist: ${String(err)}` }
   }
+  await cambiar($, (p) => (p.solicitud === pedido.solicitud && p.proyecto?.publishId === pedido.publishId ? { ...resultado, ocupado: null } : {}))
 }
 
 /** Después de publicar (desde el panel o porque el modelo llamó la tool): todo de nuevo. */
 async function despuesDePublicar($: Engine): Promise<void> {
-  await cambiar($, () => ({ cambios: false }))
+  // R01: en el mismo cambio que `cambios: false`, para que nunca haya un instante "al día" con la aprobación de otro build.
+  await cambiar($, (p) => ({ ...invalidar(p), cambios: false }))
   await refrescarProyecto($)
   await Promise.all([refrescarSesion($), correrCheck($)])
 }
 
 export async function publicar($: Engine): Promise<void> {
-  await cambiar($, () => ({ ocupado: 'publicar', confirmar: false, mensaje: null }))
+  await cambiar($, (p) => ({ ...invalidar(p), ocupado: 'publicar', confirmar: false, mensaje: null }))
   $.ui.toast('Maasy Vibe: publicando. Compila si hace falta, sube el build y lo verifica; puede tardar unos minutos.')
   let ok = false
   try {
@@ -191,11 +209,13 @@ export const register: Register = (on) => {
 
   // El panel se actualiza solo: tras una edición, y tras publicar, revisar o crear desde el chat.
   on('tool.call', async ($, e, next) => {
+    const tool = accionDeTool(e.tool)
+    // R01: mientras el modelo publica, el checklist de antes ya no describe lo que queda en línea.
+    if (tool === 'publish' || tool === 'unpublish') await cambiar($, invalidar).catch(() => {})
     const ran = await next(e)
     if (ran.deny !== undefined) return ran
-    const tool = accionDeTool(e.tool)
     if (ran.isError) {
-      if (tool === 'check') void cambiar($, () => ({ checklist: null })).catch(() => {})
+      if (tool === 'check') void cambiar($, invalidar).catch(() => {})
       return ran
     }
     if (EDITAN.has(e.tool)) {
@@ -203,8 +223,9 @@ export const register: Register = (on) => {
     } else if (tool === 'publish' || tool === 'unpublish') {
       void despuesDePublicar($).catch(() => {})
     } else if (tool === 'check') {
+      // Lo que revisó el modelo es lo más nuevo: una comprobación del panel que siga en curso queda superada.
       const checklist = checklistDeResultado(ran.result)
-      void (checklist ? cambiar($, () => ({ checklist })) : correrCheck($)).catch(() => {})
+      void (checklist ? cambiar($, (p) => ({ ...invalidar(p), checklist })) : correrCheck($)).catch(() => {})
     } else if (tool === 'new' || tool === 'login' || tool === 'logout') {
       void refrescarProyecto($)
         .then(() => refrescarSesion($))
