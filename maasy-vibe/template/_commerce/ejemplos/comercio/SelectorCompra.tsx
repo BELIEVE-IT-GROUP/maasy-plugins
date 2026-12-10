@@ -44,9 +44,14 @@ export function SelectorCompra({ product, verbo = 'Agregar a la bolsa' }: Props)
     if (!variantId || sinStock) return
     setAgregando(true)
     setAgregado(false)
-    await agregar(variantId, cantidad)
-    setAgregando(false)
-    setAgregado(true)
+    try {
+      await agregar(variantId, cantidad)
+      setAgregado(true)
+    } catch {
+      // El store ya publicó el error (estado 'error'): se pinta abajo. Nunca "Sumado".
+    } finally {
+      setAgregando(false)
+    }
   }
 
   return (

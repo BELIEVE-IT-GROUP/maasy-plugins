@@ -536,15 +536,27 @@ export function primaryVariant(product: Product): ProductVariant | undefined {
   return product.variants?.find((v) => v.calculated_price != null) ?? product.variants?.[0]
 }
 
+type PricedVariant = ProductVariant & { calculated_price: CalculatedPrice }
+
+/** La variante más barata con precio resuelto: la que dice el precio "desde" y la que
+ *  describe la oferta del JSON-LD. Empate → la primera. */
+function cheapestVariant(product: Product): PricedVariant | undefined {
+  let best: PricedVariant | undefined
+  for (const v of product.variants ?? []) {
+    if (v.calculated_price == null) continue
+    if (!best || v.calculated_price.calculated_amount < best.calculated_price.calculated_amount) {
+      best = v as PricedVariant
+    }
+  }
+  return best
+}
+
 /** Precio "desde" del producto: el menor de sus variantes. Para la card del listado. */
 export function displayPrice(
   product: Product
 ): { amount: number; currency: string; onSale: boolean; original?: number } | null {
-  const priced = (product.variants ?? [])
-    .map((v) => v.calculated_price)
-    .filter((p): p is CalculatedPrice => p != null)
-  if (priced.length === 0) return null
-  const cheapest = priced.reduce((a, b) => (a.calculated_amount <= b.calculated_amount ? a : b))
+  const cheapest = cheapestVariant(product)?.calculated_price
+  if (!cheapest) return null
   // El tachado SOLO existe si Medusa lo dice: price_list_type === 'sale'. No inventes un "antes".
   const onSale = cheapest.calculated_price?.price_list_type === 'sale'
   return {
@@ -578,10 +590,13 @@ const SCHEMA_IN_STOCK = 'https://schema.org/InStock'
 const SCHEMA_OUT_OF_STOCK = 'https://schema.org/OutOfStock'
 
 /** JSON-LD `Product` para el head() del PDP. El precio ES el mismo que muestra la página
- *  (si no coinciden, Google lo marca como spam estructurado). */
+ *  (si no coinciden, Google lo marca como spam estructurado). Precio, moneda, SKU y stock
+ *  salen de UNA sola variante, la del precio visible (auditoría 2026-12-09, H4): antes el
+ *  precio era de la más barata y el SKU/stock de la primera, y una oferta de USD 10 salía
+ *  con el SKU y el "agotado" de la variante de USD 100. */
 export function productJsonLd(product: Product, opts: { url: string }): Record<string, unknown> {
   const price = displayPrice(product)
-  const variant = primaryVariant(product)
+  const variant = cheapestVariant(product) ?? primaryVariant(product)
   const available = variantAvailability(variant)
   const offers: Record<string, unknown> = price
     ? {

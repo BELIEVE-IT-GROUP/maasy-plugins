@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.5 (2026-12-10)
+
+- Describe `maasy-vibe` 0.1.3. Si el correo de acceso a tu tienda no llega, Claude te manda a reenviarlo desde `vibe.maasy.ai/control`, sección **Tu tienda**. Antes decía `maasy.ai/control`.
+
 ## 1.4.4 (2026-12-10)
 
 - **Dónde está tu cuenta**: la web de Maasy donde ves tu marca, apruebas y pagas es `vibe.maasy.ai`. `maasy.ai` es el sitio público de Maasy (portada, blog, páginas de reserva y textos legales). El manual daba `maasy.ai` como dirección de la cuenta en el capítulo 1 (el recorrido y la regla de quién decide), en el 7 (la presentación de la web) y en el 8 (la sección **Cuenta y plan**).

@@ -55,28 +55,46 @@ function guardarId(id: string | null) {
 
 let hidratado = false
 
-/** Rehidrata el carrito desde localStorage al arrancar en el cliente. Idempotente. Un
- *  carrito muerto (404) se descarta y se limpia la clave. */
-export async function hidratarCarrito(): Promise<void> {
-  if (hidratado) return
-  hidratado = true
-  const id = leerId()
-  if (!id) return
-  emitir({ estado: 'cargando' })
-  try {
-    const cart = await becommerce.getCart(id)
-    if (cart) emitir({ cart, estado: 'listo', error: null })
-    else {
-      guardarId(null)
-      emitir({ cart: null, estado: 'inicial' })
-    }
-  } catch (e) {
-    emitir({ estado: 'error', error: mensaje(e) })
-  }
+// Todas las operaciones que leen o escriben el carrito corren EN SERIE (auditoría
+// 2026-12-09, H3). Sin esto, dos "agregar" simultáneos sin carrito creaban dos carritos, y
+// una respuesta vieja (la hidratación, un agregado anterior) podía pisar el estado nuevo.
+// La cola es el single-flight: nunca hay más de una creación de carrito en vuelo.
+let cola: Promise<unknown> = Promise.resolve()
+
+function enSerie<T>(tarea: () => Promise<T>): Promise<T> {
+  const turno = cola.then(tarea)
+  cola = turno.catch(() => undefined) // un fallo no traba las operaciones siguientes
+  return turno
 }
 
-/** Garantiza un carrito para agregar líneas: reusa el de localStorage o crea uno nuevo. */
+/** Rehidrata el carrito desde localStorage al arrancar en el cliente. Idempotente. Un
+ *  carrito muerto (404) se descarta y se limpia la clave. */
+export function hidratarCarrito(): Promise<void> {
+  if (hidratado) return Promise.resolve()
+  hidratado = true
+  return enSerie(async () => {
+    if (snapshot.cart) return // ya hay uno en memoria (lo creó un agregado): manda ese
+    const id = leerId()
+    if (!id) return
+    emitir({ estado: 'cargando' })
+    try {
+      const cart = await becommerce.getCart(id)
+      if (cart) emitir({ cart, estado: 'listo', error: null })
+      else {
+        guardarId(null)
+        emitir({ cart: null, estado: 'inicial' })
+      }
+    } catch (e) {
+      emitir({ estado: 'error', error: mensaje(e) })
+    }
+  })
+}
+
+/** Garantiza un carrito para agregar líneas: el de memoria, el de localStorage o uno nuevo.
+ *  Solo se llama dentro de la cola. El de memoria va primero: con el storage bloqueado es
+ *  la única copia, y sin él cada agregado creaba un carrito nuevo. */
 async function asegurarCarrito(): Promise<Cart> {
+  if (snapshot.cart) return snapshot.cart
   const id = leerId()
   if (id) {
     const existente = await becommerce.getCart(id)
@@ -87,18 +105,24 @@ async function asegurarCarrito(): Promise<Cart> {
   if (!region) throw new Error('La tienda no tiene una región configurada.')
   const cart = await becommerce.createCart(region.id)
   guardarId(cart.id)
+  emitir({ cart })
   return cart
 }
 
-async function conCarrito(fn: (cart: Cart) => Promise<Cart>): Promise<void> {
-  emitir({ estado: 'cargando', error: null })
-  try {
-    const base = await asegurarCarrito()
-    const cart = await fn(base)
-    emitir({ cart, estado: 'listo', error: null })
-  } catch (e) {
-    emitir({ estado: 'error', error: mensaje(e) })
-  }
+/** Aplica `fn` al carrito y publica el resultado. Si falla, publica el error Y lo propaga:
+ *  quien llama (el botón de agregar) no puede mostrar éxito sobre un fallo del Store API. */
+function conCarrito(fn: (cart: Cart) => Promise<Cart>): Promise<void> {
+  return enSerie(async () => {
+    emitir({ estado: 'cargando', error: null })
+    try {
+      const base = await asegurarCarrito()
+      const cart = await fn(base)
+      emitir({ cart, estado: 'listo', error: null })
+    } catch (e) {
+      emitir({ estado: 'error', error: mensaje(e) })
+      throw e
+    }
+  })
 }
 
 export function agregar(variantId: string, quantity = 1): Promise<void> {
@@ -115,13 +139,15 @@ export function quitar(lineId: string): Promise<void> {
 }
 
 /** Relee el carrito del servidor: la revalidación de precio ANTES de cobrar sale de acá. */
-export async function revalidar(): Promise<Cart | null> {
-  const id = leerId()
-  if (!id) return null
-  const cart = await becommerce.getCart(id)
-  emitir({ cart, estado: cart ? 'listo' : 'inicial' })
-  if (!cart) guardarId(null)
-  return cart
+export function revalidar(): Promise<Cart | null> {
+  return enSerie(async () => {
+    const id = snapshot.cart?.id ?? leerId()
+    if (!id) return null
+    const cart = await becommerce.getCart(id)
+    emitir({ cart, estado: cart ? 'listo' : 'inicial' })
+    if (!cart) guardarId(null)
+    return cart
+  })
 }
 
 /** Tras una orden confirmada (type === 'order') el carrito ya no sirve: se limpia. */

@@ -8,6 +8,9 @@ import { formatPrice, type Cart } from '@/lib/becommerce'
 import { LOCALE } from './config'
 import { cambiarCantidad, quitar } from './carrito-store'
 
+// El fallo ya queda en el store (estado 'error'); acá solo se evita el rechazo sin atender.
+const ignorar = () => undefined
+
 function Linea({
   item,
   moneda,
@@ -45,7 +48,7 @@ function Linea({
                 type="button"
                 aria-label="Quitar uno"
                 className="grid h-9 w-9 place-items-center text-muted-foreground hover:text-foreground"
-                onClick={() => cambiarCantidad(item.id, item.quantity - 1)}
+                onClick={() => void cambiarCantidad(item.id, item.quantity - 1).catch(ignorar)}
               >
                 −
               </button>
@@ -54,7 +57,7 @@ function Linea({
                 type="button"
                 aria-label="Sumar uno"
                 className="grid h-9 w-9 place-items-center text-muted-foreground hover:text-foreground"
-                onClick={() => cambiarCantidad(item.id, item.quantity + 1)}
+                onClick={() => void cambiarCantidad(item.id, item.quantity + 1).catch(ignorar)}
               >
                 +
               </button>
@@ -62,7 +65,7 @@ function Linea({
             <button
               type="button"
               className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-              onClick={() => quitar(item.id)}
+              onClick={() => void quitar(item.id).catch(ignorar)}
             >
               Quitar
             </button>
