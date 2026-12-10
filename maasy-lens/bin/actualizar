@@ -17,6 +17,14 @@ venía de Homebrew y no tiene bin/, lo baja todo) y deja igual lo demás. En Int
 entrada es el del archivo instalado; para deno, que se publica en el zip oficial, zip_sha256 es el del zip.
 Trabajo en curso: belens.py toma .en-curso compartido (flock) mientras analiza; aquí se pide exclusivo y sin esperar.
 Si no se puede, no se actualiza. El sistema suelta el flock solo si el proceso muere, así que nunca queda trabado.
+Instalar y actualizar son una sola puerta: bin/instalar toma el mismo .actualizando y cambia con este mismo cambiar(),
+así que nunca corren dos a la vez (auditoría H04 y H2).
+El cambio es una transacción con diario (.cambio): antes de mover nada se anota qué se cambia y qué existía. Si algo
+falla, incluso guardar VERSION, vuelve todo lo anterior; si el proceso muere a mitad, el próximo arranque lo deshace
+(bin/lens corre `actualizar --recuperar`, con el candado).
+
+  actualizar --recuperar          deshace un cambio que quedó a medias, si lo hay
+  actualizar --instalar <nuevo>   lo usa bin/instalar: cambia lo que armó en <nuevo> (con .actualizando ya tomado)
 """
 import fcntl, hashlib, io, json, os, re, shutil, subprocess, sys, time, urllib.request, zipfile
 from pathlib import Path
@@ -32,6 +40,9 @@ D = Path(os.environ.get("BELENS_HOME") or Path.home() / ".maasy-lens")
 PY = os.environ.get("PYTHON_VERSION") or "3.12"
 ESPEJO = os.environ.get("MAASY_LENS_ESPEJO_LOCAL", "")  # solo para pruebas: sirve las URLs de HOST desde 127.0.0.1
 ARM = os.uname().machine == "arm64"  # igual que bin/instalar: en Intel los binarios salen de Homebrew
+CON_CANDADO = os.environ.get("MAASY_LENS_CON_CANDADO") == "1"  # bin/instalar ya tiene .actualizando
+COMPONENTES = ("venv", "belens.py", "bin", "models", "uv", "uvx", "uv.sha256", "VERSION")  # VERSION al final, dentro del cambio
+DIARIO = ".cambio"
 NOMBRE_BIN = re.compile(r"(licencias/)?[A-Za-z0-9][A-Za-z0-9._-]*")  # nada de rutas: solo un nombre en bin/ o bin/licencias/
 
 
@@ -89,11 +100,11 @@ def instalada() -> str:
     return f.read_text().strip() if f.exists() else os.environ.get("MAASY_LENS_VERSION_PLUGIN", "0.0")
 
 
-def candado(nombre: str):
-    """El flock exclusivo de D/nombre, o None si otro proceso lo tiene."""
+def candado(nombre: str, esperar: bool = False):
+    """El flock exclusivo de D/nombre, o None si otro proceso lo tiene (con esperar, espera a que lo suelte)."""
     f = open(D / nombre, "a")
     try:
-        fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(f, fcntl.LOCK_EX | (0 if esperar else fcntl.LOCK_NB))
         return f
     except BlockingIOError:
         f.close()
@@ -167,31 +178,86 @@ def borrar(p: Path) -> None:
         p.unlink()
 
 
-def cambiar(nuevo: Path, v: str) -> None:
-    """Cambia venv, belens.py y bin/ (si viene) con mv; si algo nuevo no anda en su lugar, vuelve todo lo anterior."""
-    viejo = D / ".anterior"
+def deshacer() -> bool:
+    """Vuelve lo anterior de un cambio que no terminó, según el diario (True si había uno). Solo con .actualizando tomado."""
+    viejo, diario, habia = D / ".anterior", D / DIARIO, (D / DIARIO).exists()
+    if habia:
+        j = json.loads(diario.read_text())
+        for n in j["nombres"]:
+            if (viejo / n).exists() or (viejo / n).is_symlink():  # lo anterior ya se había sacado: vuelve
+                borrar(D / n)
+                (viejo / n).rename(D / n)
+            elif n not in j["antes"]:  # no existía antes: si llegó a entrar lo nuevo, se saca
+                borrar(D / n)
+        diario.unlink()
+    (D / (DIARIO + ".part")).unlink(missing_ok=True)
     shutil.rmtree(viejo, ignore_errors=True)
-    viejo.mkdir()
-    nombres = [n for n in ("venv", "belens.py", "bin") if (nuevo / n).exists()]
-    movidos = []
+    return habia
+
+
+def limpiar() -> None:
+    """Borra lo que dejaron a medio bajar una instalación o actualización que murió. Solo con .actualizando tomado."""
+    for p in [*D.glob(".nuevo-*"), *D.glob(".bajando*")]:
+        borrar(p)
+
+
+def cambiar(nuevo: Path) -> None:
+    """Cambia lo que trae nuevo/ (venv, belens.py, bin, VERSION...) con mv, como una transacción. El diario se escribe
+    antes de mover nada; el commit es borrarlo. Si algo falla (un mv, la prueba de arranque o guardar VERSION),
+    deshacer() vuelve todo lo anterior."""
+    deshacer()
+    nombres = [n for n in COMPONENTES if (nuevo / n).exists()]
+    antes = [n for n in nombres if (D / n).exists() or (D / n).is_symlink()]
+    (D / (DIARIO + ".part")).write_text(json.dumps({"nombres": nombres, "antes": antes}))
+    (D / (DIARIO + ".part")).rename(D / DIARIO)
     try:
+        (D / ".anterior").mkdir()
         for n in nombres:
-            movidos.append(n)
-            if (D / n).exists():
-                (D / n).rename(viejo / n)
+            if n in antes:
+                (D / n).rename(D / ".anterior" / n)
             (nuevo / n).rename(D / n)
         probar(D / "venv", D / "bin" if "bin" in nombres else None)
-    except Exception:
-        for n in reversed(movidos):
-            if (viejo / n).exists() or not (nuevo / n).exists():  # lo que está en D/n es lo nuevo: se saca
-                borrar(D / n)
-            if (viejo / n).exists():
-                (viejo / n).rename(D / n)
-        shutil.rmtree(viejo, ignore_errors=True)
+    except BaseException:
+        deshacer()
         raise
-    (D / "VERSION.part").write_text(v + "\n")
-    (D / "VERSION.part").rename(D / "VERSION")
-    shutil.rmtree(viejo, ignore_errors=True)
+    (D / DIARIO).unlink()  # el commit: desde acá vale lo nuevo
+    shutil.rmtree(D / ".anterior", ignore_errors=True)
+
+
+def con_candado(hacer, esperar: bool = False):
+    """Corre hacer() con .actualizando tomado (o ya tomado por bin/instalar). None si otro lo tiene."""
+    yo = None if CON_CANDADO else candado(".actualizando", esperar)
+    if not CON_CANDADO and not yo:
+        return None
+    try:
+        return hacer()
+    finally:
+        yo and yo.close()
+
+
+def recuperar() -> str:
+    if not (D / DIARIO).exists():
+        return "nada que recuperar"
+    # Si alguien tiene el candado con el diario escrito, está en medio del cambio (segundos): se espera a que termine.
+    if con_candado(deshacer, esperar=True):
+        return "se deshizo un cambio que había quedado a medias; sigue la versión anterior"
+    return "el cambio en curso terminó bien; nada que recuperar"
+
+
+def instalar(nuevo: Path) -> str:
+    def hacer():
+        trabajo = candado(".en-curso")  # una reinstalación no cambia nada debajo de un análisis
+        if not trabajo:
+            raise RuntimeError("hay un análisis corriendo; vuelve a instalar cuando termine")
+        try:
+            cambiar(nuevo)
+        finally:
+            trabajo.close()
+        return "instalado"
+    r = con_candado(hacer)
+    if r is None:
+        raise RuntimeError("otra instalación o actualización está corriendo")
+    return r
 
 
 def actualizar(seco: bool = False) -> str:
@@ -222,6 +288,8 @@ def actualizar(seco: bool = False) -> str:
     yo = candado(".actualizando")
     if not yo:
         return "otra actualización está corriendo"
+    deshacer()  # lo que haya dejado a medias un proceso que murió
+    limpiar()
     libre = candado(".en-curso")
     if not libre:
         yo.close()
@@ -249,7 +317,8 @@ def actualizar(seco: bool = False) -> str:
         if not trabajo:
             marca.unlink(missing_ok=True)
             return "empezó un análisis; se reintenta en el próximo arranque"
-        cambiar(nuevo, nueva)
+        (nuevo / "VERSION").write_text(nueva + "\n")
+        cambiar(nuevo)
         return f"actualizado de {actual} a {nueva}"
     finally:
         shutil.rmtree(nuevo, ignore_errors=True)
@@ -258,6 +327,14 @@ def actualizar(seco: bool = False) -> str:
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["--recuperar"], ["--instalar"]):
+        try:
+            r = recuperar() if sys.argv[1] == "--recuperar" else instalar(Path(sys.argv[2]))
+            print(f"maasy-lens: {r}", file=sys.stderr)
+        except Exception as e:
+            print(f"maasy-lens: {type(e).__name__}: {e}", file=sys.stderr)
+            sys.exit(1)
+        sys.exit(0)
     seco = "--seco" in sys.argv
     try:
         print(f"maasy-lens: {actualizar(seco)}", file=sys.stderr)

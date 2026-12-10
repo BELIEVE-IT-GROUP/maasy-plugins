@@ -58,6 +58,12 @@ con `mv` y vuelve a lo anterior si algo falla. En un Mac Intel no toca binarios.
 la versión que tenías funcionando. El registro queda en `~/.maasy-lens/actualizar.log`; `bin/lens actualizar --seco`
 dice qué haría sin instalar nada.
 
+Instalar y actualizar nunca corren a la vez: los dos toman el mismo candado (`~/.maasy-lens/.actualizando`) y cambian
+la instalación de la misma forma. Todo se arma aparte, dependencias incluidas, y recién al final se cambia con `mv`,
+con un diario (`.cambio`) que anota qué se movió. Si algo falla, incluso guardar `VERSION`, vuelve todo lo anterior; si
+el Mac se apaga a mitad del cambio, `bin/lens` lo deshace al arrancar. Las pruebas están en `tests/test_transaccion.py`
+(`python3 -B tests/test_transaccion.py`): usan directorios temporales y no bajan nada.
+
 Las licencias de lo que se instala están en `THIRD-PARTY-NOTICES`.
 
 ## Licencia
