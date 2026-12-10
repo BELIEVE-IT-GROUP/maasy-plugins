@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.1 (2026-12-10)
+
+- **Games**: aprobar y despublicar un juego es en la sección Games de `vibe.maasy.ai`, el enlace que devuelve el servidor de Maasy Games al mandar una versión a aprobar. El manual decía `maasy.ai/control/games` (capítulos 7 y 15).
+- **Lens** también funciona en un Mac con Intel, con ffmpeg, whisper.cpp y deno de Homebrew, como dicen su README y su instalador. Se corrigen los capítulos 1, 2 y 11, que lo limitaban a Mac con chip Apple.
+
 ## 1.4.0 (2026-12-10)
 
 Revisión de los 15 capítulos que el detector marcó como desfasados (auditoría del 2026-12-09, H08). Describe `maasy` 0.4.5, `maasy-vibe` 0.1.2, `maasy-motion` 0.2.8, `maasy-lens` 0.2.8, `maasy-aos` 0.1.3, `maasy-games` 0.1.3 y `maasy-ads` 0.2.0.

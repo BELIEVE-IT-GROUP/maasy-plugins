@@ -44,7 +44,7 @@ La receta de cada paso la manda el servidor de Maasy Games. Claude la pide parte
 1. `/maasy-games:nuevo` con tu marca o una idea. Claude lee tu design.md, tu ADN y tus archivos de marca, y sigue la receta hasta tener el juego.
 2. `/maasy-games:probar`. El servidor prueba el juego y lo empaqueta.
 3. `/maasy-games:publicar`. Claude guarda la versión y saca el link de prueba, que queda en una dirección de la forma `<nombre>.begames.app`. La vista previa y el envío a aprobación piden tu permiso cada vez. Con la vista previa lista, Claude te pregunta si manda la versión al canvas de tu marca en Maasy; solo con tu sí la envía y te da el enlace. El link de prueba dura 30 días.
-4. En la web de Maasy, **maasy.ai/control/games**, apruebas el juego o lo despublicas. Lo público necesita la aprobación de la persona dueña de la marca.
+4. En la web de Maasy, en la sección Games de **vibe.maasy.ai**, apruebas el juego o lo despublicas. Lo público necesita la aprobación de la persona dueña de la marca.
 5. Si quieres pauta, `/maasy-games:proponer`. Las herramientas de BeAds piden tu permiso cada vez.
 
 Para cambiar algo después, `/maasy-games:cambio` con el juego y lo que quieres cambiar.
@@ -55,14 +55,14 @@ La pestaña **Games** del panel de `maasy` muestra los juegos de tu marca. La ap
 
 ### Límites
 
-- Aprobar y despublicar solo lo hace una persona, en maasy.ai/control/games. Claude no puede.
+- Aprobar y despublicar solo lo hace una persona, en la sección Games de vibe.maasy.ai. Claude no puede.
 - Un juego no se publica sin tu aprobación.
 
 ### Preguntas frecuentes
 
 **¿Dónde queda mi juego?** En una dirección de la forma `<nombre>.begames.app`.
 
-**¿Puedo retirar un juego?** Sí, lo despublicas en maasy.ai/control/games.
+**¿Puedo retirar un juego?** Sí, lo despublicas en la sección Games de vibe.maasy.ai.
 
 ## Maasy Ads
 
