@@ -1,6 +1,8 @@
 #!/bin/bash
 # Instala Maasy Lens en ~/.maasy-lens. Primero baja todo y verifica cada archivo por sha256 (bin/versiones y
-# requirements.lock); si uno solo no coincide, no instala nada. Recién después lo pone en su lugar.
+# requirements.lock); si uno solo no coincide, no instala nada. Arma todo aparte (archivos, uv y el venv con sus
+# dependencias) sin tocar la instalación, y recién al final lo cambia con la misma transacción que bin/actualizar:
+# mismo candado (.actualizando), diario y vuelta atrás si algo falla, VERSION incluida (auditoría H04 y H2).
 # En Mac con Apple Silicon baja también whisper-cli, deno, ffmpeg y ffprobe (LGPL), sin modificar, a ~/.maasy-lens/bin.
 # En Mac Intel esos cuatro salen de Homebrew.
 set -euo pipefail
@@ -52,6 +54,14 @@ if [ -z "$SI" ]; then
   echo "No instalé nada: falta tu sí. /maasy-lens:estado lo pide y después corre esto con --si."
   exit 4
 fi
+# Una sola instalación o actualización a la vez: el mismo flock que toma bin/actualizar. perl viene con macOS; el
+# candado queda en el fd 9 de este proceso hasta que termina (o muere: el sistema lo suelta solo).
+mkdir -p "$D"
+exec 9>>"$D/.actualizando"
+perl -e 'use Fcntl ":flock"; open(my $f, ">&=", 9) or exit 2; flock($f, LOCK_EX | LOCK_NB) or exit 1' || {
+  echo "Otra instalación o actualización de Maasy Lens está corriendo en este Mac. Espera a que termine y vuelve a intentar."
+  exit 5
+}
 echo "Instalando Maasy Lens en $D (unos $TOTAL MB)…"
 
 UA="Mozilla/5.0 (Macintosh; Apple silicon) maasy-lens"  # Cloudflare responde 403 sin un User-Agent de navegador
@@ -59,16 +69,18 @@ HOST="https://files.believe-global.com"
 ESPEJO="${MAASY_LENS_ESPEJO_LOCAL:-}"   # solo para pruebas: sirve las URLs de ${HOST} desde 127.0.0.1
 case "$ESPEJO" in ""|http://127.0.0.1:*) ;; *) echo "MAASY_LENS_ESPEJO_LOCAL tiene que ser http://127.0.0.1:<puerto>"; exit 1 ;; esac
 suma() { shasum -a 256 "$1" | cut -d' ' -f1; }
-E="$D/.bajando"
-rm -rf "$E"; mkdir -p "$E"
-tmp=() dst=()   # lo ya verificado (temporal y destino); se mueve al final
-nada() { rm -rf "$E"; echo "$1 No se instaló nada."; exit 3; }
+rm -rf "$D/.bajando" "$D"/.bajando.*   # lo que dejó una instalación que murió (con el candado, nadie más lo usa)
+E="$(mktemp -d "$D/.bajando.XXXXXX")"
+N="$E/nuevo"   # la instalación nueva, armada aparte
+trap 'rm -rf "$E"' EXIT
+tmp=() dst=()   # lo ya verificado (temporal y destino); se arma en $N al final
+nada() { echo "$1 No se instaló nada: quedó lo que había."; exit 3; }
 traer() {  # url sha256 destino: baja a $E y verifica; si el destino ya está con ese sha256, no baja
   if [ -f "$3" ] && [ "$(suma "$3")" = "$2" ]; then return 0; fi
   local u="$1" t="$E/${#tmp[@]}"
   [ -n "$ESPEJO" ] && [ "${u#"$HOST"/}" != "$u" ] && u="$ESPEJO/${u#"$HOST"/}"
   echo "Bajando $(basename "$3")…"
-  curl -fL --progress-bar --retry 3 -A "$UA" -o "$t" "$u" || nada "No se pudo bajar $1."
+  curl -fL --progress-bar --retry 3 --connect-timeout 20 --speed-limit 10000 --speed-time 60 -A "$UA" -o "$t" "$u" || nada "No se pudo bajar $1."
   [ "$(suma "$t")" = "$2" ] || nada "El sha256 no coincide: $1."
   tmp+=("$t"); dst+=("$3")
 }
@@ -97,19 +109,33 @@ if ! [ -x "$D/uv" ] || [ "$(cat "$D/uv.sha256" 2>/dev/null)" != "$UV_SHA256 $(su
 fi
 traer "$MODELO_URL" "$MODELO_SHA256" "$D/models/$MODELO"
 
-# Todo verificado: recién ahora se toca la instalación.
+# Todo verificado: se arma la instalación nueva en $N. bin/ y models/ parten de los actuales con hardlinks (no ocupan
+# lugar) y lo nuevo se pone encima con mv, que cambia la entrada sin tocar el archivo actual.
+mkdir -p "$N"
 for i in "${!tmp[@]}"; do
-  mkdir -p "$(dirname "${dst[i]}")"
-  mv -f "${tmp[i]}" "${dst[i]}"
+  d="${dst[i]}"
+  case "$d" in
+    "$E"/*) ;;   # paquetes que se abren acá (uv)
+    "$D"/*) rel="${d#"$D"/}"; top="${rel%%/*}"
+      [ "$top" = "$rel" ] || [ -e "$N/$top" ] || ! [ -d "$D/$top" ] || (cd "$D" && pax -rwl "$top" "$N")
+      d="$N/$rel" ;;
+  esac
+  mkdir -p "$(dirname "$d")"
+  mv -f "${tmp[i]}" "$d"
+  case "$d" in "$N"/bin/licencias/*) ;; "$N"/bin/*) chmod +x "$d" ;; esac
 done
-[ -d "$D/bin" ] && chmod +x "$D/bin/"* 2>/dev/null || true
+UVB="$D/uv"
 if [ -f "$E/uv.tar.gz" ]; then
-  tar -xzf "$E/uv.tar.gz" -C "$D" --strip-components 1
-  echo "$UV_SHA256 $(suma "$D/uv")" > "$D/uv.sha256"
+  tar -xzf "$E/uv.tar.gz" -C "$N" --strip-components 1 || nada "El paquete de uv no se pudo abrir."
+  echo "$UV_SHA256 $(suma "$N/uv")" > "$N/uv.sha256"
+  UVB="$N/uv"
 fi
-rm -rf "$E"   # lo bajado ya está en su lugar: no queda nada temporal ocupando lugar
 export UV_CACHE_DIR="$D/uv-cache" UV_PYTHON_INSTALL_DIR="$D/python"
-"$D/uv" venv --quiet --allow-existing --python "$PYTHON_VERSION" "$D/venv"   # uv verifica el Python que baja
-"$D/uv" pip install --quiet --python "$D/venv/bin/python" --require-hashes -r "$R/requirements.lock"
-echo "$BELENS_VERSION" > "$D/VERSION"   # bin/actualizar compara contra esta; bin/stub-mcp la espera para pasar al servidor de verdad
+"$UVB" venv --quiet --relocatable --python "$PYTHON_VERSION" "$N/venv" || nada "No se pudo crear el Python de Lens."   # uv verifica el Python que baja; relocatable: sobrevive al mv
+"$UVB" pip install --quiet --python "$N/venv/bin/python" --require-hashes -r "$R/requirements.lock" ||
+  nada "No se pudieron instalar las dependencias de Python."
+echo "$BELENS_VERSION" > "$N/VERSION"   # bin/actualizar compara contra esta; bin/stub-mcp la espera para pasar al servidor de verdad
+# El cambio: si algo falla (un mv, la prueba de arranque, guardar VERSION), vuelve lo que había.
+MAASY_LENS_CON_CANDADO=1 BELENS_HOME="$D" "$N/venv/bin/python" -I "$R/bin/actualizar" --instalar "$N" ||
+  nada "No se pudo cambiar la instalación."
 echo "Maasy Lens quedó instalado en $D. Lens ya está disponible en esta conversación: el servidor que arrancó mientras faltaba se lo pasa al de verdad solo, sin /mcp ni reconectar. Corre /maasy-lens:estado para comprobarlo."

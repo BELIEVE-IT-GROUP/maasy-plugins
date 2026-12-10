@@ -12,8 +12,12 @@ R="$(cd "$(dirname "$0")/.." && pwd)"
 source "$R/bin/versiones"
 D="$HOME/.maasy-lens"
 export MAASY_LENS_RAIZ="$R" MAASY_LENS_TAMANO_MB="$(tamano_mb "$(uname -m)")"
-# Si una actualización se cortó en medio del cambio, vuelve lo que quedó en .anterior.
-for n in venv belens.py bin; do [ -e "$D/$n" ] || [ ! -e "$D/.anterior/$n" ] || mv "$D/.anterior/$n" "$D/$n"; done
+# Si una instalación o actualización murió en medio del cambio, queda su diario (.cambio): se deshace con el candado,
+# con el Python que uv instaló (no se mueve en el cambio), antes de mirar si Lens está instalado.
+if [ -e "$D/.cambio" ]; then
+  py="$(ls "$D"/python/cpython-*/bin/python3 2>/dev/null | tail -1)"
+  [ -z "$py" ] || BELENS_HOME="$D" "$py" -I "$R/bin/actualizar" --recuperar 2>>"$D/actualizar.log" || true
+fi
 if [ ! -x "$D/venv/bin/python" ] || [ ! -f "$D/belens.py" ]; then
   if [ "${1:-}" = mcp ]; then exec "$R/bin/stub-mcp"; fi
   echo "Maasy Lens no está instalado en este Mac. Corre /maasy-lens:estado y acepta la instalación." >&2
