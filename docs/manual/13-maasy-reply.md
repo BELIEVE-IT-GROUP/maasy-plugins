@@ -1,6 +1,6 @@
 # Maasy Reply: campañas de comentario a mensaje directo
 
-`maasy-reply` te ayuda a diseñar cómo responde tu marca a comentarios en Instagram. Tu Claude arma la campaña como borrador, la deja guardada y tú la revisas y la activas en la web de Maasy (maasy.ai/control/reply). Las campañas funcionan sin IA: cada texto queda escrito y fijo. Reply no es un chatbot.
+`maasy-reply` te ayuda a diseñar cómo responde tu marca a comentarios en Instagram. Tu Claude arma la campaña como borrador, la deja guardada y tú la revisas y la activas en la web de Maasy (vibe.maasy.ai/control/reply). Las campañas funcionan sin IA: cada texto queda escrito y fijo. Reply no es un chatbot.
 
 > Disponible en la tienda (versión 1.0.3).
 
@@ -32,7 +32,7 @@
 
 - Los plugins `maasy` y `maasy-reply`, y una marca creada.
 - Una cuenta de Maasy con plan pago y acceso a la marca.
-- Tu cuenta de Instagram conectada en la web de Maasy (maasy.ai/control/llaves) y vinculada a esa marca.
+- Tu cuenta de Instagram conectada en la web de Maasy (vibe.maasy.ai/control/llaves) y vinculada a esa marca.
 
 ## Cómo se instala
 
@@ -55,7 +55,7 @@ La primera vez, Claude te pide entrar con tu cuenta de Maasy. Para crear borrado
 1. Escribe `/maasy-reply:campana` y lo que quieres: "a quien comente GUIA en el reel de agentes, mándale la guía por mensaje directo".
 2. Claude pide a Reply la receta de campañas y la sigue parte por parte. Si no sabe la cuenta, te la pregunta. Si la conexión solo trae el permiso "Proponer borradores" y no deja listar tus cuentas, Claude no te pide más permisos: te pregunta el @usuario de Instagram de la cuenta y sigue con ese. Si falta otro permiso, Claude te dice cuál es y dónde activarlo.
 3. Lee la voz de tu marca en Maasy antes de escribir.
-4. Todo lo que guarda queda como borrador. Al final te dice que lo revises y lo actives en la web de Maasy (maasy.ai/control/reply).
+4. Todo lo que guarda queda como borrador. Al final te dice que lo revises y lo actives en la web de Maasy (vibe.maasy.ai/control/reply).
 
 ![Diseño aprobado: una campaña de ejemplo como borrador, con sus revisiones. Las revisiones de voz y de ventana coinciden con el plugin; el diseño de la pantalla puede ser distinto.](img/capturas/reply-borrador.png)
 

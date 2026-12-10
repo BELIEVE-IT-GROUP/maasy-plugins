@@ -1,6 +1,6 @@
 # Maasy Feed: tu Instagram orgánico
 
-`maasy-feed` planea tu semana de Instagram y escribe las piezas con tu voz de marca. Las semanas y las piezas se guardan en BeFeed, el sistema de contenido orgánico de Believe. Claude las deja como guion; tú las apruebas, las programas y las publicas en la web de Maasy (maasy.ai/control/feed).
+`maasy-feed` planea tu semana de Instagram y escribe las piezas con tu voz de marca. Las semanas y las piezas se guardan en BeFeed, el sistema de contenido orgánico de Believe. Claude las deja como guion; tú las apruebas, las programas y las publicas en la web de Maasy (vibe.maasy.ai/control/feed).
 
 > Disponible en la tienda (versión 1.0.2).
 
@@ -15,7 +15,7 @@
 
 - Los plugins `maasy` y `maasy-feed`, y una marca creada.
 - Una cuenta de Maasy con plan Pro y acceso a la marca. Sin plan pago, `/maasy-feed:conectar` te lo dice y no insiste.
-- Tu cuenta de Instagram, que conectas en la web de Maasy (maasy.ai/control/llaves) con su propio inicio de sesión. Claude no puede conectarla por ti.
+- Tu cuenta de Instagram, que conectas en la web de Maasy (vibe.maasy.ai/control/llaves) con su propio inicio de sesión. Claude no puede conectarla por ti.
 
 ## Cómo se instala
 
@@ -36,7 +36,7 @@ Los permisos son por marca y vencen (90 días por defecto):
 
 ### 1. Conectar la marca
 
-`/maasy-feed:conectar mi marca` da de alta tu marca de Maasy en BeFeed. Claude busca la marca entre las tuyas (si hay más de una parecida, te pregunta cuál), la conecta y te dice hasta qué fecha dura el permiso. Si ya estaba conectada, renueva el permiso. Si tu Instagram todavía no está conectado, te dice que lo conectes en la web de Maasy (maasy.ai/control/llaves).
+`/maasy-feed:conectar mi marca` da de alta tu marca de Maasy en BeFeed. Claude busca la marca entre las tuyas (si hay más de una parecida, te pregunta cuál), la conecta y te dice hasta qué fecha dura el permiso. Si ya estaba conectada, renueva el permiso. Si tu Instagram todavía no está conectado, te dice que lo conectes en la web de Maasy (vibe.maasy.ai/control/llaves).
 
 ### 2. Escribir la semana
 
@@ -52,7 +52,7 @@ Los permisos son por marca y vencen (90 días por defecto):
 
 ### 3. Aprobar y publicar
 
-Aprobar, programar y publicar los haces tú en la web de Maasy, en maasy.ai/control/feed. Claude nunca dice que algo quedó publicado.
+Aprobar, programar y publicar los haces tú en la web de Maasy, en vibe.maasy.ai/control/feed. Claude nunca dice que algo quedó publicado.
 
 ## Las herramientas que usa Claude
 
@@ -79,7 +79,7 @@ El método no viene en el plugin: BeFeed lo sirve siempre en su última versión
 
 ## Preguntas frecuentes
 
-**¿Puede Claude publicar por mí?** No. Claude deja borradores. Aprobar y publicar se hace en la web de Maasy (maasy.ai/control/feed).
+**¿Puede Claude publicar por mí?** No. Claude deja borradores. Aprobar y publicar se hace en la web de Maasy (vibe.maasy.ai/control/feed).
 
 **¿Por qué el servidor revisa mi voz y no Claude?** Porque el servidor aplica siempre las mismas reglas, con las palabras prohibidas y el tono de tu ADN.
 
