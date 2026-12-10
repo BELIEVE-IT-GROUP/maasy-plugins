@@ -9,7 +9,8 @@ export type Proyecto = {
   modo: string | null
   que: string | null
   dominios: number
-  tieneLogin: boolean
+  /** 'template': helpers de login del template en el código; 'sdk': solo una librería de auth; null: nada. */
+  login: 'template' | 'sdk' | null
 }
 export type ItemCheck = {
   id: string
@@ -33,6 +34,11 @@ export type Panel = {
   confirmar: boolean
   /** La última línea para la persona: un error, el resultado de publicar. */
   mensaje: string | null
+  /**
+   * La comprobación vigente (R01): sube al publicar, al empezar otra comprobación y al cambiar de publicación. Una
+   * respuesta de vibe_check se aplica solo si su número sigue siendo este.
+   */
+  solicitud: number
 }
 
 declare module 'claude-code' {

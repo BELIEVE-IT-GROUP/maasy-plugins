@@ -2,8 +2,9 @@
 // Componente de REFERENCIA: botón "Conectar <toolkit>" para el usuario final.
 // =============================================================================
 //
-// Copia este archivo a src/components/ cuando una integración la conecta cada
-// usuario final (no el builder). Adáptalo a la marca de la app (estilos, textos).
+// Copia este archivo a src/components/ (y composio-connect.ts a src/lib/)
+// cuando una integración la conecta cada usuario final (no el builder).
+// Adáptalo a la marca de la app (estilos, textos).
 // El usuario debe estar logueado con Supabase (ver AUTH.md); la conexión queda
 // atada a su cuenta.
 //
@@ -11,7 +12,7 @@
 //   <ComposioConnect toolkit="gmail" label="Gmail" />
 
 import { useCallback, useEffect, useState } from 'react'
-import { composioStatus, composioConnectUrl } from '../_integrations/composio-connect'
+import { composioStatus, composioConnectUrl } from '@/lib/composio-connect'
 
 export function ComposioConnect({
   toolkit,

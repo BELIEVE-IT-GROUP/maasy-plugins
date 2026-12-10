@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Trazabilidad del servidor de maasy-vibe (auditoría 2026-12-09: H06 de este repo y H7 de la de canvas).
+// Trazabilidad de maasy-vibe: cada archivo del plugin sale de un commit de believable que se puede reconstruir.
 //
 // server/index.js no se escribe acá: lo genera believable con `node plugin/build.mjs`, que le estampa la versión
 // `<base>+<commit de believable, 8 caracteres>` y, si el árbol tenía cambios sin commitear, `.m<huella>`
@@ -9,7 +9,8 @@
 //     cuando cambian hooks o comandos sin recompilar el servidor (pasa hoy: 0.1.2 contra 0.1.0). Además,
 //     .claude-plugin/build.json es de esa misma versión y cada archivo que lista tiene el sha256 que dice.
 //   · con BELIEVABLE_DIR (un clon de believable con historia y node_modules): el commit existe, su plugin.json tiene la
-//     misma base y reconstruir el bundle en ese commit da los mismos bytes, sin contar la versión estampada.
+//     misma base y reconstruir el plugin en ese commit da los mismos bytes, sin contar la versión estampada: el bundle
+//     y cada archivo que lista build.json.
 //
 // Uso: node scripts/ci/vibe-bundle.mjs
 //      BELIEVABLE_DIR=/ruta/a/believable node scripts/ci/vibe-bundle.mjs
@@ -27,6 +28,13 @@ let fallas = 0
 const falla = (m) => (fallas++, console.log(`::error title=maasy-vibe bundle::${m}`))
 const aviso = (m) => console.log(`::warning title=maasy-vibe bundle::${m}`)
 const sha = (b) => createHash('sha256').update(b).digest('hex')
+const actualDe = (ruta) => {
+  try {
+    return readFileSync(join(PLUGIN, ruta))
+  } catch {
+    return null
+  }
+}
 
 const bundle = readFileSync(join(PLUGIN, 'server', 'index.js'))
 const sellos = [...new Set([...bundle.toString('utf8').matchAll(SELLO)].map((m) => m[0]))]
@@ -110,6 +118,19 @@ try {
   const nuevo = readFileSync(join(tmp, 'out', salida))
   if (sinSello(bundle) === sha(nuevo)) console.log(`reconstruido en believable@${commit}: mismos bytes (sin sello)`)
   else falla(`reconstruir en believable@${commit} da otro bundle (${nuevo.length} bytes, sha256 ${sha(nuevo)})`)
+  // El build.json del plugin reconstruido contra el de acá: mismos archivos y, sin la versión estampada (sin git, el
+  // build en la copia sale con la base sola), el mismo sha256. Los archivos de acá ya coinciden con su build.json.
+  const rehecho = JSON.parse(readFileSync(join(tmp, 'out', dirname(dirname(salida)), '.claude-plugin', 'build.json'), 'utf8')).archivos
+  const huella = (b) => (b.toString('utf8').includes(sello) ? sinSello(b) : sha(b))
+  const rutasBuild = new Set([...Object.keys(archivos), ...Object.keys(rehecho)])
+  const otros = []
+  for (const r of rutasBuild) {
+    if (!archivos[r]) otros.push(`${r} (el build lo genera y build.json no lo lista)`)
+    else if (!rehecho[r]) otros.push(`${r} (build.json lo lista y el build no lo genera)`)
+    else if (actualDe(r) !== null && huella(actualDe(r)) !== rehecho[r]) otros.push(r)
+  }
+  if (otros.length) falla(`reconstruir en believable@${commit} da otros ${otros.length} archivo(s) de build.json: ${otros.slice(0, 10).join(', ')}`)
+  else console.log(`reconstruido en believable@${commit}: los ${rutasBuild.size} archivos de build.json coinciden (sin sello)`)
 } finally {
   rmSync(tmp, { recursive: true, force: true })
 }

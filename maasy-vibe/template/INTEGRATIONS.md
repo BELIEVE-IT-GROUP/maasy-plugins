@@ -12,8 +12,8 @@ que:
 
 - Tiene la `COMPOSIO_API_KEY` **server-side** (horneada en la function, nunca en el cliente
   ni en el bundle).
-- Recibe `{ toolSlug, arguments, userId? }`, ejecuta el tool de Composio y devuelve el
-  resultado. También resuelve el flujo de conexión per-usuario y la asignación de tenant.
+- Recibe `{ toolSlug, arguments }`, ejecuta el tool de Composio como el usuario logueado
+  (su id sale de la sesión, nunca del cliente) y devuelve el resultado. También resuelve el flujo de conexión per-usuario y la asignación de tenant.
 
 El front nunca ve la key: solo invoca la function en `{VITE_SUPABASE_URL}/functions/v1/{VITE_SUPABASE_FN}`.
 Composio ya trae los 1000+ conectores (ElevenLabs, Stripe, Resend, Slack…), así que no
@@ -36,8 +36,12 @@ la URL de la function y el token del usuario logueado):
 ```ts
 import { executeComposioTool } from '@/lib/composio-connect'
 
-const result = await executeComposioTool('ELEVENLABS_TEXT_TO_SPEECH', { text, voice_id })
+const { data } = await executeComposioTool('ELEVENLABS_TEXT_TO_SPEECH', { text, voice_id })
 ```
+
+`data` es lo que devolvió la herramienta. Si la herramienta o la function fallan (aunque
+respondan 200), el helper lanza `ComposioError` con su `tipo` (`sin_sesion`, `http`,
+`error_funcional`, `respuesta_invalida`): nunca devuelve un resultado vacío en su lugar.
 
 El `toolSlug` y la forma de `arguments` dependen del toolkit — búscalos con
 `composio search "text to speech"` o en el dashboard de Composio.
