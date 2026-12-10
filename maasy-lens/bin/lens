@@ -13,10 +13,15 @@ source "$R/bin/versiones"
 D="$HOME/.maasy-lens"
 export MAASY_LENS_RAIZ="$R" MAASY_LENS_TAMANO_MB="$(tamano_mb "$(uname -m)")"
 # Si una instalación o actualización murió en medio del cambio, queda su diario (.cambio): se deshace con el candado,
-# con el Python que uv instaló (no se mueve en el cambio), antes de mirar si Lens está instalado.
+# con el Python que uv instaló (no se mueve en el cambio), antes de mirar si Lens está instalado. Si no se puede deshacer,
+# Lens no arranca: sería una mezcla de la versión vieja y la nueva. El diario y .anterior quedan para revisarlos.
 if [ -e "$D/.cambio" ]; then
-  py="$(ls "$D"/python/cpython-*/bin/python3 2>/dev/null | tail -1)"
-  [ -z "$py" ] || BELENS_HOME="$D" "$py" -I "$R/bin/actualizar" --recuperar 2>>"$D/actualizar.log" || true
+  py="$(ls "$D"/python/cpython-*/bin/python3 2>/dev/null | tail -1 || true)"
+  if [ -z "$py" ] || ! BELENS_HOME="$D" "$py" -I "$R/bin/actualizar" --recuperar 2>>"$D/actualizar.log" || [ -e "$D/.cambio" ]; then
+    echo "Maasy Lens no arranca: una instalación o actualización quedó a medias y no se pudo deshacer." >&2
+    echo "El detalle está en $D/actualizar.log. No borres $D/.cambio ni $D/.anterior: escribe a soporte@maasy.ai con ese registro." >&2
+    exit 1
+  fi
 fi
 if [ ! -x "$D/venv/bin/python" ] || [ ! -f "$D/belens.py" ]; then
   if [ "${1:-}" = mcp ]; then exec "$R/bin/stub-mcp"; fi
