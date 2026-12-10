@@ -86,7 +86,10 @@ const MODOS: Record<string, string> = {
 export const modoLegible = (m: string | null): string => (m ? (MODOS[m] ?? m) : 'sin modo guardado')
 
 // ponytail: "tiene login" mira solo las dependencias; un login escrito a mano sin SDK no se ve.
-const LOGIN_DEPS = /^(appwrite|@supabase\/supabase-js|@supabase\/ssr|better-auth|@clerk\/.+|firebase|next-auth|@auth\/.+)$/
+// Solo librerías que existen para autenticar (H02): los SDK generales (supabase-js, appwrite, firebase) no cuentan,
+// porque el template trae supabase-js de serie y eso no es login. Esto sugiere, no certifica: la seguridad real
+// (rutas privadas, RLS) no se ve desde package.json.
+const LOGIN_DEPS = /^(@supabase\/ssr|@supabase\/auth-.+|better-auth|@clerk\/.+|next-auth|@auth\/.+)$/
 // Lo que se construye que pide cuentas de usuario (ids de la pregunta "que" de /maasy-vibe:start).
 const QUE_CON_LOGIN = new Set(['plataforma', 'dashboard'])
 
