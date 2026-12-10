@@ -69,7 +69,9 @@ import { ComposioConnect } from '@/components/ComposioConnect'
 ```
 
 El botón muestra "Conectar", abre el OAuth de Composio para ESE usuario, y al volver refleja
-el estado conectado. `VITE_SUPABASE_FN` la inyecta Believable al publicar. La Composio key
+el estado conectado. Si la consulta falla (sesión vencida, límite de pedidos, error del
+servidor), muestra el motivo y un botón "Reintentar": al adaptarlo, no lo conviertas en
+"desconectado". `VITE_SUPABASE_FN` la inyecta Believable al publicar. La Composio key
 sigue server-side: el cliente solo habla con la function.
 
 ## Believable también usa esta conexión (Cloud → SEO y agentes)

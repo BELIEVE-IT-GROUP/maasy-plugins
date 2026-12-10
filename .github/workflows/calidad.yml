@@ -102,10 +102,7 @@ jobs:
         if: steps.acceso.outputs.si
         with:
           node-version: 20
-      # Sin postinstall, como BeShield en believable: el build del plugin solo necesita esbuild.
-      - if: steps.acceso.outputs.si
-        run: npm ci --ignore-scripts
-        working-directory: believable
+      # vibe-bundle.mjs instala las dependencias exactas del package-lock del commit en su propia copia temporal.
       - name: Reconstruir maasy-vibe y comparar con build.json
         if: steps.acceso.outputs.si
         run: BELIEVABLE_DIR=believable node scripts/ci/vibe-bundle.mjs

@@ -99,7 +99,12 @@ export const modoLegible = (m: string | null): string => (m ? (MODOS[m] ?? m) : 
 // - SDK ('sdk'): una librería que existe para autenticar. Los SDK generales (supabase-js, appwrite, firebase) no
 //   cuentan, porque el template trae supabase-js de serie y eso no es login (H02). Un SDK solo no prueba que haya login.
 // ponytail: un login escrito a mano sin SDK ni los helpers del template no se ve.
-const HELPERS_LOGIN = /export\s+(?:async\s+)?function\s+(?:signIn|signUp|signInWithGoogle)\b/
+// Un helper cuenta solo si está en código (no en un comentario) y su cuerpo llama a supabase.auth: un
+// `export async function signIn() {}` vacío o comentado no es login. Sigue siendo código detectado, no un login probado.
+const HELPERS_LOGIN = /export\s+(?:async\s+)?function\s+(?:signIn|signUp|signInWithGoogle)\s*\([^)]*\)[^{]*\{[^}]*\bauth\.\w+\(/
+// ponytail: quita comentarios con una regex, no con un parser; `//` tras `:` se respeta por las URLs ('https://…').
+// Un `/*` o `//` dentro de un string puede cortar código de más: eso solo hace que un login no se vea, nunca que sobre.
+const sinComentarios = (ts: string): string => ts.replace(/\/\*[\s\S]*?\*\/|(^|[^:\\])\/\/.*$/gm, '$1')
 const LOGIN_DEPS = /^(@supabase\/ssr|@supabase\/auth-.+|better-auth|@clerk\/.+|next-auth|@auth\/.+)$/
 // Lo que se construye que pide cuentas de usuario (ids de la pregunta "que" de /maasy-vibe:start).
 const QUE_CON_LOGIN = new Set(['plataforma', 'dashboard'])
@@ -144,7 +149,7 @@ export function leerProyecto(packageJson: string | null, projectJson: string | n
     modo: texto(p.modo),
     que: texto(p.que),
     dominios: Array.isArray(p.domains) ? p.domains.length : 0,
-    login: HELPERS_LOGIN.test(supabaseTs ?? '') ? 'template' : deps.some((d) => LOGIN_DEPS.test(d)) ? 'sdk' : null
+    login: HELPERS_LOGIN.test(sinComentarios(supabaseTs ?? '')) ? 'template' : deps.some((d) => LOGIN_DEPS.test(d)) ? 'sdk' : null
   }
 }
 

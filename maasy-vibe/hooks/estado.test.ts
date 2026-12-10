@@ -41,8 +41,14 @@ test('H02: una librería de autenticación es solo un SDK detectado, no un login
 
 test('H02: los helpers de login del template cuentan como login hecho', () => {
   const pkg = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2' } })
-  const supabaseTs = 'export async function signIn(email: string, password: string) {}\n'
+  const supabaseTs = 'export async function signIn(email: string, password: string) {\n  return supabase.auth.signInWithPassword({ email, password })\n}\n'
   expect(leerProyecto(pkg, null, '/tmp/app', supabaseTs)?.login).toBe('template')
+})
+
+test('un helper de login comentado o vacío no cuenta como login hecho', () => {
+  const pkg = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2' } })
+  for (const supabaseTs of ['// export async function signIn() {}\n', 'export async function signIn(email: string, password: string) {}\n'])
+    expect(leerProyecto(pkg, null, '/tmp/app', supabaseTs)?.login).toBeNull()
 })
 
 test('H03: solo las tools de este plugin son nuestras', () => {

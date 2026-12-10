@@ -1,6 +1,6 @@
 {
   "name": "maasy-vibe",
-  "version": "0.1.4+3e4c222a",
+  "version": "0.1.5+ecc292f2",
   "dependencies": [
     "maasy"
   ],
