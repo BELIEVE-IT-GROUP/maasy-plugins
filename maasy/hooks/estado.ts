@@ -71,7 +71,8 @@ export function descubrir(nombres: readonly string[]): TabRef[] {
 /** ¿La tool `e.tool` es de ese servidor? Para refrescar la tab dueña después de cada una de sus tools (regla 6). */
 export const esDelServidor = (tool: string, t: Pick<TabRef, 'plugin' | 'key'>): boolean => tool.startsWith(`mcp__plugin_${t.plugin}_${t.key}__`)
 
-export type TabPlugin = { ref: TabRef; panel: PanelV1 | null; aviso: string | null; cargando: boolean }
+/** `error`: por qué falló el último refresco cuando quedaron datos de uno anterior (auditoría H9); null si está al día. */
+export type TabPlugin = { ref: TabRef; panel: PanelV1 | null; aviso: string | null; error?: string | null; cargando: boolean }
 
 /** Regla 5: por la tabla de §4.1; `tab.orden` solo para un id fuera de ella (y 999 si no cargó). El empate lo decide el id. */
 const lugar = (t: TabPlugin): number => ORDEN[t.ref.id] ?? t.panel?.tab.orden ?? 999

@@ -59,17 +59,18 @@ const band = (surface: 'terminal' | 'desktop') =>
   }) as const
 
 /** El motor de mentira: las tools de otros plugins, el MCP y lo que el panel deja en el prompt. */
-function motor(on: Parameters<Parameters<typeof test>[1]>[1], opts: { vibe?: unknown; colgado?: boolean; connectColgado?: boolean; tools?: string[] } = {}) {
+function motor(on: Parameters<Parameters<typeof test>[1]>[1], opts: { vibe?: unknown; colgado?: boolean; connectColgado?: boolean; sinConexion?: boolean; errorServidor?: boolean; tools?: string[] } = {}) {
   const r = { fills: [] as string[], submits: 0, asks: 0, calls: [] as string[], args: [] as unknown[], connects: [] as string[], temas: 0, abiertos: 0, comandos: 0 }
   on('mcp.connect', (_, e) => {
     r.connects.push(e.server)
     if (opts.connectColgado) return new Promise<never>(() => {})
-    return { value: { isConnected: true, server: e.server } }
+    return { value: { isConnected: !opts.sinConexion, server: e.server } }
   })
   on('mcp.call', (_, e) => {
     r.calls.push(`${e.server}:${e.tool}`)
     r.args.push(e.args)
     if (opts.colgado) return new Promise<never>(() => {})
+    if (opts.errorServidor) return { value: { isError: true, content: [{ type: 'text', text: 'boom' }] } }
     return { value: { isError: false, content: [{ type: 'text', text: JSON.stringify(opts.vibe ?? VIBE) }] } }
   })
   on('clock.sleep', () => ({ value: undefined }))
@@ -353,5 +354,72 @@ test('un connect que no responde en 3 s deja el aviso con el comando que la vuel
   const aviso = await ui.find({ type: 'Text', text: /Sin datos por ahora/ })
   expect(aviso).toBeDefined()
   expect(aviso?.text).toContain('/maasy-panel')
+  await ui.unmount()
+})
+
+// Auditoría H9: un refresco que falla después de uno bueno conserva los datos, pero con un aviso visible
+// (dato viejo + hora de la última lectura correcta + error corto). Las opciones del motor se leen en cada llamada,
+// así que el test rompe el servidor entre un refresco y el siguiente.
+const dosDigitos = (n: number) => String(n).padStart(2, '0')
+const HORA = ((d) => `${dosDigitos(d.getHours())}:${dosDigitos(d.getMinutes())}`)(new Date(VIBE.updated_at))
+type Opts = NonNullable<Parameters<typeof motor>[1]>
+const ROTURAS: [string, (o: Opts) => void, RegExp][] = [
+  ['no responde', (o) => (o.colgado = true), /no respondió/],
+  ['connect que no responde', (o) => (o.connectColgado = true), /no respondió/],
+  ['sin conexión', (o) => (o.sinConexion = true), /sin conexión/],
+  ['error del servidor', (o) => (o.errorServidor = true), /error del servidor/],
+  ['respuesta inválida', (o) => (o.vibe = { version: 1, basura: true }), /respuesta inválida/]
+]
+
+for (const [caso, romper, motivo] of ROTURAS) {
+  test(`H9: éxito y después ${caso}: conserva los datos con aviso de sin actualizar; un refresco bueno lo quita`, async ($, on) => {
+    const opts: Opts = {}
+    const r = motor(on, opts)
+    await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: OWN })
+    await hasta(() => r.calls.length >= 1)
+    await unRato()
+    let ui = await $.ui.mount(pane('desktop'))
+    await ui.press({ key: 'tab-vibe' })
+    expect((await ui.find({ type: 'Text', text: /Proyecto/ }))?.text).toContain('mi-marca')
+    expect(await ui.find({ type: 'Text', text: /Sin actualizar/ })).toBeUndefined()
+
+    romper(opts)
+    await ui.press({ key: 'act-vibe' })
+    await unRato()
+    await ui.unmount()
+    ui = await $.ui.mount(pane('desktop'))
+    expect((await ui.find({ type: 'Text', text: /Proyecto/ }))?.text).toContain('mi-marca') // el dato útil se queda
+    const aviso = (await ui.find({ type: 'Text', text: /Sin actualizar/ }))?.text
+    expect(aviso).toContain(HORA)
+    expect(aviso).toMatch(motivo)
+
+    for (const k of Object.keys(opts) as (keyof Opts)[]) delete opts[k]
+    await ui.press({ key: 'act-vibe' })
+    await unRato()
+    await ui.unmount()
+    ui = await $.ui.mount(pane('desktop'))
+    expect((await ui.find({ type: 'Text', text: /Proyecto/ }))?.text).toContain('mi-marca')
+    expect(await ui.find({ type: 'Text', text: /Sin actualizar/ })).toBeUndefined()
+    await ui.unmount()
+  })
+}
+
+test('H9: al cambiar de marca nunca quedan los datos de la anterior, aunque el refresco de la nueva falle', async ($, on) => {
+  const opts: Opts = {}
+  const r = motor(on, opts)
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: CREAR })
+  await hasta(() => r.calls.length >= 1)
+  await unRato()
+  opts.colgado = true
+  await $.tool.call({ tool: CREAR })
+  await hasta(() => r.calls.length >= 2)
+  await unRato()
+  const ui = await $.ui.mount(pane('desktop'))
+  await ui.press({ key: 'tab-vibe' })
+  expect(await ui.find({ type: 'Text', text: /Proyecto/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Sin actualizar/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Sin datos por ahora/ })).toBeDefined()
   await ui.unmount()
 })
