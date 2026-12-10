@@ -1,0 +1,94 @@
+# Puerta de calidad de los plugins (auditoría 2026-12-09: H06 y H07 de este repo, H6 y H7 de la de canvas).
+# Cada paso es scripts/ci/check.sh <paso>: lo mismo se corre en local con scripts/ci/check.sh.
+name: Calidad
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Fijada: plugin validate y plugin test cambian con Claude Code. Subirla a mano después de probarla.
+      CLAUDE_CODE_VERSION: 2.1.339
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Claude Code
+        run: |
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+          shellcheck --version | head -2
+      # Cada paso corre aunque falle el anterior, para ver todo lo roto en una pasada.
+      - name: Manifiestos (JSON, marketplace, claude plugin validate)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh manifiestos
+      - name: Paneles (claude plugin test)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh paneles
+      - name: Maasy Lens (instalación transaccional)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh lens
+      - name: Manual (publish-self-test)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh manual
+      - name: ShellCheck
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh shellcheck
+      - name: Bundle de maasy-vibe (versión y commit de believable)
+        if: ${{ !cancelled() }}
+        run: scripts/ci/check.sh vibe
+
+  # Reconstruye el bundle de maasy-vibe en el commit de believable que declara y compara los bytes. believable es
+  # privado: corre solo si el repo tiene el secreto BELIEVABLE_READ_TOKEN (lectura de believable). Hoy no existe y
+  # este job se salta; agregarlo es una decisión aparte, ver el PR que creó este workflow.
+  vibe-fuente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TOKEN: ${{ secrets.BELIEVABLE_READ_TOKEN }}
+    steps:
+      - name: ¿Hay acceso a believable?
+        id: acceso
+        run: |
+          if [ -n "$TOKEN" ]; then echo "si=1" >> "$GITHUB_OUTPUT"
+          else echo "::notice::Sin BELIEVABLE_READ_TOKEN: no se reconstruye el bundle de maasy-vibe contra believable."; fi
+      - uses: actions/checkout@v4
+        if: steps.acceso.outputs.si
+      - id: commit
+        if: steps.acceso.outputs.si
+        run: echo "sha=$(node scripts/ci/vibe-bundle.mjs --commit)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.acceso.outputs.si
+        with:
+          repository: BELIEVE-IT-GROUP/believable
+          token: ${{ secrets.BELIEVABLE_READ_TOKEN }}
+          path: believable
+          fetch-depth: 0
+      # El commit va corto (8 caracteres), como lo estampa believable: se resuelve con la historia completa.
+      - if: steps.acceso.outputs.si
+        run: git -C believable checkout --detach "${{ steps.commit.outputs.sha }}"
+      - uses: actions/setup-node@v4
+        if: steps.acceso.outputs.si
+        with:
+          node-version: 20
+      # Sin postinstall, como BeShield en believable: el build del plugin solo necesita esbuild.
+      - if: steps.acceso.outputs.si
+        run: npm ci --ignore-scripts
+        working-directory: believable
+      - if: steps.acceso.outputs.si
+        run: BELIEVABLE_DIR=believable node scripts/ci/vibe-bundle.mjs
