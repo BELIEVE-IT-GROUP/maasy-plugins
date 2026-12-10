@@ -6,7 +6,7 @@ Este capítulo cubre dos plugins: Maasy Games, que hace juegos de marca para el 
 
 `maasy-games` hace juegos de marca que se juegan en el celular. Tu Claude propone ideas, construye el juego con tu marca, lo prueba y lo empaqueta en el servidor de Maasy Games. Tú lo apruebas y lo publicas en la web de Maasy.
 
-> Disponible en la tienda (versión 0.1.0).
+> Disponible en la tienda (versión 0.1.3).
 
 ### Para qué sirve
 
@@ -43,7 +43,7 @@ La receta de cada paso la manda el servidor de Maasy Games. Claude la pide parte
 
 1. `/maasy-games:nuevo` con tu marca o una idea. Claude lee tu design.md, tu ADN y tus archivos de marca, y sigue la receta hasta tener el juego.
 2. `/maasy-games:probar`. El servidor prueba el juego y lo empaqueta.
-3. `/maasy-games:publicar`. Claude guarda la versión y saca el link de prueba, que queda en una dirección de la forma `<nombre>.begames.app`. La vista previa y el envío a aprobación piden tu permiso cada vez.
+3. `/maasy-games:publicar`. Claude guarda la versión y saca el link de prueba, que queda en una dirección de la forma `<nombre>.begames.app`. La vista previa y el envío a aprobación piden tu permiso cada vez. Con la vista previa lista, Claude te pregunta si manda la versión al canvas de tu marca en Maasy; solo con tu sí la envía y te da el enlace. El link de prueba dura 30 días.
 4. En la web de Maasy, **maasy.ai/control/games**, apruebas el juego o lo despublicas. Lo público necesita la aprobación de la persona dueña de la marca.
 5. Si quieres pauta, `/maasy-games:proponer`. Las herramientas de BeAds piden tu permiso cada vez.
 
@@ -68,7 +68,7 @@ La pestaña **Games** del panel de `maasy` muestra los juegos de tu marca. La ap
 
 `maasy-ads` conecta tu Claude con BeAds, el sistema que opera la pauta. Claude lee tus cuentas publicitarias, simula un plan contra el mandato que fijaste y propone los cambios como tarjetas. Nada toca la plataforma publicitaria hasta que tú apruebas la tarjeta en la web de Maasy.
 
-> Disponible en la tienda (versión 0.1.0).
+> Disponible en la tienda (versión 0.2.0).
 
 ### Para qué sirve
 
@@ -117,11 +117,18 @@ Se hace en la web de Maasy, en **maasy.ai/control/ads**, y no en Claude. Claude 
 
 Meta todavía no aparece entre los botones de conexión.
 
-### Comando
+### Comandos
 
 | Comando | Qué hace |
 |---|---|
 | `/maasy-ads:start [marca o lo que quieres revisar]` | Revisa tu pauta, simula un plan y propone tarjetas |
+| `/maasy-ads:conectar [tu cuenta]` | Mira si tu marca tiene cuentas conectadas y, si no, te da el enlace para conectarla en la web de Maasy |
+| `/maasy-ads:metricas [marca]` | Lee las métricas de tu pauta |
+| `/maasy-ads:simular [plan]` | Simula un plan de un canal o de una campaña completa, sin escribir nada |
+| `/maasy-ads:proponer [cambio]` | Crea una tarjeta para que la apruebes, solo con tu sí explícito |
+| `/maasy-ads:tarjetas [marca]` | Lista las tarjetas que esperan tu decisión |
+
+Ninguno aprueba ni enciende nada: eso lo haces tú en maasy.ai/control/ads.
 
 También puedes pedirlo con tus palabras, por ejemplo "revisa mi pauta" o "arma un plan de campaña": la skill de Ads se activa sola. Si escribes la marca o el pedido en el comando, Claude no te lo vuelve a preguntar.
 

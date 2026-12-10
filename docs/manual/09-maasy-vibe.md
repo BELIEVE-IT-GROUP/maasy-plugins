@@ -47,6 +47,8 @@ La primera vez necesitas entrar con tu cuenta de Maasy: `/maasy-vibe:login publi
 
 Publicar de nuevo actualiza la misma app, no crea otra. El historial guarda cada versión y puedes volver a una anterior.
 
+Cuando la publicación responde, Claude te pregunta si manda la app al canvas de tu marca en Maasy. Solo con tu sí la envía, con la dirección publicada y los textos de cada sección, y te da el enlace. Ahí la apruebas o la descartas tú, en la web de Maasy. Si publicas de nuevo, la tarjeta se actualiza mientras siga pendiente.
+
 ### 4. Revisar que esté lista
 
 `/maasy-vibe:check` revisa el sitio publicado en dos grupos, Web y Agentes (qué tan bien lo leen buscadores y asistentes de IA). Cada ítem sale como bien, falta o no aplica. Si falta algo, Claude ofrece arreglarlo en tu código. Nunca inventa datos de tu empresa, cifras ni afirmaciones: te pregunta y deja marcado lo que tienes que completar. Con los arreglos hechos, vuelve a compilar y te propone publicar de nuevo.
@@ -63,6 +65,7 @@ Los dominios propios, los secretos de tu app, las herramientas MCP que expone y 
 | `/maasy-vibe:new` | Crea una app nueva con la plantilla |
 | `/maasy-vibe:publish` | Compila y publica en `<id>.apps.believe-global.com` |
 | `/maasy-vibe:check` | Revisa si la app está lista para la web y para agentes, y arregla lo que falta |
+| `/maasy-vibe:tienda` | Crea tu tienda en línea en modo prueba, la conecta a este proyecto o la borra |
 | `/maasy-vibe:incubadora` | Incuba una idea de negocio, fase por fase, con jueces independientes |
 | `/maasy-vibe:movil` | Convierte el proyecto en app iOS y Android y la sube a TestFlight o a la prueba interna de Google Play |
 | `/maasy-vibe:unpublish` | Despublica la app y libera el cupo del plan |
@@ -77,6 +80,16 @@ Los dominios propios, los secretos de tu app, las herramientas MCP que expone y 
 - **Android:** conecta Google Play una vez con la **ruta** del archivo de tu cuenta de servicio. Después sube a la prueba interna.
 - Tus credenciales viven en el llavero de tu computador. Claude nunca lee ni pega el contenido de esos archivos, solo su ruta. Después de conectar puedes borrarlos.
 - Lo que solo tú puedes hacer (iniciar sesión con tu Apple ID, el código de doble factor, crear la app en Play Console) Claude te lo dice y espera.
+
+### Tu tienda
+
+`/maasy-vibe:tienda` mira si ya tienes una tienda y, si la tienes, deja este proyecto conectado a ella. Si no la tienes y la quieres:
+
+1. Claude te pregunta el nombre y te confirma con una tarjeta: la tienda queda en modo prueba (no le cobra a nadie), por ahora no tiene costo y el acceso a su panel te llega por correo en unos minutos.
+2. Con tu sí la crea. Sin tu sí, sigue construyendo con productos de ejemplo.
+3. Con la tienda lista, conecta tu sitio a ella y te ofrece publicarlo.
+
+Claude nunca te pide, te muestra ni escribe contraseñas: el acceso llega a tu correo. Borrar la tienda solo pasa si tú lo pides, después de una tarjeta que te muestra lo que se pierde.
 
 ### Despublicar
 
@@ -95,7 +108,7 @@ Si la herramienta dice que el Incubator todavía no está disponible para tu cue
 
 ## Qué ves en pantalla
 
-Claude te muestra cada herramienta que usa y pide permiso en las que publican. El panel tiene la pestaña **Vibe** con el proyecto, el siguiente paso, el historial de versiones y un checklist de producción. La franja sobre el cuadro de texto dice en qué modo estás.
+Claude te muestra cada herramienta que usa y pide permiso en las que publican. El panel tiene la pestaña **Vibe** con el proyecto, el siguiente paso, el historial de versiones y un checklist de producción. La franja sobre el cuadro de texto dice en qué modo estás. El panel dice "Tu app está lista" solo cuando el checklist de la publicación actual salió completo; si nunca lo corriste, o lo corriste sobre otra dirección, te pide comprobarlo con `/maasy-vibe:check`.
 
 ## Límites
 
@@ -112,6 +125,8 @@ Claude te muestra cada herramienta que usa y pide permiso en las que publican. E
 **¿Necesito saber programar?** No para pedir cambios y publicar. Sí conviene entender lo básico de carpetas y de `git` si quieres revisar el código.
 
 **Publiqué y no veo mis cambios.** Compila de nuevo (`npm run build`) y publica otra vez. `/maasy-vibe:publish` lo hace por ti.
+
+**La vista previa en el canvas de Maasy sale en blanco.** Si tu app limita en qué páginas se puede mostrar (`frame-ancestors` en `public/_headers.json`), esa lista tiene que incluir `https://vibe.maasy.ai` y `https://maasy.ai`, además de `'self'`. Pídele a Claude que lo agregue y publica de nuevo.
 
 **El comando dice que no hay sesión.** Escribe `/maasy-vibe:login`. Si es para publicar, `/maasy-vibe:login publicar`.
 

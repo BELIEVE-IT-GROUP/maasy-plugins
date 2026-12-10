@@ -2,7 +2,7 @@
 
 `maasy-aos` mide qué tan bien pueden usar tu sitio los agentes de IA y qué tanto te recomiendan los modelos. Tiene dos números que no hay que confundir: el AOS, que audita tu sitio, y el APS, que mide la preferencia de los modelos por tu marca. AOS y APS los sirve BeAOS, la plataforma de medición de Believe.
 
-> Disponible en la tienda (versión 0.1.0).
+> Disponible en la tienda (versión 0.1.3).
 
 ## Para qué sirve
 
@@ -41,7 +41,7 @@ En los tres, Claude pide la receta del paso al servidor y la sigue. Las pregunta
 
 ### Auditar tu sitio
 
-`/maasy-aos:audit misitio.com`. Claude identifica tu marca y tu sitio, lanza la auditoría y lee el resultado. Te da el puntaje, la banda en la que quedas y qué te devuelve más puntos.
+`/maasy-aos:audit misitio.com`. Claude identifica tu marca y tu sitio, lanza la auditoría y lee el resultado. Te da el puntaje, la banda en la que quedas y qué te devuelve más puntos. Si no escribes el sitio, Claude te pregunta con una tarjeta cuál auditar: una opción por cada marca tuya, con su sitio, y otra para escribir una dirección distinta.
 
 ![Diseño aprobado: el informe de una auditoría de ejemplo, con el APS declarado separado del medido. El diseño de la pantalla puede ser distinto del que muestra Claude.](img/capturas/aos-auditar.png)
 
@@ -50,6 +50,10 @@ En los tres, Claude pide la receta del paso al servidor y la sigue. Las pregunta
 `/maasy-aos:measure`. La medición usa **solo tus llaves** de IA, nunca las de Believe, y las pones una vez en la web de Maasy, sección **Llaves y conexiones**. Si te falta una, no se encola nada. Antes de gastar, Claude te muestra la cuenta de la corrida (cuántas preguntas de compra, cuántas llamadas, cuánto cuesta con tus llaves) con una tarjeta, y **no se gasta nada sin tu respuesta**. Claude también pide el permiso de la herramienta.
 
 ![Diseño aprobado: la cuenta de una medición de ejemplo antes de lanzarla. Las cifras son de ejemplo.](img/capturas/aos-medir.png)
+
+### Al canvas, con tu permiso
+
+Cuando termina una auditoría o una medición y ya viste el resultado, Claude te pregunta si lo manda al canvas de tu marca en Maasy. Solo con tu sí lo envía y te da el enlace. Ahí lo apruebas o lo descartas tú, en la web de Maasy. Sin tu sí no se manda nada; el informe igual queda guardado en Maasy AOS.
 
 ### Publicar tu perfil
 

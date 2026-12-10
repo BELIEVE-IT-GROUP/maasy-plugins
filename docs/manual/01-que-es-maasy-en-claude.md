@@ -78,10 +78,24 @@ Tres cosas que Claude nunca hace por sí solo: enviar un mensaje a un cliente tu
 
 1. Instalas el plugin `maasy` y creas tu cuenta gratis con `/maasy:start`.
 2. Claude te hace una entrevista en tarjetas y crea tu marca con su ADN.
-3. Ves tu marca en la web de Maasy (maasy.ai).
-4. Cuando quieres que tus plugins trabajen con tu marca, pasas al plan Pro.
-5. Cada plugin crea piezas. Llegan al canvas de Maasy como tarjetas y tú las apruebas o las descartas.
-6. Lo que apruebas y lo que descartas enseña a tu cerebro qué te gusta.
+3. Cuando vuelves a trabajar con tu marca, escribes `/maasy:marca`: la abre, te cuenta lo que hay en tu canvas y te propone por dónde seguir.
+4. Ves tu marca en la web de Maasy (maasy.ai).
+5. Cuando quieres que tus plugins trabajen con tu marca, pasas al plan Pro.
+6. Cada plugin crea piezas. Llegan al canvas de Maasy como tarjetas y tú las apruebas o las descartas.
+7. Lo que apruebas y lo que descartas enseña a tu cerebro qué te gusta.
+
+## Dónde se usa completo
+
+Maasy funciona en el chat de Claude y en la pestaña Code de la app de Claude (o en Claude Code). En el chat tienes a Maasy; en Code tienes la Suite completa.
+
+| | Pestaña Code | Chat |
+|---|---|---|
+| Pedir piezas y dejarlas en tu canvas | Sí | Sí |
+| El panel con pestañas (Maasy, Feed, Ads, Games...) | Sí | No |
+| La carpeta de tu marca con su bitácora (`~/Maasy/<marca>/`) | Sí | No |
+| Motion, Lens y Vibe, que trabajan en tu computador | Sí | No |
+
+Si estás en el chat, Claude te lo recuerda una sola vez y sigue con lo que se puede hacer ahí.
 
 ## Qué necesitas
 

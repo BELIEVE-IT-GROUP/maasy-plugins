@@ -86,6 +86,8 @@ Cuando hay varias piezas ganadoras, el sistema destila patrones emergentes: lo q
 
 Lo normal es que no las pidas por nombre. Escribes lo que quieres y Claude decide qué consultar.
 
+Cuando abres tu marca con `/maasy:marca`, Claude trae el contexto de la marca y lo que hay en tu canvas en ese momento. La carpeta de tu marca en tu computador guarda tus preferencias y una bitácora de lo hecho, pero nunca una copia del ADN ni del cerebro: se piden a Maasy cada vez, así siempre están al día.
+
 ```pedido
 ¿Qué mensajes nos han funcionado mejor con clientes que dudan del precio?
 Antes de escribir, revisa cómo hablamos de la garantía en otras piezas.
