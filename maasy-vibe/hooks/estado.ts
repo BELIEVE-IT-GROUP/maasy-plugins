@@ -10,10 +10,13 @@ export const SERVIDOR = 'vibe'
 export const NOMBRE = 'Maasy Vibe'
 /** /maasy-vibe:<x> */
 export const comando = (x: string): string => `/${PLUGIN}:${x}`
-/** Qué tool del servidor es (`publish` en mcp__plugin_maasy-vibe_vibe__vibe_publish). null si no es una de las nuestras. */
-export const accionDeTool = (nombre: string): string | null => new RegExp(`__${SERVIDOR}_(\\w+)$`).exec(nombre)?.[1] ?? null
 /** El nombre completo de una tool del servidor, como lo ve Claude Code: mcp__plugin_maasy-vibe_vibe__<x>. */
 export const tool = (x: string): string => `mcp__plugin_${PLUGIN}_${SERVIDOR}__${x}`
+/**
+ * Qué tool del servidor es (`publish` en mcp__plugin_maasy-vibe_vibe__vibe_publish). null si no es una de las
+ * nuestras: el prefijo completo va anclado al inicio, así una tool de otro plugin que termine en __vibe_x no cuenta (H03).
+ */
+export const accionDeTool = (nombre: string): string | null => new RegExp(`^${tool(SERVIDOR)}_(\\w+)$`).exec(nombre)?.[1] ?? null
 
 export const CONTROL_PLANE = 'https://app.believable.studio'
 export const SEÑAL = '#1fb6ff'
