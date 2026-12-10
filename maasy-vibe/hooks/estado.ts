@@ -10,10 +10,13 @@ export const SERVIDOR = 'vibe'
 export const NOMBRE = 'Maasy Vibe'
 /** /maasy-vibe:<x> */
 export const comando = (x: string): string => `/${PLUGIN}:${x}`
-/** Qué tool del servidor es (`publish` en mcp__plugin_maasy-vibe_vibe__vibe_publish). null si no es una de las nuestras. */
-export const accionDeTool = (nombre: string): string | null => new RegExp(`__${SERVIDOR}_(\\w+)$`).exec(nombre)?.[1] ?? null
 /** El nombre completo de una tool del servidor, como lo ve Claude Code: mcp__plugin_maasy-vibe_vibe__<x>. */
 export const tool = (x: string): string => `mcp__plugin_${PLUGIN}_${SERVIDOR}__${x}`
+/**
+ * Qué tool del servidor es (`publish` en mcp__plugin_maasy-vibe_vibe__vibe_publish). null si no es una de las
+ * nuestras: el prefijo completo va anclado al inicio, así una tool de otro plugin que termine en __vibe_x no cuenta (H03).
+ */
+export const accionDeTool = (nombre: string): string | null => new RegExp(`^${tool(SERVIDOR)}_(\\w+)$`).exec(nombre)?.[1] ?? null
 
 export const CONTROL_PLANE = 'https://app.believable.studio'
 export const SEÑAL = '#1fb6ff'
@@ -83,7 +86,10 @@ const MODOS: Record<string, string> = {
 export const modoLegible = (m: string | null): string => (m ? (MODOS[m] ?? m) : 'sin modo guardado')
 
 // ponytail: "tiene login" mira solo las dependencias; un login escrito a mano sin SDK no se ve.
-const LOGIN_DEPS = /^(appwrite|@supabase\/supabase-js|@supabase\/ssr|better-auth|@clerk\/.+|firebase|next-auth|@auth\/.+)$/
+// Solo librerías que existen para autenticar (H02): los SDK generales (supabase-js, appwrite, firebase) no cuentan,
+// porque el template trae supabase-js de serie y eso no es login. Esto sugiere, no certifica: la seguridad real
+// (rutas privadas, RLS) no se ve desde package.json.
+const LOGIN_DEPS = /^(@supabase\/ssr|@supabase\/auth-.+|better-auth|@clerk\/.+|next-auth|@auth\/.+)$/
 // Lo que se construye que pide cuentas de usuario (ids de la pregunta "que" de /maasy-vibe:start).
 const QUE_CON_LOGIN = new Set(['plataforma', 'dashboard'])
 
@@ -211,8 +217,13 @@ export function siguientePaso(e: Estado): Paso {
   if (e.cambios) return { id: 'publicar', titulo: 'Hay cambios sin publicar', boton: 'Publicar', accion: { tipo: 'prompt', texto: '/maasy-vibe:publish' } }
   if (p.que && QUE_CON_LOGIN.has(p.que) && !p.tieneLogin)
     return { id: 'login', titulo: 'Agrega login', boton: 'Pedirlo', accion: { tipo: 'prompt', texto: 'Agrega login a esta app: que las personas puedan crear su cuenta, entrar y salir.' } }
-  const f = faltan(e.checklist)
+  // H01: solo vale el checklist de esta publicación (vibe_check revisa la URL del publishId salvo que le pasen otra),
+  // y la app está lista solo si ese checklist dice `lista`. Sin checklist, o con uno de otra URL, falta comprobarla.
+  const sinBarra = (u: string): string => u.replace(/\/+$/, '')
+  const c = e.checklist && p.url && sinBarra(e.checklist.url) === sinBarra(p.url) ? e.checklist : null
+  const f = faltan(c)
   if (f.length) return { id: 'checklist', titulo: `Faltan ${f.length} del checklist`, boton: 'Ver', accion: { tipo: 'checklist' } }
+  if (!c?.lista) return { id: 'checklist', titulo: 'Falta comprobar el checklist', boton: 'Ver', accion: { tipo: 'checklist' } }
   if (p.dominios === 0) return { id: 'dominio', titulo: 'Conecta tu dominio', boton: 'Dominios', accion: { tipo: 'link', href: `${CONTROL_PLANE}/p/${p.publishId}/dominios` } }
   return { id: 'listo', titulo: 'Tu app está lista', boton: null, accion: null }
 }
