@@ -8,16 +8,18 @@
 //     declara maasy-vibe/.claude-plugin/plugin.json. Si solo difiere la base, avisa sin fallar: el plugin sube su base
 //     cuando cambian hooks o comandos sin recompilar el servidor (pasa hoy: 0.1.2 contra 0.1.0). Además,
 //     .claude-plugin/build.json es de esa misma versión y cada archivo que lista tiene el sha256 que dice.
-//   · con BELIEVABLE_DIR (un clon de believable con historia y node_modules): el commit existe, su plugin.json tiene la
-//     misma base y reconstruir el plugin en ese commit da los mismos bytes, sin contar la versión estampada: el bundle
-//     y cada archivo que lista build.json.
+//   · con BELIEVABLE_DIR (un clon de believable con historia; su node_modules no se usa): el commit existe, su
+//     plugin.json tiene la misma base y reconstruir el plugin en ese commit da los mismos bytes, sin contar la versión
+//     estampada: el bundle y cada archivo que lista build.json. Las dependencias se instalan exactas del
+//     package-lock.json de ese commit (npm ci --ignore-scripts) en una copia temporal: un node_modules ajeno o
+//     desactualizado no puede hacer pasar ni fallar la comparación.
 //
 // Uso: node scripts/ci/vibe-bundle.mjs
 //      BELIEVABLE_DIR=/ruta/a/believable node scripts/ci/vibe-bundle.mjs
 //      node scripts/ci/vibe-bundle.mjs --commit      imprime solo el commit de believable (lo usa CI para el checkout)
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -100,19 +102,22 @@ if (!existe(`${commit}^{commit}`)) {
 }
 const baseFuente = JSON.parse(git('show', `${commit}:plugin/.claude-plugin/plugin.json`)).version
 if (baseFuente !== base) falla(`en believable@${commit} el plugin va en ${baseFuente} y el bundle dice ${base}`)
-if (git('rev-parse', `${commit}:package-lock.json`) !== git('rev-parse', 'HEAD:package-lock.json'))
-  aviso(`el package-lock.json de ${dir} no es el de ${commit}: si los bytes difieren, puede venir de las dependencias`)
+if (!existe(`${commit}:package-lock.json`)) {
+  falla(`believable@${commit} no tiene package-lock.json: sin él no se pueden instalar las dependencias exactas`)
+  process.exit(1)
+}
 
-// Reconstruye en una copia del commit con las dependencias del clon. infra/ entra al bundle (src/main/deploy/r2.ts la
-// importa) aunque believable no la cuente para la versión: ver la nota del PR.
+// Reconstruye en una copia del commit con las dependencias de SU package-lock.json, instaladas ahí mismo con npm ci
+// (falla si el lock no coincide con package.json). infra/ entra al bundle (src/main/deploy/r2.ts la importa).
 const tmp = mkdtempSync(join(tmpdir(), 'vibe-bundle-'))
 try {
   const src = join(tmp, 'src')
   mkdirSync(src)
-  const rutas = ['plugin', 'src', 'infra', 'template', 'package.json'].filter((r) => existe(`${commit}:${r}`))
+  const rutas = ['plugin', 'src', 'infra', 'template', 'package.json', 'package-lock.json'].filter((r) => existe(`${commit}:${r}`))
   git('archive', '--output', join(tmp, 'src.tar'), commit, '--', ...rutas)
   execFileSync('tar', ['xf', join(tmp, 'src.tar'), '-C', src])
-  symlinkSync(join(dir, 'node_modules'), join(src, 'node_modules'))
+  // Sin postinstall, como en believable: el build del plugin no los necesita y así no corre código de dependencias.
+  execFileSync('npm', ['ci', '--ignore-scripts', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: src, stdio: ['ignore', 'ignore', 'inherit'] })
   execFileSync(process.execPath, ['plugin/build.mjs', '--out', join(tmp, 'out')], { cwd: src, stdio: ['ignore', 'ignore', 'inherit'] })
   const salida = readdirSync(join(tmp, 'out'), { recursive: true }).find((p) => p.endsWith(`server${sep}index.js`))
   const nuevo = readFileSync(join(tmp, 'out', salida))

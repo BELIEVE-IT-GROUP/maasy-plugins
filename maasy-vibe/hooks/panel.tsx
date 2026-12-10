@@ -121,18 +121,32 @@ async function refrescarSesion($: Engine): Promise<void> {
   if (sesion) await cambiar($, () => ({ sesion }))
 }
 
-async function correrCheck($: Engine): Promise<void> {
-  // R01: empezar invalida el checklist anterior (y otra comprobación en curso) y deja el panel en "comprobando". La
-  // respuesta se aplica solo si sigue siendo la última solicitud para la misma publicación; si no, se descarta.
-  const pedido = { solicitud: 0, publishId: '' }
+/** Una comprobación en curso: el número de solicitud y la publicación que tenía el panel al empezarla. */
+type Pedido = { solicitud: number; publishId: string }
+
+/**
+ * R01 · Toda comprobación, la pida el panel o el modelo desde el chat, toma su número AL EMPEZAR: invalida el checklist
+ * anterior (y otra comprobación en curso) y deja el panel en "comprobando". null si no hay publicación o se está
+ * publicando: lo que revise ahora describe el build que se está reemplazando.
+ */
+async function empezarCheck($: Engine): Promise<Pedido | null> {
+  let pedido: Pedido | null = null
   await cambiar($, (p) => {
     if (!p.proyecto?.publishId || p.ocupado === 'publicar') return {}
     const nuevo = invalidar(p)
-    pedido.solicitud = nuevo.solicitud ?? 0
-    pedido.publishId = p.proyecto.publishId
+    pedido = { solicitud: nuevo.solicitud ?? 0, publishId: p.proyecto.publishId }
     return { ...nuevo, ocupado: 'check', mensaje: null }
   })
-  if (!pedido.publishId) return
+  return pedido
+}
+
+/** La respuesta vale solo si sigue siendo la última solicitud para la misma publicación; si no, se descarta. */
+const aplicarCheck = ($: Engine, pedido: Pedido, resultado: Partial<Panel>) =>
+  cambiar($, (p) => (p.solicitud === pedido.solicitud && p.proyecto?.publishId === pedido.publishId ? { ...resultado, ocupado: null } : {}))
+
+async function correrCheck($: Engine): Promise<void> {
+  const pedido = await empezarCheck($)
+  if (!pedido) return
   let resultado: Partial<Panel>
   try {
     const r = await llamar($, 'vibe_check', { path: await $.session.cwd() })
@@ -142,7 +156,7 @@ async function correrCheck($: Engine): Promise<void> {
   } catch (err) {
     resultado = { checklist: null, mensaje: `No pude correr el checklist: ${String(err)}` }
   }
-  await cambiar($, (p) => (p.solicitud === pedido.solicitud && p.proyecto?.publishId === pedido.publishId ? { ...resultado, ocupado: null } : {}))
+  await aplicarCheck($, pedido, resultado)
 }
 
 /** Después de publicar (desde el panel o porque el modelo llamó la tool): todo de nuevo. */
@@ -210,22 +224,30 @@ export const register: Register = (on) => {
   // El panel se actualiza solo: tras una edición, y tras publicar, revisar o crear desde el chat.
   on('tool.call', async ($, e, next) => {
     const tool = accionDeTool(e.tool)
-    // R01: mientras el modelo publica, el checklist de antes ya no describe lo que queda en línea.
-    if (tool === 'publish' || tool === 'unpublish') await cambiar($, invalidar).catch(() => {})
-    const ran = await next(e)
-    if (ran.deny !== undefined) return ran
-    if (ran.isError) {
-      if (tool === 'check') void cambiar($, invalidar).catch(() => {})
-      return ran
+    const publica = tool === 'publish' || tool === 'unpublish'
+    // R01: el número se toma antes de llamar la tool, como en correrCheck. Mientras el modelo publica, el checklist de
+    // antes ya no describe lo que queda en línea, y una revisión empezada antes de publicar ya no se aplica.
+    const pedido = tool === 'check' ? await empezarCheck($).catch(() => null) : null
+    if (publica) await cambiar($, (p) => ({ ...invalidar(p), ocupado: 'publicar' })).catch(() => {})
+    let ran: Awaited<ReturnType<typeof next>> | undefined
+    try {
+      ran = await next(e)
+    } finally {
+      // Si la tool no corrió o falló, la revisión del modelo no deja checklist y el panel deja de decir "publicando".
+      const fallo = !ran || ran.deny !== undefined || !!ran.isError
+      if (pedido && fallo) void aplicarCheck($, pedido, { checklist: null }).catch(() => {})
+      if (publica) await cambiar($, (p) => ({ ocupado: p.ocupado === 'publicar' ? null : p.ocupado })).catch(() => {})
     }
+    if (ran.deny !== undefined || ran.isError) return ran
     if (EDITAN.has(e.tool)) {
       void cambiar($, (p) => ({ cambios: p.cambios || !!p.proyecto?.publishId }))
-    } else if (tool === 'publish' || tool === 'unpublish') {
+    } else if (publica) {
       void despuesDePublicar($).catch(() => {})
-    } else if (tool === 'check') {
-      // Lo que revisó el modelo es lo más nuevo: una comprobación del panel que siga en curso queda superada.
+    } else if (pedido) {
+      // Sin checklist legible en la respuesta, el panel lo pide él mismo (y esa solicitud supera a esta).
       const checklist = checklistDeResultado(ran.result)
-      void (checklist ? cambiar($, (p) => ({ ...invalidar(p), checklist })) : correrCheck($)).catch(() => {})
+      const vigente = async () => (await read($, panel)).solicitud === pedido.solicitud && correrCheck($)
+      void (checklist ? aplicarCheck($, pedido, { checklist, mensaje: null }) : vigente()).catch(() => {})
     } else if (tool === 'new' || tool === 'login' || tool === 'logout') {
       void refrescarProyecto($)
         .then(() => refrescarSesion($))
