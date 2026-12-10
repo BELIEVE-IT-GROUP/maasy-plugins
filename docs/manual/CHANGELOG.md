@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.2 (2026-12-10)
+
+- **Llaves, Feed y Reply**: conectar Instagram, aprobar y programar las piezas de la semana y activar los borradores de Reply es en `vibe.maasy.ai/control/llaves`, `/control/feed` y `/control/reply`, los enlaces que devuelven los servidores de Feed y Reply. El manual decía `maasy.ai/control/...` (capítulos 7, 12 y 13).
+- **Ads** sigue en `maasy.ai/control/ads`: es el enlace que da el servidor de Ads y adonde vuelve la conexión de una cuenta publicitaria.
+
 ## 1.4.1 (2026-12-10)
 
 - **Games**: aprobar y despublicar un juego es en la sección Games de `vibe.maasy.ai`, el enlace que devuelve el servidor de Maasy Games al mandar una versión a aprobar. El manual decía `maasy.ai/control/games` (capítulos 7 y 15).
