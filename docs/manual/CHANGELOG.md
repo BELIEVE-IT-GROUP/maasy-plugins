@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.4 (2026-12-10)
+
+- **Dónde está tu cuenta**: la web de Maasy donde ves tu marca, apruebas y pagas es `vibe.maasy.ai`. `maasy.ai` es el sitio público de Maasy (portada, blog, páginas de reserva y textos legales). El manual daba `maasy.ai` como dirección de la cuenta en el capítulo 1 (el recorrido y la regla de quién decide), en el 7 (la presentación de la web) y en el 8 (la sección **Cuenta y plan**).
+- Las demás menciones de "la web de Maasy" no llevan dirección y se refieren a la misma web de tu cuenta; quedan como estaban. Tampoco cambian el correo de soporte (`soporte@maasy.ai`) ni, en el capítulo 9, `https://maasy.ai` junto a `https://vibe.maasy.ai` en la lista de sitios que pueden mostrar tu app de Vibe.
+
 ## 1.4.3 (2026-12-10)
 
 - **Ads** también se usa en `vibe.maasy.ai`: conectar una cuenta publicitaria y aprobar o rechazar las tarjetas es en `vibe.maasy.ai/control/ads`. Con eso, todo lo que haces tú en Feed, Reply, Games y Ads queda en `vibe.maasy.ai`. El manual decía `maasy.ai/control/ads` (capítulos 7 y 15).

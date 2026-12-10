@@ -29,7 +29,7 @@ El pago se hace en la web de Maasy, nunca dentro del chat de Claude.
   <div class="vx-body">
     <div class="vx-flow">
       <div class="vx-node">Claude te avisa<small>"Esto es del plan Pro" y te da el enlace</small></div>
-      <div class="vx-node">Abres planes<small>maasy.ai, sección Cuenta y plan</small></div>
+      <div class="vx-node">Abres planes<small>vibe.maasy.ai, sección Cuenta y plan</small></div>
       <div class="vx-node vx-key">Pagas tú<small>Checkout de Maasy</small></div>
       <div class="vx-node">Vuelves a Claude<small>Tu marca ya sirve a los plugins</small></div>
     </div>
