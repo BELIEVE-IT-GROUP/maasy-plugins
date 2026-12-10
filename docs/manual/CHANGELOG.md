@@ -8,6 +8,22 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.0 (2026-12-10)
+
+Revisión de los 15 capítulos que el detector marcó como desfasados (auditoría del 2026-12-09, H08). Describe `maasy` 0.4.5, `maasy-vibe` 0.1.2, `maasy-motion` 0.2.8, `maasy-lens` 0.2.8, `maasy-aos` 0.1.3, `maasy-games` 0.1.3 y `maasy-ads` 0.2.0.
+
+- **`/maasy:marca`** (capítulo 3): el comando de todos los días. Abre una marca, crea con tu sí su carpeta `~/Maasy/<marca>/` con preferencias y bitácora, trae lo que hay en tu canvas y propone tres o cuatro movimientos. `/maasy:start` queda para crear. Capítulos 1, 2, 5, 16 y el glosario lo mencionan.
+- **Dónde se usa completo** (capítulo 1): en el chat de Claude pides piezas y las mandas al canvas; el panel, la carpeta de la marca y Motion, Lens y Vibe están en la pestaña Code.
+- **El núcleo**: pestaña "Pedir a Maasy" en el panel; las pestañas avisan cuando no tienen datos o cuando un refresco falló y muestran datos de una hora anterior. En la entrevista, Claude puede buscar referencias visuales en la web y tú eliges. Con el plan Pro, crear una marca que suma un cobro pide tu sí a una cotización.
+- **Vibe**: comando nuevo `/maasy-vibe:tienda` (tienda en modo prueba); al publicar, Claude ofrece mandar la app al canvas; el panel dice "Tu app está lista" solo con el checklist de la publicación actual completo.
+- **Motion**: el instalador sale del enlace que da Claude; aviso si la marca no tiene identidad visual; la tarjeta del canvas lleva el póster del gancho, el texto del gancho, las notas y el volumen.
+- **Lens**: unos 886 MB en total; la instalación muestra el tamaño y pide tu sí; ya no hace falta reconectar al terminar; paso al canvas; actualizaciones solo firmadas por Believe y sin cruzarse con una instalación.
+- **AOS**: pregunta qué sitio auditar y ofrece mandar auditorías y mediciones al canvas.
+- **Games**: la vista previa de una versión puede ir al canvas. **Ads**: cinco comandos nuevos (`conectar`, `metricas`, `simular`, `proponer` y `tarjetas`).
+- **Feed** (capítulo 12): la hora de publicación la eliges en la web; Claude ya no la propone.
+- **Capítulo 17**: filas nuevas para el panel, `/maasy:marca`, la cotización vencida, el checklist de Vibe, la sesión de Motion y la instalación de Lens.
+- El capítulo 8 se revisó y ya estaba al día.
+
 ## 1.3.1 (2026-11-27)
 
 - **Conector de Maasy en la cuenta:** capítulo 2 suma la sección "Si además tienes el conector de Maasy en tu cuenta". Explica que Claude Code usa uno solo de los dos servidores cuando apuntan a la misma URL (se queda con el de la cuenta, en `/mcp` **Maasy MCP** o el nombre que le ponga la app), que los comandos y el panel funcionan igual, que la sesión se inicia una sola vez y que, con el conector, Claude pide permiso la primera vez que usa cada herramienta.

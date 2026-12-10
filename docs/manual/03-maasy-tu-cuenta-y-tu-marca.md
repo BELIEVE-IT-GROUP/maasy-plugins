@@ -12,6 +12,7 @@ Qué queda guardado, campo por campo, está en el capítulo 4. Cómo lo usa el c
 - Deriva por ti ocho piezas: perfiles de cliente ideal, ángulos de venta, pilares de contenido, perfil de referencias, design system, biblioteca de ambientes, biblioteca de escenas y design.md.
 - Crea la marca con su cerebro ya cargado.
 - Te muestra el avance en un panel al lado del chat.
+- Abre tu marca cada vez que vuelves a trabajar, con `/maasy:marca`: su carpeta, lo que hay en tu canvas y qué hacer ahora.
 
 Los pilares de contenido y los ángulos de venta no se escriben a mano. Salen de tus respuestas. Tú puedes quitar los que no te sirvan, pero no inventarlos desde cero.
 
@@ -26,13 +27,13 @@ Detalle completo en el capítulo 2.
 
 ## Paso a paso: tu primera marca
 
-Escribe `/maasy:start`. Si ya tienes tu web o tu Instagram a mano, puedes escribirlos en el mismo comando: `/maasy:start misitio.com`. Claude no te los vuelve a preguntar.
+Escribe `/maasy:start`. Si ya tienes una marca y lo que quieres es trabajar con ella, no crear otra, Claude te manda a `/maasy:marca` (más abajo). Si ya tienes tu web o tu Instagram a mano, puedes escribirlos en el mismo comando: `/maasy:start misitio.com`. Claude no te los vuelve a preguntar.
 
 ### 1. Tu cuenta
 
 La primera vez, Claude abre una ventana del navegador para que entres con Google o con tu correo. Ahí mismo se crea tu cuenta gratis. Cuando terminas, vuelves a Claude y la entrevista sigue sola.
 
-Si la ventana no se abre, o la sesión no continúa, haz esto a mano: escribe `/mcp`, elige **maasy**, elige **Authenticate** y después vuelve a escribir `/maasy:start`.
+Si la ventana no se abre, o la sesión no continúa, haz esto a mano: escribe `/mcp`, elige el servidor de Maasy que aparezca (**maasy**, el conector de tu cuenta o el nombre que le ponga la app), elige **Authenticate** y después vuelve a escribir `/maasy:start`.
 
 ![Diseño aprobado: el alta de la cuenta dentro de Claude, con el panel a la derecha. En lo publicado el plan gratis no vence y no hay prueba de 14 días.](img/capturas/alta.png)
 
@@ -73,6 +74,8 @@ Tus fuentes y tus imágenes de producto quedan privadas. El logo es lo único qu
 
 Si tienes referencias visuales (marcas que te gustan, piezas que quisieras parecer), súbelas en esta misma parte. Claude mira cada imagen y describe su estilo. Maasy suma esas lecturas en un perfil de referencias y a partir de él arma tu design system, tu biblioteca de ambientes y tu biblioteca de escenas. Así tus piezas heredan un criterio visual propio y no el de cualquier plantilla.
 
+Si no tienes referencias a mano, Claude te ofrece buscarlas en la web y tú eliges cuáles quedan. De cada una te pregunta qué tipo de referencia es antes de subirla.
+
 En la web de Maasy este circuito se ve en el panel Anti-Look Maasy.
 
 ### 5. Lo que se genera solo
@@ -106,9 +109,25 @@ Con tus respuestas listas, Claude hace ocho derivaciones. Te muestra cada una y 
 
 Claude crea la marca con todo lo anterior y te da el enlace para verla en Maasy. Si faltaba algún archivo por procesar, te avisa cuál y lo intenta una vez más.
 
+Con el plan Pro, si la marca nueva suma un cobro, antes de crear nada Claude te muestra el monto en una tarjeta y espera tu respuesta. Solo con **Sí, agregarla** la crea. La cotización vale 10 minutos; si vence, Claude te muestra una nueva (capítulo 8).
+
 ![Diseño aprobado: la marca creada, con las seis partes del ADN completas y los pasos del recorrido.](img/capturas/marca-creada.png)
 
 El cerebro de tu marca se carga al crearla: tu ADN queda guardado para que cualquier plugin lo consulte. Con el tiempo se suman las piezas que apruebas y las que descartas.
+
+Con la marca creada, Claude te invita a escribir `/maasy:marca` para empezar a trabajar con ella.
+
+## Volver a tu marca: `/maasy:marca`
+
+`/maasy:marca` abre una marca para trabajar con ella en esta sesión. Es el comando de todos los días; `/maasy:start` es solo para crear.
+
+1. **Cuál marca.** La que escribas en el comando (`/maasy:marca Café Lumbre`). Si no escribes ninguna, la de la carpeta donde estás; si tu cuenta tiene una sola, esa; si no, te pregunta.
+2. **Su carpeta.** La primera vez, Claude te pregunta si crea la carpeta de tu marca en `~/Maasy/<nombre-de-la-marca>/` y te dice la ruta. Sin tu sí no crea nada. La carpeta lleva un archivo `CLAUDE.md` con tus preferencias de trabajo y una bitácora, y queda con historial local (git, sin subir a ninguna parte).
+3. **Lo que hay.** Claude trae el contexto de la marca y todo lo que hay en tu canvas, y anota en la bitácora lo que cambió desde la última vez: piezas nuevas y lo que aprobaste o descartaste, con tu motivo.
+4. **El saludo.** Una línea con el nombre de la marca, una frase con lo que espera tu decisión y tres o cuatro movimientos concretos para hoy. Cierra con "Dime cuál y arranco." y espera: no ejecuta nada por su cuenta.
+5. **Mientras trabajan.** Cada pieza sigue el método de Maasy. Claude puede sugerir un paso que la mejore, una vez por pieza; si dices que no, no lo repite. Al terminar cada pieza suma su línea a la bitácora.
+
+En la carpeta de tu marca nunca se guardan el método de Maasy, una copia de tu ADN, llaves ni datos de tus clientes. El ADN y el método se piden a Maasy cada vez. Si estás en el chat común de Claude, sin carpeta ni panel, Claude te lo dice una vez y sigue con lo que se puede hacer ahí.
 
 ## El panel de Maasy en Claude
 
@@ -118,9 +137,12 @@ El panel vive a la derecha de la conversación y es único para todos los plugin
 |---|---|
 | Crear | El avance de tu entrevista por parte y la marca activa |
 | Cuenta | Tu plan, cuántas marcas usas y el enlace a la web de Maasy |
+| Pedir a Maasy | El catálogo de lo que puedes pedirle a Maasy para tu marca |
 | Vibe, Motion, Lens, Feed, Reply, AOS | Lo que cada plugin aporta, apenas lo instalas |
 
 Sobre el cuadro de texto hay una franja corta que dice en qué estás (por ejemplo, "Entrevista, pregunta 2") con los botones **Abrir panel** y **Ocultar**.
+
+Cada pestaña muestra solo lo que manda su propio plugin. Si una pestaña no tiene datos, dice "Sin datos por ahora" y que `/maasy-panel` los vuelve a pedir. Si un refresco falla después de uno bueno, la pestaña conserva lo que tenía pero lo avisa: "Sin actualizar: datos de las 10:42", con el motivo (por ejemplo, que el servidor no respondió). El siguiente refresco bueno quita el aviso.
 
 ## Leer tu CRM
 

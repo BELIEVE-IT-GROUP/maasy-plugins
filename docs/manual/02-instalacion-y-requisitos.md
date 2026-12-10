@@ -31,7 +31,7 @@ Si Claude pregunta si confías en la carpeta, elige **Yes, I trust this folder**
 
 **3. Abre una conversación nueva.** Claude carga los plugins al empezar una conversación. Si instalaste con una abierta, cierra y abre otra.
 
-**4. Empieza con `/maasy:start`.** Es el siguiente capítulo.
+**4. Empieza con `/maasy:start`.** Es el siguiente capítulo. Cuando tu marca ya existe, cada sesión de trabajo empieza con `/maasy:marca`.
 
 ![Diseño aprobado: Claude pide permiso para instalar el plugin y, al terminar, ofrece los comandos de Maasy. En la versión publicada el comando para empezar es /maasy:start.](img/capturas/instalar-plugin.png)
 
@@ -54,7 +54,7 @@ Cada uno se instala igual, con una línea, y se activa abriendo una conversació
 
 ## Qué ves después de instalar
 
-El plugin `maasy` agrega un panel al lado de la conversación y una franja pequeña sobre el cuadro de texto. El panel tiene una pestaña **Crear** (el avance de tu marca) y una pestaña **Cuenta**. Cada plugin que sumas agrega su propia pestaña. Es un solo panel para todo.
+El plugin `maasy` agrega un panel al lado de la conversación y una franja pequeña sobre el cuadro de texto. El panel tiene una pestaña **Crear** (el avance de tu marca), una pestaña **Cuenta** y una pestaña **Pedir a Maasy** con lo que puedes pedirle. Cada plugin que sumas agrega su propia pestaña. Es un solo panel para todo.
 
 El panel no hace nada hasta que usas Maasy por primera vez. Si no lo ves, escribe `/maasy-panel`.
 
@@ -83,7 +83,7 @@ Los plugins se pueden instalar para toda tu cuenta de Claude o solo para un proy
 
 ## Preguntas frecuentes
 
-**¿Necesito Claude Code o me sirve Claude Desktop?** Sirven los dos. Los comandos y el panel son los mismos.
+**¿Necesito Claude Code o me sirve Claude Desktop?** Sirven los dos, siempre en la pestaña **Code** de la app o en Claude Code. Ahí los comandos y el panel son los mismos. En el chat común de Claude puedes pedir piezas y mandarlas a tu canvas, pero no hay panel ni carpeta de tu marca, y Motion, Lens y Vibe no corren (capítulo 1).
 
 **Instalé y no aparece el comando.** Abre una conversación nueva. Si sigue sin aparecer, escribe `/plugin` y revisa que `maasy` figure como instalado.
 

@@ -2,13 +2,13 @@
 
 `maasy-lens` desarma un video público a partir de un link: el gancho de los primeros tres segundos, la transcripción con tiempos, el texto en pantalla, una hoja con los cuadros clave y las métricas. Con eso tu Claude explica por qué funciona y cómo adaptar la fórmula a tu marca, sin copiar el video ni el guion.
 
-> Disponible en la tienda (versión 0.2.3).
+> Disponible en la tienda (versión 0.2.8).
 
 ## Para qué sirve
 
 - Entender por qué un Reel, un TikTok o un Short de otra marca funciona.
 - Sacar la fórmula (el gancho, la estructura, el cierre) y proponer cómo adaptarla a tu marca.
-- Guardar ese análisis en tu cerebro de Maasy, si tú lo apruebas.
+- Guardar ese análisis en tu cerebro de Maasy y mandarlo a tu canvas, si tú lo apruebas.
 
 Funciona con Instagram, TikTok, YouTube, Facebook y X.
 
@@ -16,7 +16,7 @@ Funciona con Instagram, TikTok, YouTube, Facebook y X.
 
 - Un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior.
 - El plugin `maasy-lens`. Funciona sin cuenta de Maasy. Para guardar en el cerebro necesitas `maasy` con tu sesión y el plan Pro.
-- Espacio libre: la instalación baja unos 95 MB de herramientas y un modelo de transcripción de 547 MB.
+- Espacio libre: la instalación completa ocupa unos 886 MB, casi todo el modelo de transcripción.
 
 ## Cómo se instala
 
@@ -25,13 +25,14 @@ Funciona con Instagram, TikTok, YouTube, Facebook y X.
 /maasy-lens:estado
 ```
 
-`/maasy-lens:estado` revisa si todo está instalado. Si falta algo, te explica qué va a instalar antes de hacerlo y te pide permiso:
+`/maasy-lens:estado` revisa si todo está instalado. Si falta algo, antes de bajar nada te muestra cuánto ocupa cada parte, el total y cuánto tarda. Después te pregunta con una tarjeta: **Instalar** o **Ahora no**. Sin tu sí no se baja nada.
 
 - Instala en tu carpeta `~/.maasy-lens`: el gestor de Python, las dependencias, la herramienta de análisis, el modelo de transcripción y los programas de audio y video (whisper-cli, deno, ffmpeg y ffprobe).
 - Cada archivo se verifica antes de usarse. Si uno solo no coincide, se detiene sin instalar nada.
+- Lo nuevo se arma aparte y reemplaza a lo anterior solo al final. Si algo falla a mitad de camino, o el Mac se apaga, queda lo que tenías.
 - Lens nunca lee cookies ni sesiones de ninguna red.
 
-Al terminar, escribe `/mcp`, elige **belens** y **Reconectar**. Reiniciar Claude no alcanza: Claude guarda el fallo de conexión durante 15 minutos. Después vuelve a correr `/maasy-lens:estado`.
+Al terminar no hace falta reconectar: las herramientas de Lens aparecen solas en la misma conversación y Claude vuelve a revisar el estado. Solo si después de un minuto sigue diciendo que falta, escribe `/mcp`, elige **belens** y **Reconectar**. Reiniciar la conversación no alcanza: Claude guarda el fallo de conexión durante 15 minutos.
 
 ## Paso a paso
 
@@ -64,6 +65,8 @@ La primera vez en la conversación, Claude te recuerda el aviso de uso responsab
 
 Guardar pide dos pasos tuyos: responder esa tarjeta y dar el permiso de la herramienta. Sin los dos, nada se escribe.
 
+**5. Al canvas, si quieres.** Hayas guardado o no en el cerebro, si tienes una marca en Maasy, Claude te pregunta si manda el análisis al canvas de tu marca. Solo con tu sí lo envía y te da el enlace. Ahí lo apruebas o lo descartas tú, en la web de Maasy.
+
 ## La pestaña Lens del panel
 
 Muestra los últimos análisis hechos en este Mac: la red, la cuenta, la duración, el gancho de 0 a 3 segundos y si el análisis está hecho, por aprobar o ya en el cerebro. Y el estado de la instalación. Solo lee archivos de Lens en tu Mac y no llama a la red.
@@ -78,14 +81,14 @@ Todo lo que viene del video (el texto de la descripción, la transcripción, el 
 
 - Solo funciona con videos públicos. Si el video es privado o pide iniciar sesión, Lens lo dice y no ofrece otra vía.
 - Los videos se guardan en tu Mac y se borran solos a los 30 días.
-- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Si una actualización falla, queda la versión que ya tenías.
+- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Solo instala una versión publicada y firmada por Believe, y verifica cada archivo antes de usarlo. Instalar y actualizar nunca corren a la vez. Si una actualización falla, queda la versión que ya tenías.
 - Si una muestra de red falla y todo lo demás está listo, lo más probable es que esa red cambió algo.
 
 ## Preguntas frecuentes
 
 **¿Funciona en Windows o en un Mac sin chip Apple?** No. Lens es solo para Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior.
 
-**Dice que `ver_video` no existe.** Lens no está instalado o no está conectado. Corre `/maasy-lens:estado` y, al terminar, reconecta con `/mcp`.
+**Dice que `ver_video` no existe.** Lens no está instalado todavía. Corre `/maasy-lens:estado` y acepta la instalación. Si al terminar sigue sin aparecer, reconecta con `/mcp`.
 
 **¿Puedo borrar un análisis que ya guardé en mi cerebro?** Sí, con `maasy_forget_brand_brain_item`. No exige plan Pro, solo acceso a la marca.
 

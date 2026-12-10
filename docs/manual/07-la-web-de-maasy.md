@@ -48,7 +48,7 @@ Abajo está el cerebro: cuántas piezas y notas tiene cada grupo (marca, públic
 
 ## El canvas
 
-El canvas es la bandeja de entrada de todo lo que hacen tus plugins. Cada pieza llega como una tarjeta dentro de una sesión llamada **Desde Claude**, con su plugin, su canal (Instagram, web, correo, TikTok, YouTube) y su estado.
+El canvas es la bandeja de entrada de todo lo que hacen tus plugins. Cada pieza llega como una tarjeta dentro de una sesión llamada **Desde Claude**, con su plugin, su canal (Instagram, web, correo, TikTok, YouTube) y su estado. Llegan solo las que aceptaste mandar desde Claude: una app publicada con Vibe, un video de Motion con su póster y su gancho, un análisis de Lens, una auditoría o una medición de AOS, o la vista previa de un juego. Si mandas de nuevo una pieza que sigue pendiente, su tarjeta se actualiza en vez de duplicarse.
 
 | Estado | Qué significa |
 |---|---|

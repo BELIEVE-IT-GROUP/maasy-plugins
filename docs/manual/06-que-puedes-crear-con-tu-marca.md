@@ -48,7 +48,7 @@ Propón tres conceptos de campaña para el Día de la Madre y dime cuál de nues
 
 ### Páginas y apps
 
-Una landing, un sitio o una app salen de Maasy Vibe, con tu paleta, tu tipografía y tu voz tomadas de tu ADN (capítulo 9). Quedan publicadas y también llegan al canvas.
+Una landing, un sitio o una app salen de Maasy Vibe, con tu paleta, tu tipografía y tu voz tomadas de tu ADN (capítulo 9). Quedan publicadas y, si dices que sí, también llegan al canvas. Una tienda en línea en modo prueba se crea con `/maasy-vibe:tienda`.
 
 ```pedido
 Hazme una landing para la lista de espera de la nueva cohorte.
@@ -57,7 +57,7 @@ Crea una página de precios con tres planes.
 
 ### Videos
 
-Un reel, un video de lanzamiento o una pieza animada salen de Maasy Motion, con tu kit de marca (capítulo 10).
+Un reel, un video de lanzamiento o una pieza animada salen de Maasy Motion, con tu kit de marca (capítulo 10). Al canvas llegan con su póster, el texto del gancho y el estado de tus notas.
 
 ```pedido
 Un reel de 15 segundos para lanzar el termo nuevo, con gancho en forma de pregunta.
@@ -65,7 +65,7 @@ Un reel de 15 segundos para lanzar el termo nuevo, con gancho en forma de pregun
 
 ### A partir de lo que ya funciona en el mercado
 
-Con Maasy Lens (capítulo 11) desarmas un video de otra marca y Claude propone cómo adaptar su fórmula a la tuya, sin copiar nada.
+Con Maasy Lens (capítulo 11) desarmas un video de otra marca y Claude propone cómo adaptar su fórmula a la tuya, sin copiar nada. Si quieres, el análisis también llega a tu canvas.
 
 ```pedido
 Mira este reel y dime qué fórmula usa. Después proponme una versión para nuestra marca.

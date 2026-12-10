@@ -48,6 +48,7 @@ Al conectar un plugin, Maasy te muestra una pantalla de consentimiento con los p
 - Las llaves de IA que usa la medición de AOS se pegan en la web, se guardan cifradas y no se muestran después: solo su proveedor y sus últimos cuatro caracteres.
 - Los secretos de tus apps publicadas (de Vibe) se agregan en la web. El valor no vuelve a mostrarse.
 - Las llaves de Motion se quedan en tu Mac.
+- Lens y la app de Motion se actualizan solos y solo instalan versiones publicadas por Believe, con cada archivo verificado. Si algo falla, queda la versión que tenías.
 - Nunca pegues una llave, un token o una contraseña en el chat. Ningún plugin te las pide ahí.
 
 ## Archivos y marca
@@ -55,6 +56,7 @@ Al conectar un plugin, Maasy te muestra una pantalla de consentimiento con los p
 - Fuentes e imágenes de producto **no son públicas**.
 - El logo es lo único con una copia pública, porque aparece en tus landings, correos y anuncios.
 - Los archivos que Claude te pide subir los eliges tú. Nunca sube un archivo que no elegiste.
+- La carpeta de tu marca en tu computador (`~/Maasy/<marca>/`, la crea `/maasy:marca` solo con tu sí) guarda tus preferencias y una bitácora. Nunca guarda el método de Maasy, una copia del ADN, llaves ni datos de tus clientes. Su historial es local y no se sube a ninguna parte.
 
 ## Texto de terceros
 

@@ -46,7 +46,7 @@ Los permisos son por marca y vencen (90 días por defecto):
 2. Pide el método de contenido de BeFeed y sigue su guía, parte por parte.
 3. Antes de escribir, lee el cierre de la semana anterior, tu marca y tus métricas.
 4. Crea la semana y cada pieza. Antes de guardar cada una, pasa el texto por el chequeo de voz del servidor y corrige lo que marque.
-5. Cuando una pieza queda lista para revisión, la pasa a filtros. Si quieres una hora, Claude la deja como propuesta.
+5. Cuando una pieza queda lista para revisión, la pasa a filtros. La hora de publicación la eliges tú en la web de Maasy: desde Claude no se proponen horas ni se publica.
 
 ![Diseño aprobado: la semana de ejemplo en borrador. El plan de la semana y el chequeo de voz coinciden con el plugin; las tarjetas y las pantallas pueden verse distintas.](img/capturas/feed-semana.png)
 

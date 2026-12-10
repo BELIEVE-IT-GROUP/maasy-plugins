@@ -56,7 +56,7 @@ Reglas que conviene conocer:
 
 ## Referencias de marca y Anti-Look Maasy
 
-Las referencias son marcas, piezas o imágenes que te gustan. Las subes en la parte visual de la entrevista.
+Las referencias son marcas, piezas o imágenes que te gustan. Las subes en la parte visual de la entrevista. Si no tienes, Claude puede buscarlas en la web y tú eliges cuáles quedan; de cada una te pregunta qué tipo de referencia es.
 
 1. Claude mira cada imagen y describe su estilo.
 2. Maasy junta esas lecturas en un perfil de referencias de tu marca.
