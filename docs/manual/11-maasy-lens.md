@@ -2,7 +2,7 @@
 
 `maasy-lens` desarma un video público a partir de un link: el gancho de los primeros tres segundos, la transcripción con tiempos, el texto en pantalla, una hoja con los cuadros clave y las métricas. Con eso tu Claude explica por qué funciona y cómo adaptar la fórmula a tu marca, sin copiar el video ni el guion.
 
-> Disponible en la tienda (versión 0.2.8).
+> Disponible en la tienda (versión 0.2.9).
 
 ## Para qué sirve
 
@@ -15,6 +15,7 @@ Funciona con Instagram, TikTok, YouTube, Facebook y X.
 ## Qué necesitas
 
 - Un Mac. Con chip Apple (M1 o más nuevo) y macOS 13 o superior, no necesitas nada más. En un Mac con Intel, Lens usa ffmpeg, whisper.cpp y deno de Homebrew: instálalos antes con `brew install ffmpeg whisper-cpp deno`.
+- Claude Code, en la terminal o en la pestaña **Code** de la app de Claude. Lens es un plugin de Claude Code: arranca programas en tu Mac, y eso no se puede desde claude.ai ni desde el chat común de la app.
 - El plugin `maasy-lens`. Funciona sin cuenta de Maasy. Para guardar en el cerebro necesitas `maasy` con tu sesión y el plan Pro.
 - Espacio libre: la instalación completa ocupa unos 886 MB, casi todo el modelo de transcripción.
 
@@ -81,12 +82,14 @@ Todo lo que viene del video (el texto de la descripción, la transcripción, el 
 
 - Solo funciona con videos públicos. Si el video es privado o pide iniciar sesión, Lens lo dice y no ofrece otra vía.
 - Los videos se guardan en tu Mac y se borran solos a los 30 días.
-- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Solo instala una versión publicada y firmada por Believe, y verifica cada archivo antes de usarlo. Instalar y actualizar nunca corren a la vez. Si una actualización falla, queda la versión que ya tenías.
+- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Solo instala una versión publicada y firmada por Believe, y verifica cada archivo antes de usarlo. Instalar y actualizar nunca corren a la vez. Si una actualización falla, queda la versión que ya tenías. Si el Mac se apaga a mitad de un cambio, Lens lo deshace al arrancar; si no puede, no arranca y te dice que escribas a soporte.
 - Si una muestra de red falla y todo lo demás está listo, lo más probable es que esa red cambió algo.
 
 ## Preguntas frecuentes
 
 **¿Funciona en Windows o en un Mac con Intel?** En Windows no: Lens es solo para Mac. En un Mac con Intel sí, con ffmpeg, whisper.cpp y deno de Homebrew. Si falta alguno, la instalación te dice cuál y no instala nada.
+
+**¿Lo puedo usar en claude.ai?** No. Lens corre solo en Claude Code, en la terminal o en la pestaña **Code** de la app, porque usa programas instalados en tu Mac. En claude.ai puedes ver el análisis que ya guardaste en tu cerebro, pero no desarmar un video nuevo.
 
 **Dice que `ver_video` no existe.** Lens no está instalado todavía. Corre `/maasy-lens:estado` y acepta la instalación. Si al terminar sigue sin aparecer, reconecta con `/mcp`.
 

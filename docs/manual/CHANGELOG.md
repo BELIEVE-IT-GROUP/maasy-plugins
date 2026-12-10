@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.6 (2026-12-10)
+
+- Describe `maasy-lens` 0.2.9. El capítulo 11 aclara que Lens es un plugin de Claude Code (terminal o pestaña **Code** de la app) y que en claude.ai no corre, con una pregunta frecuente sobre eso.
+- Si una instalación o actualización de Lens quedó a medias y no se puede deshacer, Lens no arranca y pide escribir a soporte, en vez de arrancar con una mezcla de versiones.
+
 ## 1.4.5 (2026-12-10)
 
 - Describe `maasy-vibe` 0.1.3. Si el correo de acceso a tu tienda no llega, Claude te manda a reenviarlo desde `vibe.maasy.ai/control`, sección **Tu tienda**. Antes decía `maasy.ai/control`.

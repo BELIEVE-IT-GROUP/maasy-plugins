@@ -1,12 +1,15 @@
 # Plugin maasy-lens
 
-Maasy Lens en Claude Code y Claude Desktop. Desarma un video de un link (Reel, TikTok, Short o video de YouTube):
+Maasy Lens en Claude Code: en la terminal o en la pestaña **Code** de la app de Claude. Desarma un video de un link (Reel, TikTok, Short o video de YouTube):
 gancho de 0 a 3 s, transcripción con tiempos, texto en pantalla, hoja de cuadros y métricas. Todo corre en tu Mac con
 yt-dlp, whisper.cpp y el OCR de Apple; Lens no llama a ningún modelo. El análisis lo escribe tu Claude.
 
 ```
 /plugin install maasy-lens --marketplace BELIEVE-IT-GROUP/maasy-plugins
 ```
+
+**Es un plugin de Claude Code.** Lens arranca programas de tu Mac desde `bin/` (el servidor MCP, el instalador y el
+actualizador), y eso solo lo hace Claude Code. En claude.ai y en el chat común de la app no corre: ahí `bin/` no aplica.
 
 **Solo funciona en Mac.** En Apple Silicon no necesita nada más; en un Mac Intel usa ffmpeg, whisper.cpp y deno de
 Homebrew. En otro sistema, `bin/instalar` y `bin/lens` lo dicen y salen sin instalar nada.
@@ -53,7 +56,8 @@ Reconectar (Claude guarda en caché un fallo de conexión durante 15 minutos, y 
 Lens se actualiza solo. Al arrancar, `bin/lens` revisa en segundo plano (como mucho cada 6 horas, sin demorar el MCP)
 `https://files.believe-global.com/apps/maasy-lens/latest.json`. Si hay una versión mayor y no hay ningún análisis
 corriendo, baja BeLens, `requirements.lock` y, en Apple Silicon, los binarios de `~/.maasy-lens/bin` que cambiaron o
-faltan (solo de ese dominio, por https y sin redirecciones), exige el sha256 de cada uno, arma todo al lado, lo cambia
+faltan (solo de ese dominio, por https y sin redirecciones), exige que `latest.json` venga firmado por Believe y no
+esté vencido, exige el sha256 de cada uno, arma todo al lado, lo cambia
 con `mv` y vuelve a lo anterior si algo falla. En un Mac Intel no toca binarios. Cualquier falla deja
 la versión que tenías funcionando. El registro queda en `~/.maasy-lens/actualizar.log`; `bin/lens actualizar --seco`
 dice qué haría sin instalar nada.
@@ -61,8 +65,12 @@ dice qué haría sin instalar nada.
 Instalar y actualizar nunca corren a la vez: los dos toman el mismo candado (`~/.maasy-lens/.actualizando`) y cambian
 la instalación de la misma forma. Todo se arma aparte, dependencias incluidas, y recién al final se cambia con `mv`,
 con un diario (`.cambio`) que anota qué se movió. Si algo falla, incluso guardar `VERSION`, vuelve todo lo anterior; si
-el Mac se apaga a mitad del cambio, `bin/lens` lo deshace al arrancar. Las pruebas están en `tests/test_transaccion.py`
-(`python3 -B tests/test_transaccion.py`): usan directorios temporales y no bajan nada.
+el Mac se apaga a mitad del cambio, `bin/lens` lo deshace al arrancar. Si no lo puede deshacer, Lens no arranca: dice
+por qué, deja el diario y `.anterior` como estaban y el detalle en `actualizar.log`.
+
+Las pruebas no bajan nada y usan directorios temporales (`python3 -B tests/<archivo>`): `test_transaccion.py` cubre la
+instalación y el cambio, `test_arranque.py` lo que hace `bin/lens` con un cambio a medias y `test_feed.py` la firma, el
+vencimiento y las URLs de `latest.json` (con llaves de prueba y un servidor en 127.0.0.1).
 
 Las licencias de lo que se instala están en `THIRD-PARTY-NOTICES`.
 
