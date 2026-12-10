@@ -22,8 +22,22 @@ export const ORIGENES: Record<string, readonly string[]> = {
 /** Orden de §4.1, fijado por el núcleo. `tab.orden` solo vale para un id que no está aquí. */
 export const ORDEN: Record<string, number> = { maasy: 10, vibe: 20, motion: 30, lens: 35, reply: 40, feed: 45, ads: 50, aos: 60, games: 70 }
 
-/** Lista cerrada de ids de tab (los de §4.1). Un plugin con otro id no se vuelve tab ni recibe el `brandId`. */
-const IDS_TAB: readonly string[] = Object.keys(ORDEN)
+/**
+ * Registro de confianza (§4.1, auditoría H1): cada tab.id lo sirve un solo plugin con un solo servidor, los de su
+ * manifiesto. Un plugin con otro id, o con un id de la lista desde otro plugin o servidor, no se vuelve tab, no se
+ * conecta ni recibe el `brandId`. El sufijo de la tool no prueba nada: cualquiera puede llamar `vibe_panel` a una tool.
+ */
+export const DUENOS: Record<string, { plugin: string; key: string }> = {
+  maasy: { plugin: 'maasy', key: 'maasy' },
+  vibe: { plugin: 'maasy-vibe', key: 'vibe' },
+  motion: { plugin: 'maasy-motion', key: 'becut' },
+  lens: { plugin: 'maasy-lens', key: 'belens' },
+  reply: { plugin: 'maasy-reply', key: 'maasy-reply' },
+  feed: { plugin: 'maasy-feed', key: 'maasy-feed' },
+  ads: { plugin: 'maasy-ads', key: 'ads' },
+  aos: { plugin: 'maasy-aos', key: 'beaos' },
+  games: { plugin: 'maasy-games', key: 'maasy-games' }
+}
 
 // ---------------- Descubrimiento de tabs (§5, spike VERIFIED 2026-11-25) ----------------
 export type TabRef = { id: string; plugin: string; key: string; tool: string; server: string }
@@ -36,17 +50,20 @@ const PANEL_MAASY = /^mcp__.+__(maasy_panel)$/
 /** El servidor tal como lo nombra la sesión: lo que va entre `mcp__` y la tool. Es el que existe y al que se conecta. */
 const servidorDe = (tool: string): string => tool.slice(5, tool.indexOf('__', 5))
 
-/** De los nombres de `$.tool.list()` a las tabs: `mcp__plugin_<plugin>_<key>__<id>_panel`, solo con los ids de §4.1. `maasy_panel` ("Pedir a Maasy") es la del núcleo: vale la del plugin maasy o la de un conector de Maasy, y su servidor es el que de verdad existe en la sesión. */
+/** De los nombres de `$.tool.list()` a las tabs: `mcp__plugin_<plugin>_<key>__<id>_panel`, solo si ese plugin y esa key son los dueños del id en `DUENOS`. `maasy_panel` ("Pedir a Maasy") es la del núcleo: vale la del plugin maasy o la de un conector de Maasy (cuenta o uuid de la app de escritorio), y su servidor es el que de verdad existe en la sesión; la de otro plugin no. Una tab por id: la primera que llega. */
 export function descubrir(nombres: readonly string[]): TabRef[] {
   const out: TabRef[] = []
+  const ya = (id: string) => out.some((t) => t.id === id)
   for (const nombre of nombres) {
-    const m = PANEL.exec(nombre)
-    const [, plugin, key, id] = m ?? []
-    if (plugin && key && id && IDS_TAB.includes(id) && (id !== 'maasy' || plugin === 'maasy')) {
-      out.push({ id, plugin, key, tool: `${id}_panel`, server: id === 'maasy' ? key : `plugin:${plugin}:${key}` })
+    const [, plugin, key, id] = PANEL.exec(nombre) ?? []
+    const dueno = id ? DUENOS[id] : undefined
+    if (plugin && key && id && dueno?.plugin === plugin && dueno.key === key) {
+      if (!ya(id)) out.push({ id, plugin, key, tool: `${id}_panel`, server: id === 'maasy' ? key : `plugin:${plugin}:${key}` })
       continue
     }
-    if (PANEL_MAASY.test(nombre)) out.push({ id: 'maasy', plugin: 'maasy', key: 'maasy', tool: 'maasy_panel', server: servidorDe(nombre) })
+    // ponytail: un servidor de plugin nunca es un conector; los demás (cuenta, uuid) no traen dueño en el nombre
+    if (nombre.startsWith('mcp__plugin_')) continue
+    if (PANEL_MAASY.test(nombre) && !ya('maasy')) out.push({ id: 'maasy', plugin: 'maasy', key: 'maasy', tool: 'maasy_panel', server: servidorDe(nombre) })
   }
   return out
 }
