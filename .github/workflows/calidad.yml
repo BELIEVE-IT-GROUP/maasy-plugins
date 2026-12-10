@@ -40,9 +40,6 @@ jobs:
       - name: Paneles (claude plugin test)
         if: ${{ !cancelled() }}
         run: scripts/ci/check.sh paneles
-      - name: Maasy Lens (instalación transaccional)
-        if: ${{ !cancelled() }}
-        run: scripts/ci/check.sh lens
       - name: Manual (publish-self-test)
         if: ${{ !cancelled() }}
         run: scripts/ci/check.sh manual
@@ -52,6 +49,15 @@ jobs:
       - name: Bundle de maasy-vibe (versión y commit de believable)
         if: ${{ !cancelled() }}
         run: scripts/ci/check.sh vibe
+
+  # Maasy Lens solo instala en Mac (su instalador corta en otro sistema): sus pruebas corren en macOS.
+  lens:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Maasy Lens (instalación transaccional)
+        run: scripts/ci/check.sh lens
 
   # Reconstruye el bundle de maasy-vibe en el commit de believable que declara y compara los bytes. believable es
   # privado: corre solo si el repo tiene el secreto BELIEVABLE_READ_TOKEN (lectura de believable). Hoy no existe y
