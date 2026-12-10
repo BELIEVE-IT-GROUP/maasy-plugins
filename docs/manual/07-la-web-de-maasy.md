@@ -1,6 +1,6 @@
 # La web de Maasy para quien llega de Claude
 
-La web de Maasy (maasy.ai) es el panel de control de tu cuenta. Claude trabaja; aquí decides. Es donde ves tu marca, apruebas lo que Claude preparó, conectas tus cuentas y pones tus llaves. Para quien llega desde Claude, la web se reduce a lo que ese recorrido usa.
+La web de Maasy (vibe.maasy.ai) es el panel de control de tu cuenta. Claude trabaja; aquí decides. Es donde ves tu marca, apruebas lo que Claude preparó, conectas tus cuentas y pones tus llaves. Para quien llega desde Claude, la web se reduce a lo que ese recorrido usa. La dirección maasy.ai es el sitio público de Maasy, con la portada, el blog, las páginas de reserva y los textos legales; tu cuenta se abre en vibe.maasy.ai.
 
 ```figura
 <figure class="vx-fig" data-alt="Recorrido en siete pasos: instalar, cuenta, entrevista, marca creada, un plugin genera una pieza, la pieza llega al canvas como tarjeta, tú la apruebas o descartas.">

@@ -45,7 +45,7 @@ Los plugins que hay hoy y su estado:
 
 ## Qué hace Claude y qué haces tú
 
-Esta es la regla que ordena todo el manual. Claude lee, redacta y propone. Tú decides en la web de Maasy lo que sale al mundo, lo que gasta plata o lo que toca una cuenta tuya.
+Esta es la regla que ordena todo el manual. Claude lee, redacta y propone. Tú decides en la web de Maasy (vibe.maasy.ai) lo que sale al mundo, lo que gasta plata o lo que toca una cuenta tuya.
 
 ```figura
 <figure class="vx-fig" data-alt="Dos columnas. En Claude: leer, redactar, proponer, dejar borradores. En la web de Maasy, tú: aprobar, publicar, enviar, conectar cuentas y poner llaves.">
@@ -79,7 +79,7 @@ Tres cosas que Claude nunca hace por sí solo: enviar un mensaje a un cliente tu
 1. Instalas el plugin `maasy` y creas tu cuenta gratis con `/maasy:start`.
 2. Claude te hace una entrevista en tarjetas y crea tu marca con su ADN.
 3. Cuando vuelves a trabajar con tu marca, escribes `/maasy:marca`: la abre, te cuenta lo que hay en tu canvas y te propone por dónde seguir.
-4. Ves tu marca en la web de Maasy (maasy.ai).
+4. Ves tu marca en la web de Maasy (vibe.maasy.ai).
 5. Cuando quieres que tus plugins trabajen con tu marca, pasas al plan Pro.
 6. Cada plugin crea piezas. Llegan al canvas de Maasy como tarjetas y tú las apruebas o las descartas.
 7. Lo que apruebas y lo que descartas enseña a tu cerebro qué te gusta.
