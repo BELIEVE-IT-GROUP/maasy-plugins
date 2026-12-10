@@ -48,7 +48,7 @@ Al conectar un plugin, Maasy te muestra una pantalla de consentimiento con los p
 - Las llaves de IA que usa la medición de AOS se pegan en la web, se guardan cifradas y no se muestran después: solo su proveedor y sus últimos cuatro caracteres.
 - Los secretos de tus apps publicadas (de Vibe) se agregan en la web. El valor no vuelve a mostrarse.
 - Las llaves de Motion se quedan en tu Mac.
-- Lens y la app de Motion se actualizan solos y solo instalan versiones publicadas por Believe, con cada archivo verificado. Si algo falla, queda la versión que tenías.
+- Lens y la app de Motion se actualizan solos y solo instalan versiones publicadas por Believe, con cada archivo verificado. Si algo falla, queda la versión que tenías. Lens además exige que el anuncio de la versión venga firmado por Believe y vigente, y si un cambio quedó a medias y no se puede deshacer, no arranca.
 - Nunca pegues una llave, un token o una contraseña en el chat. Ningún plugin te las pide ahí.
 
 ## Archivos y marca

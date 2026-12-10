@@ -8,6 +8,13 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.8 (2026-12-10)
+
+- Describe `maasy-vibe` 0.1.4. El checklist del panel vale solo para la publicación que revisó: publicar de nuevo, empezar otra comprobación o cambiar de publicación lo borra. Mientras trabaja, la franja dice "Publicando…" o "Comprobando el checklist…" (capítulos 9 y 17).
+- En una app con cuentas, el panel distingue los helpers de login de la plantilla de una librería de autenticación sola. Con la librería sola no da la app por lista y propone "Comprueba el login" (capítulos 9 y 17).
+- Precisiones: el panel solo toma como de Maasy el servidor del plugin y el conector de tu cuenta (capítulo 3), y Lens instala una versión solo si su anuncio viene firmado por Believe y vigente (capítulos 11 y 16).
+- Los capítulos 3, 9, 11, 15 y 16 quedan revisados contra los plugins actuales. El 15 ya estaba al día.
+
 ## 1.4.7 (2026-12-10)
 
 - Describe `maasy` 0.4.6. El panel solo toma como de Maasy el servidor del plugin y el conector de Maasy de tu cuenta (también cuando la app de escritorio lo nombra con un identificador). Las herramientas `maasy_*` de otro plugin o de otro conector ya no cambian tu marca activa ni las pestañas, y la pestaña del núcleo se pide solo al servidor de Maasy (capítulo 2).

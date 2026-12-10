@@ -82,7 +82,7 @@ Todo lo que viene del video (el texto de la descripción, la transcripción, el 
 
 - Solo funciona con videos públicos. Si el video es privado o pide iniciar sesión, Lens lo dice y no ofrece otra vía.
 - Los videos se guardan en tu Mac y se borran solos a los 30 días.
-- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Solo instala una versión publicada y firmada por Believe, y verifica cada archivo antes de usarlo. Instalar y actualizar nunca corren a la vez. Si una actualización falla, queda la versión que ya tenías. Si el Mac se apaga a mitad de un cambio, Lens lo deshace al arrancar; si no puede, no arranca y te dice que escribas a soporte.
+- Lens se actualiza solo, como mucho cada 6 horas y sin interrumpir un análisis en curso. Solo instala una versión publicada por Believe, con su anuncio firmado y vigente, y verifica cada archivo antes de usarlo. Instalar y actualizar nunca corren a la vez. Si una actualización falla, queda la versión que ya tenías. Si el Mac se apaga a mitad de un cambio, Lens lo deshace al arrancar; si no puede, no arranca y te dice que escribas a soporte.
 - Si una muestra de red falla y todo lo demás está listo, lo más probable es que esa red cambió algo.
 
 ## Preguntas frecuentes

@@ -142,7 +142,7 @@ El panel vive a la derecha de la conversación y es único para todos los plugin
 
 Sobre el cuadro de texto hay una franja corta que dice en qué estás (por ejemplo, "Entrevista, pregunta 2") con los botones **Abrir panel** y **Ocultar**.
 
-Cada pestaña muestra solo lo que manda su propio plugin. Si una pestaña no tiene datos, dice "Sin datos por ahora" y que `/maasy-panel` los vuelve a pedir. Si un refresco falla después de uno bueno, la pestaña conserva lo que tenía pero lo avisa: "Sin actualizar: datos de las 10:42", con el motivo (por ejemplo, que el servidor no respondió). El siguiente refresco bueno quita el aviso.
+Cada pestaña muestra solo lo que manda su propio plugin. El panel solo toma como de Maasy el servidor del plugin y el conector de Maasy de tu cuenta: herramientas `maasy_*` de otro plugin o de otro conector no cambian tu marca activa ni las pestañas (capítulo 2). Si una pestaña no tiene datos, dice "Sin datos por ahora" y que `/maasy-panel` los vuelve a pedir. Si un refresco falla después de uno bueno, la pestaña conserva lo que tenía pero lo avisa: "Sin actualizar: datos de las 10:42", con el motivo (por ejemplo, que el servidor no respondió). El siguiente refresco bueno quita el aviso.
 
 ## Leer tu CRM
 

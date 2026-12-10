@@ -40,7 +40,8 @@ Casi todo lo que falla tiene un arreglo corto. Busca tu síntoma y sigue la rece
 | Vibe: "no hay sesión" al publicar | `/maasy-vibe:login publicar` |
 | Vibe: se llenó el cupo de apps | El plan gratis publica 1 app y Pro 5. Despublica una con `/maasy-vibe:unpublish` o sube de plan |
 | Vibe: no puedo despublicar | La app tiene backend o dominio propio. El mensaje dice qué quitar primero |
-| Vibe: el panel dice "Falta comprobar el checklist" | Corre `/maasy-vibe:check` sobre la publicación actual |
+| Vibe: el panel dice "Falta comprobar el checklist" | Corre `/maasy-vibe:check` sobre la publicación actual. Vuelve a salir después de cada publicación: el checklist anterior era de la versión de antes |
+| Vibe: el panel dice "Comprueba el login" | Toca **Pedirlo**: Claude revisa que se pueda crear la cuenta, entrar y salir, y que las páginas privadas pidan sesión |
 | Reply: `/maasy-reply:campana` te pide el @usuario | La conexión solo trae el permiso "Proponer borradores" y no deja listar tus cuentas. Escribe el @usuario de Instagram y sigue. Si falta otro permiso, Claude te dice cuál y dónde activarlo |
 | Motion: Claude dice que la app no responde | Instala Maasy Motion con el enlace que te da Claude, ábrela una vez y reinicia Claude. Otra app de video no la reemplaza |
 | Motion: Maasy está instalado pero Claude dice que falta iniciar sesión | `/mcp`, elige el servidor de Maasy y **Authenticate**. Reinstalar no lo arregla |
