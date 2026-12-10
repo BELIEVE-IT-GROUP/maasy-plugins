@@ -63,17 +63,32 @@ function notes() {
 // Lo mismo que hace BeNotes con `text`: un párrafo por línea, las vacías quedan vacías.
 const paragraphs = (text) => text.split('\n').map((line) => (line ? { type: 'paragraph', content: [{ type: 'text', text: line }] } : { type: 'paragraph' }))
 
+// Cada llamada tiene tope de tiempo y se reintenta ante red caída, 429 o 5xx. Es seguro: notes_read solo lee y
+// notes_update deja la nota con el texto enviado, así que repetirla da el mismo resultado.
+const TIMEOUT_MS = 20_000
+const ATTEMPTS = 3
 let rpcId = 0
 async function tool(accessToken, name, args = {}) {
-  const response = await fetch(`${BASE}/api/mcp`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method: 'tools/call', params: { name, arguments: args } })
-  })
+  const body = JSON.stringify({ jsonrpc: '2.0', id: ++rpcId, method: 'tools/call', params: { name, arguments: args } })
+  let response
+  for (let attempt = 1; ; attempt++) {
+    try {
+      response = await fetch(`${BASE}/api/mcp`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${accessToken}`, 'content-type': 'application/json', accept: 'application/json' },
+        body,
+        signal: AbortSignal.timeout(TIMEOUT_MS)
+      })
+      if ((response.status < 500 && response.status !== 429) || attempt === ATTEMPTS) break
+    } catch (error) {
+      if (attempt === ATTEMPTS) fail(`${name} no llegó a ${BASE} tras ${ATTEMPTS} intentos (${error.cause?.code ?? error.name}).`)
+    }
+    await new Promise((done) => setTimeout(done, 1000 * attempt))
+  }
   if (response.status === 401) fail(`BeNotes rechazó ${SECRET_NAME} (401): revocado o mal copiado en el gestor de secretos.`)
-  const body = await response.json().catch(() => ({}))
-  const text = body.result?.content?.[0]?.text
-  if (!response.ok || body.error || body.result?.isError || typeof text !== 'string') fail(`${name} falló (${response.status}): ${body.error?.message ?? text ?? 'sin respuesta'}`)
+  const reply = await response.json().catch(() => ({}))
+  const text = reply.result?.content?.[0]?.text
+  if (!response.ok || reply.error || reply.result?.isError || typeof text !== 'string') fail(`${name} falló (${response.status}): ${reply.error?.message ?? text ?? 'sin respuesta'}`)
   return JSON.parse(text)
 }
 
