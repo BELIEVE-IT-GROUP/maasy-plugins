@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.7 (2026-12-10)
+
+- Describe `maasy` 0.4.6. El panel solo toma como de Maasy el servidor del plugin y el conector de Maasy de tu cuenta (también cuando la app de escritorio lo nombra con un identificador). Las herramientas `maasy_*` de otro plugin o de otro conector ya no cambian tu marca activa ni las pestañas, y la pestaña del núcleo se pide solo al servidor de Maasy (capítulo 2).
+
 ## 1.4.6 (2026-12-10)
 
 - Describe `maasy-lens` 0.2.9. El capítulo 11 aclara que Lens es un plugin de Claude Code (terminal o pestaña **Code** de la app) y que en claude.ai no corre, con una pregunta frecuente sobre eso.

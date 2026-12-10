@@ -44,14 +44,32 @@ export type TabRef = { id: string; plugin: string; key: string; tool: string; se
 
 const PANEL = /^mcp__plugin_([a-z0-9-]+)_([a-z0-9-]+)__([a-z][a-z0-9-]*)_panel$/
 
-/** La tab del núcleo puede venir de cualquier servidor de Maasy: el del plugin, el conector de la cuenta o el que la app de escritorio nombra con un uuid. */
+/** `maasy_panel` con cualquier servidor delante: solo vale si ese servidor es de confianza (`confiable`). */
 const PANEL_MAASY = /^mcp__.+__(maasy_panel)$/
 
 /** El servidor tal como lo nombra la sesión: lo que va entre `mcp__` y la tool. Es el que existe y al que se conecta. */
-const servidorDe = (tool: string): string => tool.slice(5, tool.indexOf('__', 5))
+export const servidorDe = (tool: string): string => tool.slice(5, tool.indexOf('__', 5))
 
-/** De los nombres de `$.tool.list()` a las tabs: `mcp__plugin_<plugin>_<key>__<id>_panel`, solo si ese plugin y esa key son los dueños del id en `DUENOS`. `maasy_panel` ("Pedir a Maasy") es la del núcleo: vale la del plugin maasy o la de un conector de Maasy (cuenta o uuid de la app de escritorio), y su servidor es el que de verdad existe en la sesión; la de otro plugin no. Una tab por id: la primera que llega. */
-export function descubrir(nombres: readonly string[]): TabRef[] {
+/**
+ * Servidores oficiales de Maasy, en la grafía de los nombres de tool: el del plugin maasy y el conector de Maasy de la
+ * cuenta de claude.ai. Fuera de esta lista solo vale el servidor que la sesión corre para la llave `maasy` del
+ * manifiesto del plugin (https://mcp.maasy.ai): `$.mcp.connect('maasy')` lo nombra, también cuando la app de
+ * escritorio lo trae con un uuid. El nombre corto de la tool no prueba nada: cualquiera puede llamar `maasy_panel` a una.
+ */
+export const OFICIALES: readonly string[] = ['plugin_maasy_maasy', 'claude_ai_Maasy_MCP', 'claude_ai_Maasy']
+
+/** Un nombre de servidor como lo lista /mcp (`claude.ai Maasy MCP`, `plugin:maasy:maasy`) a la grafía de las tools. */
+export const grafia = (server: string): string => server.replace(/[^A-Za-z0-9_-]/g, '_')
+
+/** ¿El servidor (grafía de tool) es de Maasy? `resuelto`: el que la sesión dio para la llave `maasy`, si se pidió. */
+export const confiable = (server: string, resuelto: string | null = null): boolean =>
+  OFICIALES.includes(server) || (resuelto !== null && grafia(resuelto) === server)
+
+/** ¿Hace falta preguntarle a la sesión quién es este servidor? Solo para uno que no es de plugin ni de la lista fija. */
+export const porResolver = (server: string): boolean => !server.startsWith('plugin_') && !OFICIALES.includes(server)
+
+/** De los nombres de `$.tool.list()` a las tabs: `mcp__plugin_<plugin>_<key>__<id>_panel`, solo si ese plugin y esa key son los dueños del id en `DUENOS`. `maasy_panel` ("Pedir a Maasy") es la del núcleo: vale la del plugin maasy o la de un servidor oficial de Maasy (`confiable`), y su servidor es el que de verdad existe en la sesión; la de otro plugin o de otro conector no. Una tab por id: la primera que llega. */
+export function descubrir(nombres: readonly string[], resuelto: string | null = null): TabRef[] {
   const out: TabRef[] = []
   const ya = (id: string) => out.some((t) => t.id === id)
   for (const nombre of nombres) {
@@ -61,9 +79,10 @@ export function descubrir(nombres: readonly string[]): TabRef[] {
       if (!ya(id)) out.push({ id, plugin, key, tool: `${id}_panel`, server: id === 'maasy' ? key : `plugin:${plugin}:${key}` })
       continue
     }
-    // ponytail: un servidor de plugin nunca es un conector; los demás (cuenta, uuid) no traen dueño en el nombre
+    // ponytail: un servidor de plugin nunca es un conector; los demás (cuenta, uuid) tienen que ser de confianza
     if (nombre.startsWith('mcp__plugin_')) continue
-    if (PANEL_MAASY.test(nombre) && !ya('maasy')) out.push({ id: 'maasy', plugin: 'maasy', key: 'maasy', tool: 'maasy_panel', server: servidorDe(nombre) })
+    const server = servidorDe(nombre)
+    if (PANEL_MAASY.test(nombre) && confiable(server, resuelto) && !ya('maasy')) out.push({ id: 'maasy', plugin: 'maasy', key: 'maasy', tool: 'maasy_panel', server })
   }
   return out
 }
@@ -195,9 +214,13 @@ const urlMarca = (v: unknown): string | null => {
   return u && enlaceValido(u, ORIGENES.maasy ?? []) ? u : null
 }
 
-/** Toda tool de Maasy con cualquier servidor delante: el del plugin, el conector de la cuenta (`mcp__claude_ai_Maasy_MCP__*`, `mcp__claude_ai_Maasy__*`) o el que la app de escritorio nombra con un uuid. El nombre corto es lo único que importa. */
+/** Toda tool `maasy_*` con un servidor delante: el del plugin, el conector de la cuenta (`mcp__claude_ai_Maasy_MCP__*`, `mcp__claude_ai_Maasy__*`) o el que la app de escritorio nombra con un uuid. */
 export const TOOL_MAASY = /^mcp__.+__(maasy_[a-z_]+)$/
-export const toolCorta = (tool: string): string | null => TOOL_MAASY.exec(tool)?.[1]?.slice('maasy_'.length) ?? null
+/** El nombre corto de una tool de Maasy, solo si su servidor es de confianza (`confiable`): la de otro plugin o conector no cambia la marca ni las tabs. */
+export const toolCorta = (tool: string, resuelto: string | null = null): string | null => {
+  const corta = TOOL_MAASY.exec(tool)?.[1]?.slice('maasy_'.length)
+  return corta && confiable(servidorDe(tool), resuelto) ? corta : null
+}
 
 /** Lo que una tool maasy_* ya llamada cambia en las tabs Crear y Cuenta. El JSON roto o ajeno no cambia nada. */
 export function aplicar(crear: Crear, cuenta: Cuenta, tool: string, resultado: unknown): { crear: Crear; cuenta: Cuenta } {

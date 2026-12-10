@@ -25,8 +25,11 @@ import {
   ordenar,
   pasosCrear,
   PEDIDOS,
+  porResolver,
   progreso,
+  servidorDe,
   tabDeRespuesta,
+  TOOL_MAASY,
   toolCorta,
   type TabPlugin
 } from './estado'
@@ -85,10 +88,26 @@ async function cargarTab($: Engine, ref: TabPlugin['ref']): Promise<void> {
   await poner($, ref, (t) => ({ cargando: false, panel: resultado.panel ?? t.panel, aviso: ok ? null : resultado.aviso, error: ok ? null : error }))
 }
 
+/** El servidor que la sesión corre para la llave `maasy` del manifiesto (https://mcp.maasy.ai), con el nombre que le da: el
+ * del plugin, o el conector de la cuenta o de la app de escritorio (uuid) cuando es el mismo servidor. Es lo que hace
+ * confiable a un servidor fuera de la lista fija. Se pregunta una vez por sesión y solo si hace falta; una falla no se guarda. */
+let identidad: string | null = null
+async function resolverMaasy($: Engine, servidores: readonly string[]): Promise<string | null> {
+  if (identidad || !servidores.some(porResolver)) return identidad
+  try {
+    const c = await tope($, $.mcp.connect('maasy'))
+    if (c?.isConnected) identidad = c.server
+  } catch {
+    // sin identidad: solo valen los servidores de la lista fija
+  }
+  return identidad
+}
+
 /** Regla 5: la tab existe si en la sesión hay una `*_panel` de un servidor conectado. Se reenumera al abrir y al actualizar. */
 async function descubrirTabs($: Engine): Promise<void> {
   const nombres = (await $.tool.list()).map((t) => t.name)
-  const refs = descubrir(nombres)
+  const candidatos = nombres.filter((n) => n.endsWith('__maasy_panel')).map(servidorDe)
+  const refs = descubrir(nombres, await resolverMaasy($, candidatos))
   const antes = (await read($, panel)).tabs
   const tabs: TabPlugin[] = refs.map((ref) => antes.find((t) => t.ref.server === ref.server && t.ref.id === ref.id) ?? { ref, panel: null, aviso: null, error: null, cargando: false })
   await cambiar($, (p) => ({ tabs, tab: p.tab === 'crear' || p.tab === 'cuenta' || tabs.some((t) => t.ref.id === p.tab) ? p.tab : 'crear' }))
@@ -350,9 +369,11 @@ export const register: Register = (on) => {
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
     if (ran.deny !== undefined || ran.isError) return ran
-    const propia = toolCorta(e.tool)
-    if (propia) {
+    if (TOOL_MAASY.test(e.tool)) {
       void (async () => {
+        // Solo una tool de un servidor oficial de Maasy cambia la marca y las tabs (la de otro plugin o conector, nada)
+        const propia = toolCorta(e.tool, await resolverMaasy($, [servidorDe(e.tool)]))
+        if (!propia) return
         const p = await read($, panel)
         const r = aplicar(p.crear, p.cuenta, propia, ran.result)
         const brandId = marcaActiva(p.brandId, propia, ran.result)
