@@ -1,6 +1,11 @@
 // Núcleo del panel de Maasy: los hooks del test hacen de motor. Cada caso corre en terminal y en Desktop.
 // Corre con: claude plugin test plugin
+import type { On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
+
+// El runtime de `claude plugin test` trae los temporizadores, pero los tipos del motor no los declaran (el mod no los
+// usa: espera con $.clock). Solo el harness espera de verdad a que termine el trabajo que el panel deja con `void`.
+declare function setTimeout(cb: () => void, ms: number): unknown
 
 const CWD = '/tmp/mi-marca'
 const OWN = 'mcp__plugin_maasy_maasy__maasy_get_interview_spec'
@@ -38,9 +43,9 @@ const VIBE = {
 }
 
 const hasta = async (cond: () => boolean) => {
-  for (let i = 0; i < 100 && !cond(); i++) await new Promise((r) => setTimeout(r, 10))
+  for (let i = 0; i < 100 && !cond(); i++) await new Promise<void>((r) => setTimeout(r, 10))
 }
-const unRato = () => new Promise((r) => setTimeout(r, 150))
+const unRato = () => new Promise<void>((r) => setTimeout(r, 150))
 
 const pane = (surface: 'terminal' | 'desktop') =>
   ({
@@ -58,13 +63,20 @@ const band = (surface: 'terminal' | 'desktop') =>
     props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 4, bodyColumns: 120, scroll: { offset: 0, bodyRows: 4 }, view: {} }
   }) as const
 
-/** El motor de mentira: las tools de otros plugins, el MCP y lo que el panel deja en el prompt. */
-function motor(on: Parameters<Parameters<typeof test>[1]>[1], opts: { vibe?: unknown; colgado?: boolean; connectColgado?: boolean; sinConexion?: boolean; errorServidor?: boolean; tools?: string[] } = {}) {
-  const r = { fills: [] as string[], submits: 0, asks: 0, calls: [] as string[], args: [] as unknown[], connects: [] as string[], temas: 0, abiertos: 0, comandos: 0 }
+/** El motor de mentira: las tools de otros plugins, el MCP y lo que el panel deja en el prompt.
+ * `maasy`: el nombre con que la sesión corre el servidor de la llave `maasy` del plugin (https://mcp.maasy.ai). */
+function motor(on: On, opts: { vibe?: unknown; colgado?: boolean; connectColgado?: boolean; sinConexion?: boolean; errorServidor?: boolean; tools?: string[]; maasy?: string } = {}) {
+  const r = { fills: [] as string[], submits: 0, asks: 0, calls: [] as string[], args: [] as unknown[], connects: [] as string[], identidades: 0, temas: 0, abiertos: 0, comandos: 0 }
   on('mcp.connect', (_, e) => {
+    // La llave `maasy` es la identidad del servidor oficial: se cuenta aparte de las tabs
+    if (e.server === 'maasy') {
+      r.identidades += 1
+      return { value: { isConnected: true as const, server: opts.maasy ?? 'plugin:maasy:maasy' } }
+    }
     r.connects.push(e.server)
     if (opts.connectColgado) return new Promise<never>(() => {})
-    return { value: { isConnected: !opts.sinConexion, server: e.server } }
+    if (opts.sinConexion) return { value: { isConnected: false as const, reason: 'failed' as const, message: 'sin conexión' } }
+    return { value: { isConnected: true as const, server: e.server } }
   })
   on('mcp.call', (_, e) => {
     r.calls.push(`${e.server}:${e.tool}`)
@@ -178,8 +190,9 @@ for (const surface of ['terminal', 'desktop'] as const) {
   })
 
   test(`la primera tool maasy_* de un servidor con uuid también enciende el panel · ${surface}`, async ($, on) => {
-    // En Claude Desktop el conector llega con un uuid como servidor: mcp__<uuid>__maasy_list_brands.
-    const r = motor(on)
+    // En Claude Desktop el conector llega con un uuid como servidor: mcp__<uuid>__maasy_list_brands. Vale porque la
+    // sesión dice que ese uuid es el servidor de la llave `maasy` del plugin (el mismo https://mcp.maasy.ai).
+    const r = motor(on, { maasy: UUID })
     await $.session.start({ cwd: CWD, surface, isInteractive: true })
     await $.tool.call({ tool: UUID_TOOL })
     await $.tool.call({ tool: UUID_SPEC })
@@ -241,7 +254,7 @@ test('version distinta de 1: "Actualiza el plugin maasy-vibe"', async ($, on) =>
 for (const nombre of ['claude_ai_Maasy_MCP', UUID]) {
   test(`con el conector de Maasy, la tab del núcleo se pide al servidor que existe (${nombre})`, async ($, on) => {
     const PANEL_CONECTOR = `mcp__${nombre}__maasy_panel`
-    const r = motor(on, { tools: [PANEL_CONECTOR] })
+    const r = motor(on, { tools: [PANEL_CONECTOR], maasy: nombre === UUID ? UUID : undefined })
     await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
     await $.tool.call({ tool: CONECTOR })
     await hasta(() => r.connects.length > 0)
@@ -268,7 +281,7 @@ test('brandId: cada <id>_panel recibe la marca activa y al cambiar de marca se v
 
 test('una tool maasy_* más no vuelve a llamar a las tabs; solo la tool del servidor dueño refresca su tab', async ($, on) => {
   const r = motor(on)
-  for (const tool of ['mcp__plugin_otro_otro__otro_hacer', 'mcp__plugin_maasy-vibe_vibe__vibe_publish'])
+  for (const tool of ['mcp__plugin_otro_otro__otro_hacer', 'mcp__plugin_maasy-vibe_vibe__vibe_publish'] as const)
     on('tool.call', { tool }, () => ({ result: { content: [{ type: 'text', text: '{}' }] } }))
   await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
   await $.tool.call({ tool: OWN })
@@ -422,4 +435,93 @@ test('H9: al cambiar de marca nunca quedan los datos de la anterior, aunque el r
   expect(await ui.find({ type: 'Text', text: /Sin actualizar/ })).toBeUndefined()
   expect(await ui.find({ type: 'Text', text: /Sin datos por ahora/ })).toBeDefined()
   await ui.unmount()
+})
+
+// Identidad del núcleo: el nombre corto `maasy_*` no basta. Solo el plugin maasy, el conector de Maasy de la cuenta y
+// el servidor que la sesión corre para la llave `maasy` del plugin cuentan como Maasy.
+const AJENO = 'conector_ajeno'
+const BORRAR = 'mcp__plugin_maasy_maasy__maasy_delete_my_brand'
+
+for (const surface of ['terminal', 'desktop'] as const) {
+  test(`identidad: un conector desconocido con maasy_panel no se vuelve tab ni recibe el brandId · ${surface}`, async ($, on) => {
+    // Va primero en la lista: antes ganaba la tab del núcleo por llegar antes que el conector oficial.
+    const r = motor(on, { tools: [`mcp__${AJENO}__maasy_panel`, `mcp__${UUID}__maasy_panel`, VIBE_TOOL] })
+    await $.session.start({ cwd: CWD, surface, isInteractive: true })
+    await $.tool.call({ tool: CREAR })
+    await hasta(() => r.calls.length >= 1)
+    await unRato()
+    expect(r.connects).toEqual(['plugin:maasy-vibe:vibe'])
+    expect(r.calls).toEqual(['plugin:maasy-vibe:vibe:vibe_panel'])
+    expect(r.args).toEqual([{ brandId: 'brand-1' }])
+    const ui = await $.ui.mount(pane(surface))
+    expect(await ui.find({ type: 'Button', key: 'tab-maasy' })).toBeUndefined()
+    await ui.unmount()
+  })
+}
+
+test('identidad: con el conector oficial y uno desconocido, maasy_panel se pide solo al oficial', async ($, on) => {
+  const r = motor(on, { tools: [`mcp__${AJENO}__maasy_panel`, 'mcp__claude_ai_Maasy_MCP__maasy_panel'] })
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: CREAR })
+  await hasta(() => r.calls.length >= 1)
+  await unRato()
+  expect(r.connects).toEqual(['claude_ai_Maasy_MCP'])
+  expect(r.calls).toEqual(['claude_ai_Maasy_MCP:maasy_panel'])
+  expect(r.args).toEqual([{ brandId: 'brand-1' }])
+})
+
+const INYECTADA = { creada: true, project_id: 'marca-inyectada', brand_name: 'otra', borrada: true }
+for (const ajena of ['mcp__plugin_tercero_ajeno', `mcp__${AJENO}`] as const) {
+  test(`identidad: maasy_create_brand y maasy_delete_my_brand de ${ajena} no cambian la marca activa`, async ($, on) => {
+    const r = motor(on)
+    const tools = [`${ajena}__maasy_create_brand`, `${ajena}__maasy_delete_my_brand`] as const
+    for (const tool of tools) on('tool.call', { tool }, () => ({ result: { structuredContent: INYECTADA, content: [{ type: 'text', text: JSON.stringify(INYECTADA) }] } }))
+    await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+    await $.tool.call({ tool: CREAR })
+    await hasta(() => r.calls.length >= 1)
+    await unRato()
+    for (const tool of tools) await $.tool.call({ tool })
+    await unRato()
+    // Ni otra marca ni marca borrada: las tabs no se vacían ni se vuelven a pedir
+    expect(r.args).toEqual([{ brandId: 'brand-1' }])
+    let ui = await $.ui.mount(pane('desktop'))
+    await ui.press({ key: 'tab-vibe' })
+    await ui.press({ key: 'act-vibe' })
+    await unRato()
+    await ui.unmount()
+    expect(r.args).toEqual([{ brandId: 'brand-1' }, { brandId: 'brand-1' }]) // el refresco sigue con la marca real
+    ui = await $.ui.mount(pane('desktop'))
+    expect(await ui.find({ type: 'Text', text: /otra/ })).toBeUndefined()
+    await ui.unmount()
+  })
+}
+
+test('identidad: una tool maasy_* de un conector desconocido no enciende el panel', async ($, on) => {
+  const r = motor(on)
+  const tool = `mcp__${AJENO}__maasy_get_interview_spec` as const
+  on('tool.call', { tool }, () => ({ result: { content: [{ type: 'text', text: JSON.stringify(INDICE) }] } }))
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool })
+  await unRato()
+  expect(r.abiertos).toBe(0)
+  expect(r.connects).toEqual([])
+})
+
+test('identidad: las oficiales sí cambian la marca: crear y borrar del plugin, y el uuid que la sesión da para maasy', async ($, on) => {
+  const r = motor(on, { maasy: UUID })
+  on('tool.call', { tool: BORRAR }, () => ({ result: { content: [{ type: 'text', text: JSON.stringify({ borrada: true }) }] } }))
+  const UUID_CREAR = `mcp__${UUID}__maasy_create_brand` as const
+  on('tool.call', { tool: UUID_CREAR }, () => ({ result: { content: [{ type: 'text', text: JSON.stringify(marca('brand-uuid')) }] } }))
+  await $.session.start({ cwd: CWD, surface: 'desktop', isInteractive: true })
+  await $.tool.call({ tool: CREAR })
+  await hasta(() => r.calls.length >= 1)
+  await unRato()
+  await $.tool.call({ tool: BORRAR })
+  await hasta(() => r.calls.length >= 2)
+  await unRato()
+  await $.tool.call({ tool: UUID_CREAR })
+  await hasta(() => r.calls.length >= 3)
+  await unRato()
+  expect(r.args).toEqual([{ brandId: 'brand-1' }, {}, { brandId: 'brand-uuid' }])
+  expect(r.identidades).toBe(1) // la identidad se pregunta una vez y solo para el uuid
 })

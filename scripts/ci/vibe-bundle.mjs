@@ -6,7 +6,8 @@
 // (believable/plugin/version.mjs). Este chequeo:
 //   · siempre, sin red: el bundle lleva una sola versión estampada, de un árbol limpio, y su commit es el mismo que
 //     declara maasy-vibe/.claude-plugin/plugin.json. Si solo difiere la base, avisa sin fallar: el plugin sube su base
-//     cuando cambian hooks o comandos sin recompilar el servidor (pasa hoy: 0.1.2 contra 0.1.0).
+//     cuando cambian hooks o comandos sin recompilar el servidor (pasa hoy: 0.1.2 contra 0.1.0). Además,
+//     .claude-plugin/build.json es de esa misma versión y cada archivo que lista tiene el sha256 que dice.
 //   · con BELIEVABLE_DIR (un clon de believable con historia y node_modules): el commit existe, su plugin.json tiene la
 //     misma base y reconstruir el bundle en ese commit da los mismos bytes, sin contar la versión estampada.
 //
@@ -47,6 +48,26 @@ if (!v) falla(`plugin.json debería tener la versión <base>+<commit de believab
 else if (v[2] !== commit) falla(`plugin.json dice commit ${v[2]} y el bundle se compiló en ${commit}`)
 else if (v[1] !== base)
   aviso(`plugin.json va en ${v[1]} y el bundle se compiló como ${base} en el mismo commit ${commit}: el plugin subió de versión sin recompilar el servidor`)
+// El manifiesto que believable escribe al copiar el plugin (.claude-plugin/build.json): la versión y el sha256 de cada
+// archivo. Un byte cambiado acá sin volver a copiar desde believable no coincide y falla.
+const build = JSON.parse(readFileSync(join(PLUGIN, '.claude-plugin', 'build.json'), 'utf8'))
+if (build.version !== version) falla(`build.json es de la versión ${build.version} y plugin.json dice ${version}`)
+const archivos = build.archivos ?? {}
+if (!archivos['server/index.js']) falla('build.json no lista server/index.js')
+let distintos = 0
+for (const [ruta, hash] of Object.entries(archivos)) {
+  let actual
+  try {
+    actual = sha(readFileSync(join(PLUGIN, ruta)))
+  } catch {
+    actual = 'falta'
+  }
+  if (actual !== hash) {
+    distintos++
+    falla(`maasy-vibe/${ruta} no es el que lista build.json (${actual === 'falta' ? 'no está' : `sha256 ${actual}, esperado ${hash}`})`)
+  }
+}
+if (!distintos) console.log(`build.json ${build.version}: ${Object.keys(archivos).length} archivos con el mismo sha256`)
 // Sin la versión estampada: es lo que da igual al reconstruir sin git, y lo que hay que comparar entre builds.
 const sinSello = (b) => sha(b.toString('utf8').replace(sello, `"${base}"`))
 console.log(`bundle ${sello} · ${bundle.length} bytes · sha256 ${sha(bundle)} · sin sello ${sinSello(bundle)}`)
