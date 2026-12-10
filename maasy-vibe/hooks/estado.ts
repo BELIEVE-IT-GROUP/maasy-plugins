@@ -217,8 +217,13 @@ export function siguientePaso(e: Estado): Paso {
   if (e.cambios) return { id: 'publicar', titulo: 'Hay cambios sin publicar', boton: 'Publicar', accion: { tipo: 'prompt', texto: '/maasy-vibe:publish' } }
   if (p.que && QUE_CON_LOGIN.has(p.que) && !p.tieneLogin)
     return { id: 'login', titulo: 'Agrega login', boton: 'Pedirlo', accion: { tipo: 'prompt', texto: 'Agrega login a esta app: que las personas puedan crear su cuenta, entrar y salir.' } }
-  const f = faltan(e.checklist)
+  // H01: solo vale el checklist de esta publicación (vibe_check revisa la URL del publishId salvo que le pasen otra),
+  // y la app está lista solo si ese checklist dice `lista`. Sin checklist, o con uno de otra URL, falta comprobarla.
+  const sinBarra = (u: string): string => u.replace(/\/+$/, '')
+  const c = e.checklist && p.url && sinBarra(e.checklist.url) === sinBarra(p.url) ? e.checklist : null
+  const f = faltan(c)
   if (f.length) return { id: 'checklist', titulo: `Faltan ${f.length} del checklist`, boton: 'Ver', accion: { tipo: 'checklist' } }
+  if (!c?.lista) return { id: 'checklist', titulo: 'Falta comprobar el checklist', boton: 'Ver', accion: { tipo: 'checklist' } }
   if (p.dominios === 0) return { id: 'dominio', titulo: 'Conecta tu dominio', boton: 'Dominios', accion: { tipo: 'link', href: `${CONTROL_PLANE}/p/${p.publishId}/dominios` } }
   return { id: 'listo', titulo: 'Tu app está lista', boton: null, accion: null }
 }

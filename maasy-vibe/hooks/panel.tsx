@@ -119,9 +119,10 @@ async function correrCheck($: Engine): Promise<void> {
   try {
     const r = await llamar($, 'vibe_check', { path: await $.session.cwd() })
     const checklist = r && !r.isError ? checklistDeResultado(r) : null
-    await cambiar($, () => (checklist ? { checklist, mensaje: null } : { mensaje: r ? mensajeDeCheck(textoDe(r)) : 'No encontré el servidor del plugin de Maasy Vibe.' }))
+    // Si la revisión falla, el checklist anterior deja de valer: con él la franja diría que la app está lista (H01).
+    await cambiar($, () => (checklist ? { checklist, mensaje: null } : { checklist: null, mensaje: r ? mensajeDeCheck(textoDe(r)) : 'No encontré el servidor del plugin de Maasy Vibe.' }))
   } catch (err) {
-    await cambiar($, () => ({ mensaje: `No pude correr el checklist: ${String(err)}` }))
+    await cambiar($, () => ({ checklist: null, mensaje: `No pude correr el checklist: ${String(err)}` }))
   } finally {
     await cambiar($, () => ({ ocupado: null }))
   }
@@ -191,8 +192,12 @@ export const register: Register = (on) => {
   // El panel se actualiza solo: tras una edición, y tras publicar, revisar o crear desde el chat.
   on('tool.call', async ($, e, next) => {
     const ran = await next(e)
-    if (ran.deny !== undefined || ran.isError) return ran
+    if (ran.deny !== undefined) return ran
     const tool = accionDeTool(e.tool)
+    if (ran.isError) {
+      if (tool === 'check') void cambiar($, () => ({ checklist: null })).catch(() => {})
+      return ran
+    }
     if (EDITAN.has(e.tool)) {
       void cambiar($, (p) => ({ cambios: p.cambios || !!p.proyecto?.publishId }))
     } else if (tool === 'publish' || tool === 'unpublish') {
