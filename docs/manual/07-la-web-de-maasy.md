@@ -87,7 +87,7 @@ Todo lo que hace la persona en estos productos pasa en la web de Maasy:
 | `maasy.ai/control/llaves` | Conectar tu cuenta de Instagram y tus otras cuentas |
 | `maasy.ai/control/feed` | Aprobar o descartar las piezas de la semana, programarlas y publicarlas |
 | `maasy.ai/control/reply` | Revisar y activar las campañas que Claude dejó en borrador |
-| `maasy.ai/control/games` | Aprobar un juego o despublicarlo |
+| `vibe.maasy.ai/control/games` | Aprobar un juego o despublicarlo |
 | `maasy.ai/control/ads` | Conectar tus cuentas publicitarias y aprobar o rechazar las tarjetas que propone Claude |
 
 ## Lo que no encuentras, y por qué

@@ -14,7 +14,7 @@ Funciona con Instagram, TikTok, YouTube, Facebook y X.
 
 ## Qué necesitas
 
-- Un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior.
+- Un Mac. Con chip Apple (M1 o más nuevo) y macOS 13 o superior, no necesitas nada más. En un Mac con Intel, Lens usa ffmpeg, whisper.cpp y deno de Homebrew: instálalos antes con `brew install ffmpeg whisper-cpp deno`.
 - El plugin `maasy-lens`. Funciona sin cuenta de Maasy. Para guardar en el cerebro necesitas `maasy` con tu sesión y el plan Pro.
 - Espacio libre: la instalación completa ocupa unos 886 MB, casi todo el modelo de transcripción.
 
@@ -86,7 +86,7 @@ Todo lo que viene del video (el texto de la descripción, la transcripción, el 
 
 ## Preguntas frecuentes
 
-**¿Funciona en Windows o en un Mac sin chip Apple?** No. Lens es solo para Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior.
+**¿Funciona en Windows o en un Mac con Intel?** En Windows no: Lens es solo para Mac. En un Mac con Intel sí, con ffmpeg, whisper.cpp y deno de Homebrew. Si falta alguno, la instalación te dice cuál y no instala nada.
 
 **Dice que `ver_video` no existe.** Lens no está instalado todavía. Corre `/maasy-lens:estado` y acepta la instalación. Si al terminar sigue sin aparecer, reconecta con `/mcp`.
 

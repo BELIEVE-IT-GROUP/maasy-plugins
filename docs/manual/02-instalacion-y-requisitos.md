@@ -8,7 +8,7 @@ Instalar Maasy toma unos cinco minutos y no hace falta saber programar. Se hace 
 |---|---|
 | Claude | Una cuenta Pro o superior, con la app de Claude instalada (pestaña **Code**) o Claude Code en la terminal |
 | Computador | Para `maasy`, `maasy-vibe`, Feed, Reply y AOS, cualquiera donde corra Claude |
-| Solo Mac | Motion y Lens necesitan un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior |
+| Solo Mac | Motion necesita un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior. Lens funciona en esos Mac y también en los Intel, con ffmpeg, whisper.cpp y deno de Homebrew |
 | Internet | Para entrar a tu cuenta de Maasy y para publicar |
 
 Maasy no te pide una llave de IA para empezar. La IA es tu cuenta de Claude.

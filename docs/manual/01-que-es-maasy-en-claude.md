@@ -100,7 +100,7 @@ Si estás en el chat, Claude te lo recuerda una sola vez y sigue con lo que se p
 ## Qué necesitas
 
 - Una cuenta de Claude Pro o superior, en la app de Claude (pestaña Code) o en Claude Code. La IA la pone tu Claude: Maasy no revende IA ni cobra tokens.
-- Para Motion y Lens, un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior. El resto funciona en cualquier computador con Claude.
+- Para Motion, un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior. Para Lens, un Mac: si es Intel, con ffmpeg, whisper.cpp y deno de Homebrew. El resto funciona en cualquier computador con Claude.
 
 ## Preguntas frecuentes
 
