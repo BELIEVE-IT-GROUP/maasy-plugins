@@ -10,6 +10,8 @@
  *   benotes-resumen.json  versión corta (portada + índice + link) para empujar a mano por el conector
  *   assets/*              imágenes que el manual referencia
  *   publish-plan.tsv      archivo<TAB>key de R2, en el orden en que se sube
+ *   desfases.txt          plugins que ya van en otra versión que la declarada, uno por línea (no se sube;
+ *                         scripts/publish-manual.sh no publica con desfases salvo --allow-stale)
  *
  * Sin dependencias: un parser de Markdown chico (el subconjunto que usa el manual) con dos
  * salidas, HTML y Tiptap, para que la web y BeNotes nunca se separen. Es el generador del Manual de
@@ -508,7 +510,10 @@ function build() {
   if (!assets.has(config.hero)) throw new Error(`la imagen de portada "${config.hero}" no está en assets`)
   for (const [name, source] of [...assets].sort()) hash.update(name).update('\0').update(readFileSync(source)).update('\0')
   hash.update(readFileSync(join(SRC, 'vx.css'))).update('\0')
-  hash.update(manualVersion).update('\0').update(appVersion)
+  hash.update(manualVersion).update('\0').update(appVersion).update('\0')
+  // El render también es contenido: un cambio del generador o de la configuración (título, portada, URL) cambia
+  // la huella, y publish-manual.sh exige versión nueva para subirlo en vez de decir "nada que subir".
+  hash.update(readFileSync(fileURLToPath(import.meta.url))).update('\0').update(read(join(SRC, 'manual.config.json')))
 
   const urlBase = `${config.r2.public_base}/${config.r2.prefix}`
   let commit = ''
@@ -564,6 +569,7 @@ function build() {
     'index.html',
     'manual.json'
   ]
+  writeFileSync(join(DIST, 'desfases.txt'), behind.map((name) => `${name}\n`).join(''))
   writeFileSync(join(DIST, 'publish-plan.tsv'), plan.map((file) => `${file}\t${config.r2.prefix}/${file}`).join('\n') + '\n')
 
   const words = sections.reduce((sum, section) => sum + section.markdown.split(/\s+/).length, 0)

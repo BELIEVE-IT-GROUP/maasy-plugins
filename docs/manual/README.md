@@ -34,13 +34,21 @@ El manual lleva **número propio**, independiente de la versión de cada plugin.
 node scripts/manual/build.mjs                  # genera docs/manual/dist/ (y corre el chequeo del parser)
 scripts/publish-manual.sh                      # ENSAYO: dice qué subiría y a dónde, sin tocar nada
 scripts/publish-manual.sh --publish            # publica a R2 y a BeNotes
+scripts/publish-manual.sh --publish --only r2  # solo la página (no pide el token de BeNotes)
+scripts/manual/publish-self-test.sh            # prueba del publicador, sin red ni secretos
 ```
 
 `scripts/publish-manual.sh` hace cumplir las reglas:
 
+- Antes de escribir en cualquier destino corre un preflight: repo commiteado, manual al día y lo que pide cada destino
+  (`publish-r2`, `CLOUDFLARE_PURGE_TOKEN`, `BENOTES_MANUALES_TOKEN`). Si algo falta, no publica nada y sale con error.
+- Si un plugin ya va en otra versión que la declarada en `manual.config.json`, se niega: corre
+  `node scripts/manual/autoupdate.mjs`, o publica a propósito una edición histórica con `--allow-stale`.
+- Si BeNotes falla después de subir a R2, sale con error, dice que la entrega quedó parcial y cómo reanudar solo BeNotes.
 - Publica solo lo que está en git.
 - Si lo publicado ya es este contenido, no sube nada.
-- Si el contenido cambió y `MANUAL-VERSION` no, se niega (salvo `--force`).
+- Si el contenido cambió y `MANUAL-VERSION` no, se niega (salvo `--force`). El contenido incluye el generador
+  (`scripts/manual/build.mjs`) y `manual.config.json`: un cambio del render también pide versión nueva.
 - Después de subir, baja la página y comprueba que trae la versión y que su captura principal responde como imagen.
 - Después de subir, purga la caché de Cloudflare de las URL publicadas (`scripts/manual/purge-cache.mjs`): R2 se cachea por URL y sin purgar sigue saliendo la copia vieja.
 
