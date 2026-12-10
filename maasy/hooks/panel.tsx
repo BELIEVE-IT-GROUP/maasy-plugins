@@ -56,24 +56,33 @@ const tope = <T,>($: Engine, p: Promise<T>): Promise<T | null> => Promise.race([
 /** La carga más nueva de cada tab: una respuesta que llega después de otra pedida más tarde se descarta. */
 const cargaVigente = new Map<string, number>()
 
-/** Pide la `<id>_panel` de un plugin con el `brandId` de la marca activa (regla 11). Nunca lanza: cualquier falla deja "Sin datos por ahora". */
+/** Pide la `<id>_panel` de un plugin con el `brandId` de la marca activa (regla 11). Nunca lanza: cualquier falla deja "Sin datos por ahora".
+ * Si ya había datos, se quedan, pero con `error` (corto) para que la tab avise que no están al día (auditoría H9). */
 async function cargarTab($: Engine, ref: TabPlugin['ref']): Promise<void> {
   const n = (cargaVigente.get(ref.server) ?? 0) + 1
   cargaVigente.set(ref.server, n)
   const brandId = (await read($, panel)).brandId
   await poner($, ref, () => ({ cargando: true }))
   let resultado: { panel: TabPlugin['panel']; aviso: string | null } = { panel: null, aviso: SIN_DATOS }
+  let error = 'sin conexión'
   try {
     const c = await tope($, $.mcp.connect(ref.server)) // regla 2: connect también tiene tope de 3 s
-    if (c?.isConnected) {
+    if (!c) error = 'no respondió en 3 s'
+    else if (c.isConnected) {
       const r = await tope($, $.mcp.call(c.server, ref.tool, brandId ? { brandId } : {}))
-      if (r && !r.isError) resultado = tabDeRespuesta(ref, r)
+      if (!r) error = 'no respondió en 3 s'
+      else if (r.isError) error = 'error del servidor'
+      else {
+        resultado = tabDeRespuesta(ref, r)
+        error = resultado.aviso && resultado.aviso !== SIN_DATOS ? resultado.aviso : 'respuesta inválida'
+      }
     }
   } catch {
-    // se queda con "Sin datos por ahora"
+    // se queda con "Sin datos por ahora" y "sin conexión"
   }
   if (cargaVigente.get(ref.server) !== n || (await read($, panel)).brandId !== brandId) return // llegó tarde o la marca cambió
-  await poner($, ref, (t) => ({ cargando: false, panel: resultado.panel ?? t.panel, aviso: resultado.panel ? null : resultado.aviso }))
+  const ok = resultado.panel !== null
+  await poner($, ref, (t) => ({ cargando: false, panel: resultado.panel ?? t.panel, aviso: ok ? null : resultado.aviso, error: ok ? null : error }))
 }
 
 /** Regla 5: la tab existe si en la sesión hay una `*_panel` de un servidor conectado. Se reenumera al abrir y al actualizar. */
@@ -81,7 +90,7 @@ async function descubrirTabs($: Engine): Promise<void> {
   const nombres = (await $.tool.list()).map((t) => t.name)
   const refs = descubrir(nombres)
   const antes = (await read($, panel)).tabs
-  const tabs: TabPlugin[] = refs.map((ref) => antes.find((t) => t.ref.server === ref.server && t.ref.id === ref.id) ?? { ref, panel: null, aviso: null, cargando: false })
+  const tabs: TabPlugin[] = refs.map((ref) => antes.find((t) => t.ref.server === ref.server && t.ref.id === ref.id) ?? { ref, panel: null, aviso: null, error: null, cargando: false })
   await cambiar($, (p) => ({ tabs, tab: p.tab === 'crear' || p.tab === 'cuenta' || tabs.some((t) => t.ref.id === p.tab) ? p.tab : 'crear' }))
   await Promise.all(tabs.map((t) => cargarTab($, t.ref)))
 }
@@ -297,11 +306,24 @@ function cuentaUI(ui: Elementos, p: Panel) {
   )
 }
 
+const dos = (n: number) => String(n).padStart(2, '0')
+/** La hora de `updated_at` (ya validado en panel-v1.ts) en la zona de la persona; con la fecha si no es de hoy. */
+function cuando(iso: string): string {
+  const d = new Date(iso)
+  const hora = `${dos(d.getHours())}:${dos(d.getMinutes())}`
+  return d.toDateString() === new Date().toDateString() ? `de las ${hora}` : `del ${dos(d.getDate())}/${dos(d.getMonth() + 1)} a las ${hora}`
+}
+
 function pluginUI($: Engine, ui: Elementos, t: TabPlugin) {
   const { Box, Text, Button } = ui
   return (
     <Box flexDirection="column" gap={1}>
       {t.cargando && !t.panel && <Text color={SEÑAL}>Cargando…</Text>}
+      {t.panel && t.error && (
+        <Text color={COLOR_TONO.warn}>
+          Sin actualizar: datos {cuando(t.panel.updated_at)} ({t.error}). Actualizar los vuelve a pedir.
+        </Text>
+      )}
       {!t.panel && !t.cargando && <Text color={DIM}>{t.aviso ?? SIN_DATOS}</Text>}
       {t.panel?.bloques.map((b, n) => bloqueUI($, ui, b, `${t.ref.id}-${n}`))}
       {t.panel && t.panel.bloques.length === 0 && <Text color={DIM}>{SIN_DATOS}</Text>}
