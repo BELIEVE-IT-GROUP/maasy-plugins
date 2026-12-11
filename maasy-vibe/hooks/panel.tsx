@@ -41,8 +41,8 @@ const FONDO = '#161f36'
 // Lo que cambia la app en disco: después de esto el sitio publicado queda atrás.
 const EDITAN = new Set(['Edit', 'Write', 'MultiEdit', 'NotebookEdit'])
 
-const INICIAL: Panel = { sesion: null, proyecto: null, checklist: null, cambios: false, ocupado: null, confirmar: false, mensaje: null, solicitud: 0 }
-const panel = atom({ plugin: 'maasy-vibe', key: 'panel' } as const, INICIAL, { shape: 'panel-2' })
+const INICIAL: Panel = { sesion: null, proyecto: null, checklist: null, cambios: false, ocupado: null, confirmar: false, mensaje: null, solicitud: 0, publicando: 0 }
+const panel = atom({ plugin: 'maasy-vibe', key: 'panel' } as const, INICIAL, { shape: 'panel-3' })
 const franjaOculta = atom({ plugin: 'maasy-vibe', key: 'franjaOculta' } as const, false)
 const otroTema = atom({ plugin: 'maasy-vibe', key: 'otroTema' } as const, false)
 // La carpeta es un proyecto de Believable: solo entonces hay tema, paneles al abrir y franja.
@@ -77,6 +77,16 @@ const cambiar = ($: Engine, f: (p: Panel) => Partial<Panel>) => update($, panel,
  * la URL sola no distingue el checklist de un build del de otro.
  */
 const invalidar = (p: Panel): Partial<Panel> => ({ checklist: null, solicitud: p.solicitud + 1, ocupado: p.ocupado === 'check' ? null : p.ocupado })
+
+/**
+ * Cada publicación (del panel o del chat) se cuenta al empezar y se descuenta al terminar, dentro de cambiar: con dos
+ * en curso, la primera que termina no deja el panel libre mientras la otra sigue (ni se acepta una comprobación).
+ */
+const empezarPublicacion = (p: Panel): Partial<Panel> => ({ ...invalidar(p), publicando: p.publicando + 1, ocupado: 'publicar' })
+const terminarPublicacion = (p: Panel): Partial<Panel> => {
+  const publicando = Math.max(0, p.publicando - 1)
+  return { publicando, ocupado: publicando > 0 ? 'publicar' : p.ocupado === 'publicar' ? null : p.ocupado }
+}
 
 const textoDe = (r: McpToolResult): string =>
   r.content
@@ -168,7 +178,7 @@ async function despuesDePublicar($: Engine): Promise<void> {
 }
 
 export async function publicar($: Engine): Promise<void> {
-  await cambiar($, (p) => ({ ...invalidar(p), ocupado: 'publicar', confirmar: false, mensaje: null }))
+  await cambiar($, (p) => ({ ...empezarPublicacion(p), confirmar: false, mensaje: null }))
   $.ui.toast('Maasy Vibe: publicando. Compila si hace falta, sube el build y lo verifica; puede tardar unos minutos.')
   let ok = false
   try {
@@ -182,7 +192,7 @@ export async function publicar($: Engine): Promise<void> {
   } catch (err) {
     $.ui.toast(`Maasy Vibe: no se publicó. ${String(err)}`)
   } finally {
-    await cambiar($, () => ({ ocupado: null }))
+    await cambiar($, terminarPublicacion)
   }
   if (ok) await despuesDePublicar($)
 }
@@ -228,7 +238,7 @@ export const register: Register = (on) => {
     // R01: el número se toma antes de llamar la tool, como en correrCheck. Mientras el modelo publica, el checklist de
     // antes ya no describe lo que queda en línea, y una revisión empezada antes de publicar ya no se aplica.
     const pedido = tool === 'check' ? await empezarCheck($).catch(() => null) : null
-    if (publica) await cambiar($, (p) => ({ ...invalidar(p), ocupado: 'publicar' })).catch(() => {})
+    if (publica) await cambiar($, empezarPublicacion).catch(() => {})
     let ran: Awaited<ReturnType<typeof next>> | undefined
     try {
       ran = await next(e)
@@ -236,7 +246,7 @@ export const register: Register = (on) => {
       // Si la tool no corrió o falló, la revisión del modelo no deja checklist y el panel deja de decir "publicando".
       const fallo = !ran || ran.deny !== undefined || !!ran.isError
       if (pedido && fallo) void aplicarCheck($, pedido, { checklist: null }).catch(() => {})
-      if (publica) await cambiar($, (p) => ({ ocupado: p.ocupado === 'publicar' ? null : p.ocupado })).catch(() => {})
+      if (publica) await cambiar($, terminarPublicacion).catch(() => {})
     }
     if (ran.deny !== undefined || ran.isError) return ran
     if (EDITAN.has(e.tool)) {
