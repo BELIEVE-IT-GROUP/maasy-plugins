@@ -11,9 +11,6 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 1
 CLAUDE="${CLAUDE_BIN:-claude}"
 
-# Plugins que viven en el repo pero todavía no se venden: no van en el marketplace y se siguen validando.
-FUERA_DE_TIENDA="maasy-ads"
-
 plugins() { node -e 'for (const p of require("./.claude-plugin/marketplace.json").plugins) console.log(p.source.replace(/^\.\//, ""))'; }
 
 paso_manifiestos() {
@@ -24,30 +21,28 @@ paso_manifiestos() {
       try { JSON.parse(require("fs").readFileSync(f, "utf8")) } catch (e) { mal++; console.log(`::error file=${f}::no es JSON válido: ${e.message}`) }
     }
     process.exit(mal ? 1 : 0)' || return 1
-  # Cada carpeta con plugin.json está en el marketplace, con el mismo nombre, salvo las de FUERA_DE_TIENDA.
-  FUERA_DE_TIENDA="$FUERA_DE_TIENDA" node -e '
+  # Cada carpeta con plugin.json está en el marketplace, con el mismo nombre.
+  node -e '
     const fs = require("fs")
     const lista = require("./.claude-plugin/marketplace.json").plugins
-    const fuera = process.env.FUERA_DE_TIENDA.split(" ")
     let mal = 0
     for (const d of fs.readdirSync(".").filter((d) => fs.existsSync(`${d}/.claude-plugin/plugin.json`))) {
       const nombre = JSON.parse(fs.readFileSync(`${d}/.claude-plugin/plugin.json`, "utf8")).name
       const e = lista.find((p) => p.source.replace(/^\.\//, "") === d)
-      if (fuera.includes(d)) { if (e) { mal++; console.log(`::error file=.claude-plugin/marketplace.json::${d} está en FUERA_DE_TIENDA y también en el marketplace`) } }
-      else if (!e) { mal++; console.log(`::error file=${d}/.claude-plugin/plugin.json::${d} no está en .claude-plugin/marketplace.json`) }
+      if (!e) { mal++; console.log(`::error file=${d}/.claude-plugin/plugin.json::${d} no está en .claude-plugin/marketplace.json`) }
       else if (e.name !== nombre || nombre !== d) { mal++; console.log(`::error file=${d}/.claude-plugin/plugin.json::nombres distintos: carpeta ${d}, plugin.json ${nombre}, marketplace ${e.name}`) }
     }
     process.exit(mal ? 1 : 0)' || return 1
   "$CLAUDE" plugin validate . || return 1
   local p r=0
-  for p in $(plugins) $FUERA_DE_TIENDA; do "$CLAUDE" plugin validate "$p" || r=1; done
+  for p in $(plugins); do "$CLAUDE" plugin validate "$p" || r=1; done
   return "$r"
 }
 
 # Pruebas de los paneles (mods): las corre Claude Code en el mismo entorno que los hooks.
 paso_paneles() {
   local p r=0
-  for p in $(plugins) $FUERA_DE_TIENDA; do
+  for p in $(plugins); do
     grep -qE '\.test\.tsx?$' < <(git ls-files "$p") || continue
     echo "== claude plugin test $p"
     "$CLAUDE" plugin test "$p" || r=1

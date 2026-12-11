@@ -37,8 +37,7 @@ Todos dependen del núcleo `maasy` y usan su sesión y su marca.
 | `maasy-reply` | Campañas de comentario a mensaje directo en Instagram, sin IA al correr | `/plugin install maasy-reply@maasy` |
 | `maasy-aos` | Si los agentes de IA pueden usar tu sitio y si los modelos te recomiendan | `/plugin install maasy-aos@maasy` |
 | `maasy-games` | Juegos de marca que se juegan en el celular | `/plugin install maasy-games@maasy` |
-
-**Próximamente:** `maasy-ads`, para revisar tu pauta, simular planes y proponer cambios que apruebas tú. Todavía no está a la venta.
+| `maasy-ads` | Leer tu pauta, simular planes y proponer tarjetas que apruebas tú | `/plugin install maasy-ads@maasy` |
 
 ## Manual
 

@@ -34,7 +34,7 @@ Maasy funciona en el chat de Claude y en la pestaña Code de la app de Claude (C
 | | Pestaña Code | Chat |
 |---|---|---|
 | Pedir piezas y dejarlas en tu Canvas | Sí | Sí |
-| El panel con pestañas (Maasy, Feed, Reply, Games...) | Sí | No |
+| El panel con pestañas (Maasy, Feed, Ads, Games...) | Sí | No |
 | La carpeta de tu marca con su bitácora (`~/Maasy/<marca>/`) | Sí | No |
 | Motion, Lens y Vibe, que trabajan en tu Mac | Sí | No |
 
