@@ -3,6 +3,7 @@
 #   scripts/ci/check.sh                 todos los pasos
 #   scripts/ci/check.sh lens shellcheck solo esos
 # Pasos: manifiestos, paneles, lens, manual, shellcheck, vibe. Ninguno usa red ni secretos.
+# Aparte, solo si se piden: vibe-origen (con BELIEVABLE_DIR) y plantilla (baja paquetes de npm).
 # Necesita node, python3, git, shellcheck y Claude Code (`claude`, o la ruta en CLAUDE_BIN).
 set -uo pipefail
 
@@ -82,11 +83,51 @@ paso_shellcheck() {
 
 paso_vibe() { node scripts/ci/vibe-bundle.mjs; }
 
+# Los dos pasos que siguen no van en la corrida por defecto: vibe-origen necesita un clon de believable con sus
+# dependencias y plantilla baja paquetes de npm. En CI los corre el job vibe-fuente.
+
+# Las pruebas del origen de maasy-vibe en believable (BELIEVABLE_DIR: un checkout git con `npm ci` hecho): las de
+# vitest del plugin (tests/plugin-*) y las de sus hooks con claude plugin test. Este último se corre desde acá y no
+# desde believable, que tiene una carpeta llamada plugin/ y Claude Code no prueba con ella en el directorio actual.
+paso_vibe_origen() {
+  local b="${BELIEVABLE_DIR:-}" r=0
+  [[ -n "$b" && -f "$b/plugin/.claude-plugin/plugin.json" ]] || { echo "::error::vibe-origen necesita BELIEVABLE_DIR, un clon de believable"; return 1; }
+  echo "== vitest tests/plugin-* (believable@$(git -C "$b" rev-parse --short=8 HEAD))"
+  (cd "$b" && npx vitest run tests/plugin-) || r=1
+  echo "== claude plugin test believable/plugin"
+  "$CLAUDE" plugin test "$b/plugin" || r=1
+  return "$r"
+}
+
+# La plantilla que copia /maasy-vibe:new instala, pasa su typecheck y compila: se copia a un temporal con el nombre
+# sustituido como lo hace el scaffold (copyTemplate en believable) y se corren sus scripts typecheck y build.
+paso_plantilla() {
+  local d r=0
+  d="$(mktemp -d)" || return 1
+  cp -R maasy-vibe/template/. "$d/" || { rm -rf "$d"; return 1; }
+  node -e '
+    const fs = require("fs"), path = require("path")
+    for (const f of ["package.json", "index.html", "README.md", "src/site.ts"]) {
+      const p = path.join(process.argv[1], f)
+      if (fs.existsSync(p)) fs.writeFileSync(p, fs.readFileSync(p, "utf8").replaceAll("{{PROJECT_NAME}}", "smoke-vibe"))
+    }' "$d" || r=1
+  if [[ $r -eq 0 ]]; then
+    (cd "$d" && npm install --no-audit --no-fund --loglevel=error && npm run typecheck && npm run build) || r=1
+  fi
+  if [[ $r -eq 0 ]]; then
+    [[ -f "$d/dist/client/index.html" ]] || { echo "::error::la plantilla compiló sin dist/client/index.html"; r=1; }
+    [[ ! -e "$d/dist/client/server" ]] || { echo "::error::el bundle de servidor quedó dentro de dist/client"; r=1; }
+  fi
+  rm -rf "$d"
+  return "$r"
+}
+
 PASOS=(manifiestos paneles lens manual shellcheck vibe)
 [[ $# -gt 0 ]] && PASOS=("$@")
 fallaron=()
 for p in "${PASOS[@]}"; do
-  declare -F "paso_$p" >/dev/null || { echo "paso desconocido: $p (hay: manifiestos paneles lens manual shellcheck vibe)" >&2; exit 2; }
+  p="${p//-/_}"
+  declare -F "paso_$p" >/dev/null || { echo "paso desconocido: $p (hay: manifiestos paneles lens manual shellcheck vibe vibe-origen plantilla)" >&2; exit 2; }
   echo "==> $p"
   "paso_$p" || fallaron+=("$p")
 done
