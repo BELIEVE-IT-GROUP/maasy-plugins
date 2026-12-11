@@ -89,6 +89,11 @@ Envuelve la zona privada con ese guard y muestra un estado de carga mientras
 Cada app es un tenant. El backend estampa a qué tenant pertenece cada usuario **del lado
 servidor** y el RLS lo aísla: un usuario solo ve los datos de su tenant.
 
+Eso separa apps, no usuarios. Dentro de tu app, una tabla nueva la leen y escriben todos,
+visitante sin login incluido, por la política `acceso_tenant`. Para datos de cada usuario,
+borra `acceso_tenant` en esa tabla y crea la política por usuario (ejemplo en `CLAUDE.md`,
+"Datos por usuario").
+
 - **Apps internas de Believe (confiables):** el registro por email pasa el tenant en
   metadata y un trigger lo mapea. Funciona out-of-the-box.
 - **Apps de terceros / usuarios no confiables:** la asignación server-side va por una

@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.10 (2026-12-10)
+
+- Describe `maasy-vibe` 0.1.6. Con dos publicaciones a la vez, desde el panel o desde el chat, el panel dice "Publicando…" hasta que terminan las dos y solo entonces revisa el checklist (capítulo 9).
+- Un helper de login escrito dentro de un texto entre comillas o un template literal ya no hace que el panel dé el login por hecho (capítulo 9).
+
 ## 1.4.9 (2026-12-10)
 
 - Describe `maasy-vibe` 0.1.5. Cuando le pides a Claude en el chat que revise o publique, el panel sigue las mismas reglas que con sus propios botones: muestra la revisión más reciente que se pidió, dice "Publicando…" mientras Claude publica, y una revisión que empezó antes de publicar ya no cuenta (capítulo 9).

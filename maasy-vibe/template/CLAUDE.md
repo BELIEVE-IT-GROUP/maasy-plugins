@@ -157,6 +157,11 @@ deployar como full-stack: crea el tenant, mina la anon key e inyecta
 - **Tablas:** las creas con SQL (schema de tu tenant). El servidor activa RLS por
   tenant en toda tabla nueva sola. Para el día a día, `supabase.from('tabla').select()`
   / `.insert()` etc.
+- **Datos por usuario** (perfil, pedidos, notas de cada cuenta): toda tabla nueva nace con
+  dos políticas. `tenant_isolation` es restrictiva (nadie sale de tu tenant) y `acceso_tenant`
+  la abre a toda la app, visitante sin login incluido. Si la tabla es por usuario, en el mismo
+  SQL borra `acceso_tenant` y crea la tuya; si no la borras, tu política no restringe nada:
+  `drop policy acceso_tenant on pedidos; create policy solo_mios on pedidos for all using (user_id = auth.uid()) with check (user_id = auth.uid());`
 - **Datos sin login:** funcionan directo con la anon key del tenant. Ideal para apps
   simples (formularios, listas, contenido).
 - **Login de usuarios (opcional):** usa `signUp` / `signIn` de `_backend/supabase.ts`.

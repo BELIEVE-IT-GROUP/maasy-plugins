@@ -39,6 +39,8 @@ export type Panel = {
    * respuesta de vibe_check se aplica solo si su número sigue siendo este.
    */
   solicitud: number
+  /** Publicaciones en curso, del panel o del chat: `ocupado` es 'publicar' mientras haya alguna. */
+  publicando: number
 }
 
 declare module 'claude-code' {

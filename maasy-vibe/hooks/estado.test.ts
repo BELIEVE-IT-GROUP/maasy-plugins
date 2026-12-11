@@ -51,6 +51,16 @@ test('un helper de login comentado o vacío no cuenta como login hecho', () => {
     expect(leerProyecto(pkg, null, '/tmp/app', supabaseTs)?.login).toBeNull()
 })
 
+test('un helper de login dentro de un string no cuenta como login hecho', () => {
+  const pkg = JSON.stringify({ name: 'app', dependencies: { '@supabase/supabase-js': '^2' } })
+  const helper = 'export async function signIn() { return supabase.auth.signInWithPassword({}) }'
+  for (const supabaseTs of [`const ejemplo = \`${helper}\`;\n`, `const ejemplo = '${helper}'\n`, `const ejemplo = "${helper}"\n`])
+    expect(leerProyecto(pkg, null, '/tmp/app', supabaseTs)?.login).toBeNull()
+  // Una URL en un string no corta el helper real que viene después.
+  const conUrl = "const PUENTE = 'https://auth.apps.believe-global.com/callback'\nexport async function signIn(e: string, p: string) {\n  return supabase.auth.signInWithPassword({ email: e, password: p })\n}\n"
+  expect(leerProyecto(pkg, null, '/tmp/app', conUrl)?.login).toBe('template')
+})
+
 test('H03: solo las tools de este plugin son nuestras', () => {
   expect(accionDeTool('mcp__plugin_maasy-vibe_vibe__vibe_publish')).toBe('publish')
   expect(accionDeTool('mcp__plugin_maasy-vibe_vibe__vibe_check')).toBe('check')

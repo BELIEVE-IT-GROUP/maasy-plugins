@@ -1,8 +1,8 @@
 {
-  "version": "0.1.5+ecc292f2",
+  "version": "0.1.6+d6eae758",
   "archivos": {
     ".claude-plugin/icon.png": "525b0246b74605d2f3c2c5f70c94393f741864cf0d37eb3c6840e6b6dd6d76fb",
-    ".claude-plugin/plugin.json": "d57863ea3aa32cc6cd9bd653f56de014949772c4878467164b5ea9637fdbf309",
+    ".claude-plugin/plugin.json": "d95d4f49ac47eecc0d47d51cfdf13a1a3652a9267e86e987992e76dc4345ff53",
     ".mcp.json": "6bc3ecde4b6691dc5ae8161b995cae838c173dc6fecc5c610e29c42bf0fc640a",
     "LICENSE": "86de1877c011429d20611235a8c4984608716c6587f90c798e2a88e2bb302510",
     "README.md": "621f3b2f09718fd4df753cdb5a01dd16e98ae765858237beaee50b0c1e9bc14e",
@@ -19,12 +19,12 @@
     "commands/start.md": "19057c3fe2c8ee77c7127c3236e84e3421a0daa1845295a729a67adf80bb0bbb",
     "commands/tienda.md": "ed487e0fbb99838befbd91e147b644d988b7b9e7b9fb53a16e5f56b54776d576",
     "commands/unpublish.md": "297fc31900e662af445100513dd9bae477d8835c4cdd378fbf733cf539ed5cb8",
-    "hooks/estado.ts": "3c5cb462207c36f5a77bcd9c81ec33c15690b74fc3bce70a148b8e2741670dfa",
+    "hooks/estado.ts": "7c48b1e772bf058ec5bf53a1c5b7802d7b383ad862c73d733f7a29aee6511934",
     "hooks/hooks.json": "9a2c3cb9e698948e300e7428ab87b634d370a30307c0c929db85d247b539ce3d",
     "hooks/make-colors.d.ts": "8c24d70588648581434441047ac2215d6115c01a20a3197bade8a6c4b722a146",
     "hooks/make-colors.js": "50eabbf7adeb80e32d5b890d7f5f4f4e6de1f56c3ffd5f8ffb6c563876b2de14",
-    "hooks/panel.tsx": "c8b5756d9c1b6f74d47e3e0971f35edc7fa93e788e0e8640ee57f001e7a775ad",
-    "server/index.js": "a2afb6a3da14dabbdadf9ae19092d47693e12c4d90d044a9318ae2b7e238965e",
+    "hooks/panel.tsx": "c4c3b1d1f5d81384d3f37a8d437ab0e6a573277d207e987377204f32d4573374",
+    "server/index.js": "60627d91a12fbe6a423672d99068a75e1b8fd080e16a0e55f1502b409026d440",
     "server/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
     "server/run.sh": "ca897d35a0e40a261cf6793402febd02f0d9d9abdc9186708d7bafbd5bea0481",
     "skills/ATRIBUCIONES.md": "1b78e293b12fc4d0559e81ea1a0a383975e6f7f5eb5d8130b25afce5ef56bb6c",
@@ -609,8 +609,8 @@
     "template/.env.example": "465bdf4a036c362ea66e169bff92cd0a09a3d4b5739c99ee5ddfd58331fb9493",
     "template/.gitattributes": "fdb55441c542221a5ab5369599baa4ccb2aba1f1745d93b84c8925ca4c3ceeb0",
     "template/.gitignore": "7884fbf146249ffa2fc9bf715bbe014c5449d3b8557add481c5a71112bc847c2",
-    "template/AUTH.md": "d3524d46341922a1aa3de27560099accdb15e127713dcc9269f313b2b626a10a",
-    "template/CLAUDE.md": "66a7f4bb62fd8163a609a71dfb6228aebf92c6fb21f8fbcb9aa74ebc0215df59",
+    "template/AUTH.md": "c88fa398da883cbbe0c02b23532f568e25c471d1d6039c1c570b185ec4a99bee",
+    "template/CLAUDE.md": "66cee8a1abf460e63f51b241cdc28c341079e1e04fe6850e47eae81e0749716a",
     "template/INTEGRATIONS.md": "1aed00c037f2ff8029e548cb5c14cad2ea0c75f901c92cc35dd4fd972592237b",
     "template/README.md": "aa61379e0be7db9a875babc79a84e63ae9ba2012a890ce1cb6dd182aabf71d4c",
     "template/_backend/novu.ts": "a79246df78c74bebd25cb7f185b8e9e48690d82d397b8838e4e5596b34a63558",
@@ -643,6 +643,6 @@
     "template/src/styles.css": "e4b2bb5657a33c9255f210f0bf99e2f487c27f91b5c37e925c0c71020c6c5bdf",
     "template/tsconfig.json": "e20a6be26abf9319529aef80d048bbc3cd36562bc6c3672f3af065e3f464dc0b",
     "template/vite.config.ts": "0e7885472c6b738a06ba06fe84353cc69bc5e03bd3f425c9d00719af96edc9a9",
-    "types/index.d.ts": "db54ebf9e876653fa21439bd092840279b2a3ba5f59665cbb3c61fe8e61ddf77"
+    "types/index.d.ts": "99c09459f8ca379521794e1c72ba1a1dc35294d644aaac2d7028e05e636c09d9"
   }
 }
