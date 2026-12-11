@@ -15,7 +15,7 @@ Maasy en Claude tiene sus propios planes, distintos a los de la web de Maasy de 
 
 Dos aclaraciones sobre Pro:
 
-- **El precio es por marca.** Si llevas tres marcas con plan Pro, son tres suscripciones.
+- **El precio es por marca.** Si llevas tres marcas con plan Pro, pagas USD 87 al mes en una sola suscripción: cada marca suma USD 29 a la misma factura.
 - **No hay créditos de IA.** Ningún plan del canal de Claude incluye ni vende créditos. Si un producto necesita una llave de un proveedor (por ejemplo, las llaves de IA para medir en AOS o tu cuenta de fal en Motion), la pones tú.
 
 Los colaboradores a quienes le des un asiento en una marca usan el plan del dueño de la marca. No necesitan su propia suscripción.
