@@ -49,6 +49,10 @@ La primera vez necesitas entrar con tu cuenta de Maasy: `/maasy-vibe:login publi
 
 Publicar de nuevo actualiza la misma app, no crea otra. El historial guarda cada versión y puedes volver a una anterior.
 
+**Apps con cuentas de usuario.** Si tu app tiene login o guarda datos (Claude los arma con los helpers de Supabase que trae la plantilla), al publicar Claude le crea su propio backend en la misma publicación y vuelve a compilar con esa configuración. No tienes que pedirlo ni configurar nada. Cada app tiene su base de datos, separada de la de tus otras apps.
+
+Las apps con cuentas son del plan Pro. En el plan gratis Claude no publica una app con login, porque saldría una página de entrada que no funciona: te explica que es Pro y te da el enlace para activarlo en Cuenta y plan. Con Pro activo, publica de nuevo.
+
 Cuando la publicación responde, Claude te pregunta si manda la app al canvas de tu marca en Maasy. Solo con tu sí la envía, con la dirección publicada y los textos de cada sección, y te da el enlace. Ahí la apruebas o la descartas tú, en la web de Maasy. Si publicas de nuevo, la tarjeta se actualiza mientras siga pendiente.
 
 ### 4. Revisar que esté lista
@@ -114,12 +118,12 @@ Claude te muestra cada herramienta que usa y pide permiso en las que publican. E
 
 El checklist vale solo para la publicación que revisó. Publicar de nuevo, empezar otra comprobación o cambiar de publicación lo borra, y el panel te pide comprobarlo otra vez con `/maasy-vibe:check`. El panel dice "Tu app está lista" solo cuando el checklist de la publicación actual salió completo.
 
-Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el login. Si tu código trae los helpers de login de la plantilla, lo da por hecho. Un helper comentado, con el cuerpo vacío o escrito dentro de un texto entre comillas no cuenta. Si solo encuentra una librería de autenticación instalada, no da la app por lista: te muestra "Comprueba el login" y, con un toque, Claude revisa que las personas puedan crear su cuenta, entrar y salir, y que las páginas privadas pidan sesión. Ninguna de las dos revisiones certifica la seguridad de tu app.
+Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el login. Si tu código trae los helpers de login de la plantilla, lo da por hecho: al publicar en Pro, la app sale con su backend. Un helper comentado, con el cuerpo vacío o escrito dentro de un texto entre comillas no cuenta. Si solo encuentra una librería de autenticación instalada, no da la app por lista: te muestra "Comprueba el login" y, con un toque, Claude revisa que las personas puedan crear su cuenta, entrar y salir, y que las páginas privadas pidan sesión. Ninguna de las dos revisiones certifica la seguridad de tu app.
 
 ## Límites
 
-- **Plan gratis de Maasy:** 1 app publicada, con el sello "Built with Maasy" abajo a la derecha.
-- **Plan Pro de Maasy:** 5 apps publicadas y sin sello.
+- **Plan gratis de Maasy:** 1 app publicada, con el sello "Built with Maasy" abajo a la derecha, y sin cuentas de usuario.
+- **Plan Pro de Maasy:** 5 apps publicadas, sin sello, y con cuentas de usuario: cada app con login sale con su propio backend.
 - El plan es el del dueño de la marca: un colaborador con asiento en una marca Pro también publica sin sello.
 - Si el cupo se llena, Claude muestra el mensaje y te dice cómo liberar uno (por ejemplo, despublicando otra app).
 - La app vive en el borde de Believe (`apps.believe-global.com`). Los dominios propios se conectan en la web de Maasy.
@@ -133,6 +137,8 @@ Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el l
 **Publiqué y no veo mis cambios.** Compila de nuevo (`npm run build`) y publica otra vez. `/maasy-vibe:publish` lo hace por ti.
 
 **La vista previa en el canvas de Maasy sale en blanco.** Si tu app limita en qué páginas se puede mostrar (`frame-ancestors` en `public/_headers.json`), esa lista tiene que incluir `https://vibe.maasy.ai` y `https://maasy.ai`, además de `'self'`. Pídele a Claude que lo agregue y publica de nuevo.
+
+**Mi app con login dice "supabaseUrl is required".** Se publicó sin backend, con una versión de `maasy-vibe` anterior a la 0.1.9. Actualiza el plugin y publica de nuevo con `/maasy-vibe:publish`: en el plan Pro le crea el backend y vuelve a compilar.
 
 **El comando dice que no hay sesión.** Escribe `/maasy-vibe:login`. Si es para publicar, `/maasy-vibe:login publicar`.
 
