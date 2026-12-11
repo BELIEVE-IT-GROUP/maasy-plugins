@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.16 (2026-12-11)
+
+- **Precio de lanzamiento con fecha.** Pro cuesta USD 29 al mes por marca hasta el 30 de enero de 2027. Después de esa fecha el precio puede cambiar (capítulo 8).
+- Los capítulos quedan revisados contra el repo del 2026-12-11.
+
 ## 1.4.15 (2026-12-11)
 
 - Quita del capítulo 3 la pantalla del alta de la cuenta: era un diseño anterior que mostraba una prueba de 14 días y planes que no existen.

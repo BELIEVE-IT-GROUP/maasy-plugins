@@ -2,14 +2,14 @@
 
 Maasy en Claude tiene sus propios planes, distintos a los de la web de Maasy de antes. La regla de fondo es que Believe no revende IA. La IA la pone tu cuenta de Claude. Lo que Maasy cobra es el servicio: la memoria de tu marca, el método, los servidores y la operación de las mediciones.
 
-> **Precio provisional.** Los números de este capítulo son los del lanzamiento y pueden cambiar. Después del lanzamiento se hará un modelado de precios completo.
+> **Precio de lanzamiento.** Pro cuesta USD 29 al mes por marca hasta el 30 de enero de 2027. Después de esa fecha el precio puede cambiar.
 
 ## Los planes
 
 | Plan | Qué incluye | Precio |
 |---|---|---|
 | `GRATIS` | Una marca, la entrevista completa, el ADN y su vista en la web de Maasy. No sirve el cerebro a los plugins de producto | USD 0, sin tarjeta, sin vencimiento |
-| `PRO` | El cerebro por MCP para todos tus plugins, el CRM, el canvas, y Vibe, Motion, Lens, Feed, Reply y AOS con tu marca | USD 29 al mes por marca |
+| `PRO` | El cerebro por MCP para todos tus plugins, el CRM, el canvas, y Vibe, Motion, Lens, Feed, Reply y AOS con tu marca | USD 29 al mes por marca, precio de lanzamiento hasta el 30 de enero de 2027 |
 | Agencia | Varias marcas, cerebro compartido entre marcas e informes por cliente | A definir |
 
 Dos aclaraciones sobre Pro:

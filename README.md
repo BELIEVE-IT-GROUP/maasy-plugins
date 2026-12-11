@@ -45,7 +45,7 @@ El manual completo, con cada plugin paso a paso: <https://files.believe-global.c
 
 ## Planes
 
-Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca (precio de lanzamiento). Se paga en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)), en **Cuenta y plan**, nunca en el chat.
+Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca, precio de lanzamiento hasta el 30 de enero de 2027. Se paga en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)), en **Cuenta y plan**, nunca en el chat.
 
 ## Para quien contribuye
 
