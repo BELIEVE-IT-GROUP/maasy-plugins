@@ -1,6 +1,6 @@
 ---
-description: Audita tu sitio / Audit your site
-argument-hint: "[tu web / your site]"
+description: Audita tu sitio
+argument-hint: "[tu web]"
 allowed-tools: mcp__plugin_maasy-aos_beaos__get_aos_recipe, mcp__plugin_maasy-aos_beaos__list_brands, mcp__plugin_maasy-aos_beaos__get_brand, mcp__plugin_maasy-aos_beaos__ensure_brand, mcp__plugin_maasy-aos_beaos__ensure_entity, mcp__plugin_maasy-aos_beaos__start_aos_audit, mcp__plugin_maasy-aos_beaos__get_aos_audit
 ---
 

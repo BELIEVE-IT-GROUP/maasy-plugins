@@ -1,5 +1,5 @@
 ---
-description: "Borra una marca de Maasy (pide confirmación) / Delete a Maasy brand (asks for confirmation)"
+description: "Borra una marca de Maasy (pide confirmación)"
 argument-hint: "[nombre de la marca]"
 allowed-tools: AskUserQuestion
 ---

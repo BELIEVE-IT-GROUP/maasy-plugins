@@ -1,6 +1,6 @@
 ---
-description: "Conecta tu cuenta publicitaria / Connect your ads account"
-argument-hint: "[tu cuenta / your account]"
+description: "Conecta tu cuenta publicitaria"
+argument-hint: "[tu cuenta]"
 allowed-tools: mcp__plugin_maasy-ads_ads__authenticate, mcp__plugin_maasy-ads_ads__marcas
 ---
 

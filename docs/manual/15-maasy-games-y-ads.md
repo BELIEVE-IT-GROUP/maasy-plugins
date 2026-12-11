@@ -68,7 +68,7 @@ La pestaña **Games** del panel de `maasy` muestra los juegos de tu marca. La ap
 
 `maasy-ads` conecta tu Claude con BeAds, el sistema que opera la pauta. Claude lee tus cuentas publicitarias, simula un plan contra el mandato que fijaste y propone los cambios como tarjetas. Nada toca la plataforma publicitaria hasta que tú apruebas la tarjeta en la web de Maasy.
 
-> Disponible en la tienda (versión 0.2.1).
+> Disponible en la tienda (versión 0.2.2).
 
 ### Para qué sirve
 

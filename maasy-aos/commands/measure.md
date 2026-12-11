@@ -1,6 +1,6 @@
 ---
-description: Mide el APS con tus llaves / Measure APS with your keys
-argument-hint: "[marca / brand]"
+description: Mide el APS con tus llaves
+argument-hint: "[marca]"
 allowed-tools: mcp__plugin_maasy-aos_beaos__get_aos_recipe, mcp__plugin_maasy-aos_beaos__list_brands, mcp__plugin_maasy-aos_beaos__get_brand, mcp__plugin_maasy-aos_beaos__ensure_prompt_library, mcp__plugin_maasy-aos_beaos__start_aps_run, mcp__plugin_maasy-aos_beaos__list_aps_runs, mcp__plugin_maasy-aos_beaos__get_aps_score_detail, AskUserQuestion
 ---
 

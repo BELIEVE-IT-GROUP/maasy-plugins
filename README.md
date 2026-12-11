@@ -6,7 +6,7 @@ Plugins de Maasy para Claude Desktop y Claude Code. Con ellos Claude conoce tu m
 
 | Requisito | Detalle |
 |---|---|
-| Claude | Cuenta Pro o superior, en la pestaña **Code** de la app de Claude o en Claude Code |
+| Claude | Una cuenta de Claude con plan Pro o superior, en la pestaña **Code** de la app de Claude o en Claude Code |
 | Computador | Cualquiera donde corra Claude. Motion y Lens son solo para Mac |
 | Internet | Para entrar a tu cuenta de Maasy y para publicar |
 
@@ -45,7 +45,11 @@ El manual completo, con cada plugin paso a paso: <https://files.believe-global.c
 
 ## Planes
 
-Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca (precio de lanzamiento). Se paga en [vibe.maasy.ai](https://vibe.maasy.ai), nunca en el chat.
+Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca (precio de lanzamiento). Se paga en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)), en **Cuenta y plan**, nunca en el chat.
+
+## Para quien contribuye
+
+Cómo están armados los plugins, sus pruebas y la puerta de calidad: [docs/dev](docs/dev/README.md).
 
 ## Licencia
 

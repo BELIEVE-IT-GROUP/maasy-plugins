@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.15 (2026-12-11)
+
+- Quita del capítulo 3 la pantalla del alta de la cuenta: era un diseño anterior que mostraba una prueba de 14 días y planes que no existen.
+- Describe `maasy` 0.4.7, `maasy-aos` 0.1.4 y `maasy-ads` 0.2.2, que solo cambian textos: las descripciones de sus comandos quedan en español (capítulos 3, 14 y 15).
+
 ## 1.4.14 (2026-12-11)
 
 - Describe `maasy-vibe` 0.1.10. En el plan Pro, Claude crea y cambia las tablas de una app con cuentas, y te pregunta antes de borrar algo. Las cuentas son de cada app: la misma persona tiene una cuenta por app, y el correo de confirmación llega en español, con el nombre de la app. `/maasy-vibe:unpublish` ya quita una app con cuentas, borrando sus datos y sus cuentas solo si eliges borrar (capítulo 9).

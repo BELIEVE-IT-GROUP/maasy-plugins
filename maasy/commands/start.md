@@ -1,5 +1,5 @@
 ---
-description: "Empieza con Maasy: crea tu cuenta gratis y tu marca con una entrevista guiada / Start with Maasy: free account and guided brand interview"
+description: "Empieza con Maasy: crea tu cuenta gratis y tu marca con una entrevista guiada"
 argument-hint: "[tu web o Instagram]"
 allowed-tools: AskUserQuestion, WebFetch, WebSearch, Read, Bash(ls:*), Bash(wc -c:*), Bash(file -b --mime-type:*)
 ---

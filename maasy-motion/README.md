@@ -1,46 +1,50 @@
-# Plugin maasy-motion
+# Maasy Motion
 
-Maasy Motion en Claude Code y Claude Desktop. Conecta el MCP local de la app Maasy Motion (BeCut en modo externo,
-`/Applications/Maasy Motion.app`) y trae `/maasy-motion:start`. Requiere el plugin `maasy`: usa su sesión de Maasy
-(`maasy_*`, del servidor de Maasy que exista: el del plugin o el conector de la cuenta, que Claude Code deja en lugar del del plugin cuando apuntan a la misma URL) y no abre otra.
+Videos con la marca de tu cerebro Maasy, hechos y renderizados en tu Mac. Claude escribe el video, lo revisa por su cuenta y tú lo ves, lo corriges con notas y lo renderizas en la app Maasy Motion.
+
+## Instalar
 
 ```
-/plugin install maasy-motion --marketplace BELIEVE-IT-GROUP/maasy-plugins
+/plugin marketplace add BELIEVE-IT-GROUP/maasy-plugins
+/plugin install maasy-motion@maasy
 ```
+
+Después escribe `/maasy-motion:start`. Si no tienes la app Maasy Motion, Claude te da el enlace del instalador de la última versión.
 
 ## Requisitos
 
-Mac con Apple Silicon (M1 o posterior) y macOS 13 o más. En un Mac con Intel o con un macOS anterior la app no abre y
-el sistema dice que no es compatible.
+- Un Mac con chip Apple (M1 o más nuevo) y macOS 13 o superior. En un Mac con Intel o con un macOS anterior la app no abre y el sistema dice que no es compatible.
+- El plugin `maasy` con tu sesión y una marca creada. Se instala solo como dependencia y Motion usa esa misma sesión.
+- El plan Pro de Maasy, porque el video toma la marca de tu cerebro.
 
-## Límites
+## Qué trae la app
 
-Maasy Motion trae su propio ffmpeg (LGPL, con VideoToolbox, libass y zimg) y whisper, y no necesita Homebrew: hace
-reels con subtítulos quemados y convierte HDR. La primera vez que transcribe baja el modelo de voz (574 MB) a su
-carpeta de datos. Los subtítulos usan las tipografías que trae la app; si la fuente de una marca no está entre ellas,
-se cambia por la más parecida. Importa videos desde un link con el `yt-dlp` y el `deno` que trae. Si el Mac no tiene
-Chrome, la primera vez que dibuja un video baja `chrome-headless-shell` (105 MB). La primera vez que renderiza un film
-final instala earshot, que califica el sonido (cerca de 1 GB, más sus modelos). Las voces locales de Piper no están
-disponibles en Mac: las voces van por ElevenLabs u OpenAI con tu llave.
+Maasy Motion trae su propio ffmpeg y whisper, y no necesita Homebrew: hace reels con subtítulos quemados y convierte HDR. Algunas cosas se bajan la primera vez que hacen falta:
+
+| Cuándo | Qué baja | Tamaño |
+|---|---|---|
+| La primera transcripción | El modelo de voz | 574 MB |
+| El primer video que dibuja, si el Mac no tiene Chrome | `chrome-headless-shell` | 105 MB |
+| El primer render final | earshot, que califica el sonido | cerca de 1 GB, más sus modelos |
+
+Los subtítulos usan las tipografías que trae la app; si la fuente de tu marca no está entre ellas, se cambia por la más parecida. Importa videos desde un link. Las voces van por ElevenLabs u OpenAI, con tu llave.
 
 ## Permisos
 
-`/maasy-motion:start` deja leer y editar `~/Movies/BeCut/films/**` sin preguntar durante el turno en que se invoca (así
-funciona `allowed-tools` en Claude Code). Para que tampoco pregunte en los mensajes siguientes, suma esto en
-`~/.claude/settings.json` (o con `/permissions`):
+`/maasy-motion:start` deja leer y editar `~/Movies/BeCut/films/**` sin preguntar durante el turno en que se invoca. Para que tampoco pregunte en los mensajes siguientes, suma esto en `~/.claude/settings.json` (o con `/permissions`):
 
 ```json
 { "permissions": { "allow": ["Read(~/Movies/BeCut/films/**)", "Edit(~/Movies/BeCut/films/**)"] } }
 ```
 
-`Edit` cubre también `Write`. Si cambiaste la carpeta de trabajo, usa la que devuelve `hub_new_film`.
+`Edit` cubre también `Write`. Si cambiaste la carpeta de trabajo, usa la que te indique Claude al crear el video.
 
-Este directorio es público: el método (`receta/`) vive en el servidor de Maasy y llega por partes, marcado por cuenta.
-Los tests de `crates/core/src/believe/centinelas.rs` fallan si una oración de la receta, un asset de las marcas de
-Believe o música sin licencia para terceros aparece acá o en lo que se empaqueta en la app. Diseño: `docs/diseno/MEC-22.md`.
+## Manual
+
+Capítulo 10: <https://files.believe-global.com/maasy/manual/index.html>
 
 ## Licencia
 
-MIT, ver [LICENSE](LICENSE). Cubre solo el código de este plugin. La app Maasy Motion y sus componentes de terceros conservan su propia licencia, ver `THIRD-PARTY-NOTICES`. La receta vive en el servidor de Maasy y no forma parte del repositorio.
+MIT, ver [LICENSE](LICENSE). Cubre solo el código de este plugin. La app Maasy Motion y sus componentes de terceros conservan su propia licencia, ver `THIRD-PARTY-NOTICES`. La receta vive en el servidor de Maasy y no forma parte del repositorio. Cómo está armado el plugin: [docs/dev](../docs/dev/README.md#maasy-motion).
 
 [Política de privacidad](https://maasy.ai/privacy)

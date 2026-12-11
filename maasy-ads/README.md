@@ -1,21 +1,38 @@
-# Plugin maasy-ads
+# Maasy Ads
 
-Maasy Ads en Claude Code y Claude Desktop. Claude lee la pauta, simula planes y propone tarjetas. Aplicar o publicar lo hace una persona en la web.
+Claude lee tu pauta, simula planes contra las reglas de gasto que fijaste y propone los cambios como tarjetas. Nada cambia en la plataforma publicitaria hasta que una persona aprueba la tarjeta en la web de Maasy. Claude nunca aplica ni publica.
 
-- MCP remoto de BeAds: `https://ads.believe-global.com/mcp`.
-- La sesión es OAuth de Maasy y la cuenta se identifica con el `sub` de Maasy, nunca con el correo. El plugin no guarda llaves ni tokens. Permisos que usa: `ads:read` y `ads:propose`.
-- Depende del plugin `maasy` (ADN de la marca y panel).
-- Comandos, una línea cada uno:
-  - `/maasy-ads:start`: revisa la pauta de la marca y pregunta qué hacer.
-  - `/maasy-ads:conectar`: mira si hay cuentas conectadas y manda a conectar si no hay.
-  - `/maasy-ads:metricas`: lee las métricas de la marca.
-  - `/maasy-ads:simular`: simula un plan de canal o de campaña completa.
-  - `/maasy-ads:proponer`: crea una tarjeta, solo con el sí explícito de la persona.
-  - `/maasy-ads:tarjetas`: lista las tarjetas pendientes de decisión.
-- Instalación: `/plugin install maasy-ads --marketplace BELIEVE-IT-GROUP/maasy-plugins`.
+## Instalar
 
-## Estado (2026-11-25)
+```
+/plugin marketplace add BELIEVE-IT-GROUP/maasy-plugins
+/plugin install maasy-ads@maasy
+```
 
-- El servidor en producción todavía autentica solo con llave de agente: el ingreso con OAuth de Maasy **llega próximamente**, así que hoy el plugin instalado no puede iniciar sesión.
-- La tool `ads_panel`, las tarjetas para cuentas propias y la aprobación en `https://vibe.maasy.ai/control/ads` están en camino.
-- Conexión de cuentas publicitarias por Zernio: **próximamente**.
+La primera vez que Claude llama a Maasy Ads te pide entrar con tu cuenta de Maasy. El plugin no guarda llaves ni tokens y pide solo dos permisos: leer (`ads:read`) y proponer (`ads:propose`). Aprobar queda en la web de Maasy.
+
+## Requisitos
+
+- El plugin `maasy` con una marca creada. Se instala solo como dependencia.
+- Una cuenta publicitaria conectada a tu marca y su mandato (tus reglas de gasto) firmado. Las dos cosas se hacen en la web de Maasy ([vibe.maasy.ai/control/ads](https://vibe.maasy.ai/control/ads)), no en Claude. Hoy se conectan Google Ads, TikTok Ads y LinkedIn Ads; Meta todavía no aparece entre las opciones.
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `/maasy-ads:start` | Revisa tu pauta, simula un plan y propone tarjetas |
+| `/maasy-ads:conectar` | Mira si tu marca tiene cuentas conectadas y, si no, te da el enlace para conectarla en la web de Maasy |
+| `/maasy-ads:metricas` | Lee las métricas de tu pauta |
+| `/maasy-ads:simular` | Simula un plan de un canal o de una campaña completa, sin escribir nada |
+| `/maasy-ads:proponer` | Crea una tarjeta para que la apruebes, solo con tu sí explícito |
+| `/maasy-ads:tarjetas` | Lista las tarjetas que esperan tu decisión |
+
+## Manual
+
+Capítulo 15: <https://files.believe-global.com/maasy/manual/index.html>
+
+## Licencia
+
+MIT, ver [LICENSE](LICENSE). Cómo está armado el plugin: [docs/dev](../docs/dev/README.md#maasy-ads).
+
+[Política de privacidad](https://maasy.ai/privacy)

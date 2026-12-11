@@ -1,6 +1,6 @@
 ---
-description: "Propón una tarjeta para que la aprueben / Propose a card for approval"
-argument-hint: "[marca y cambio / brand and change]"
+description: "Propón una tarjeta para que la aprueben"
+argument-hint: "[marca y cambio]"
 allowed-tools: mcp__plugin_maasy-ads_ads__proponer, mcp__plugin_maasy-ads_ads__proponer_conjunto, mcp__plugin_maasy-ads_ads__proponer_conjunto_fechas, mcp__plugin_maasy-ads_ads__proponer_campana_canal, mcp__plugin_maasy-ads_ads__proponer_campana_completa
 ---
 

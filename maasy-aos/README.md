@@ -1,30 +1,36 @@
-# Plugin maasy-aos
+# Maasy AOS
 
-BeAOS dentro de Claude, para cuentas de Maasy. Conecta el MCP remoto `https://beaos.believe-global.com/mcp` (login con tu
-cuenta de Maasy, MEC-34) y trae tres comandos: `/maasy-aos:audit`, `/maasy-aos:measure` y `/maasy-aos:publish`.
-
-Este directorio es público: la receta (cómo leer AOS y APS y qué recomendar) vive en el servidor
-(`apps/web/src/server/mcp/recipe/aos-recipe.ts`) y llega por `get_aos_recipe`, marcada por cuenta. El test
-`apps/web/src/server/mcp/__tests__/recipe-sentinel.test.ts` falla si una oración de la receta aparece aquí.
-No hay HTML ni estilos en el plugin; si más adelante lleva UI, solo con clases de maasy-ui.
-
-## Dependencia
-
-`plugin.json` declara `"dependencies": ["maasy"]` (el plugin núcleo de Maasy). El nombre se resuelve en el mismo marketplace que
-`maasy-aos`: si `maasy` no está listado ahí, la instalación termina con una advertencia y `maasy-aos` no carga.
-
-## Marketplace
-
-El marketplace es `maasy-plugins` (lo publica el orquestador). La entrada que hay que agregar a su `marketplace.json`:
-
-```json
-{ "name": "maasy-aos", "source": "<ruta o repo de plugin/maasy-aos>", "description": "BeAOS en Claude: audita y mide tu sitio." }
-```
+Mide qué tan bien pueden usar tu sitio los agentes de IA y qué tanto te recomiendan los modelos. Da dos números: el AOS, que audita si un agente puede leer tu sitio, entender qué vendes y actuar, y el APS, que mide si los modelos te recomiendan cuando alguien pregunta por tu categoría.
 
 ## Instalar
 
 ```
-/plugin install maasy-aos --marketplace BELIEVE-IT-GROUP/maasy-plugins
+/plugin marketplace add BELIEVE-IT-GROUP/maasy-plugins
+/plugin install maasy-aos@maasy
 ```
 
-Necesita el plugin `maasy` y un plan de pago de Maasy.
+La primera vez que Claude llama a Maasy AOS te pide entrar con tu cuenta de Maasy.
+
+## Requisitos
+
+- El plugin `maasy` con una marca creada. Se instala solo como dependencia.
+- El plan Pro de Maasy.
+- Para medir el APS, tus propias llaves de IA, cargadas en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)).
+
+## Comandos
+
+| Comando | Qué hace |
+|---|---|
+| `/maasy-aos:audit` | Audita tu sitio y ordena los arreglos por impacto |
+| `/maasy-aos:measure` | Mide el APS con tus llaves |
+| `/maasy-aos:publish` | Publica el perfil firmado de tu marca para que los agentes lo lean |
+
+## Manual
+
+Capítulo 14: <https://files.believe-global.com/maasy/manual/index.html>
+
+## Licencia
+
+MIT, ver [LICENSE](LICENSE). Cómo está armado el plugin: [docs/dev](../docs/dev/README.md#maasy-aos).
+
+[Política de privacidad](https://maasy.ai/privacy)
