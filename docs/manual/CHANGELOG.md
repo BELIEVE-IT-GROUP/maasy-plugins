@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.5.0 (2026-12-11)
+
+- **Plan Agencia.** Agencia 5 cuesta USD 99 al mes con hasta 5 marcas y Agencia 10, USD 199 al mes con hasta 10. Cada marca extra suma USD 19 al mes. Es lo mismo que Pro, sin créditos de IA, y son precios de lanzamiento hasta el 30 de enero de 2027. Dentro de las marcas incluidas, crear una marca no pide confirmar un cobro. Pasar de Pro a Agencia con la suscripción activa se pide por escrito a soporte@maasy.ai (capítulo 8).
+
 ## 1.4.17 (2026-12-11)
 
 - Describe `maasy-ads` 0.2.3, que solo cambia textos: sin cuentas publicitarias, `/maasy-ads:start` te manda a conectarlas en vibe.maasy.ai/control/ads en vez de decir que llega pronto, y las tarjetas se aprueban ahí, en **Tarjetas pendientes** (capítulo 15).
