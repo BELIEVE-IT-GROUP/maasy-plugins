@@ -102,9 +102,13 @@ export const modoLegible = (m: string | null): string => (m ? (MODOS[m] ?? m) : 
 // Un helper cuenta solo si está en código (no en un comentario) y su cuerpo llama a supabase.auth: un
 // `export async function signIn() {}` vacío o comentado no es login. Sigue siendo código detectado, no un login probado.
 const HELPERS_LOGIN = /export\s+(?:async\s+)?function\s+(?:signIn|signUp|signInWithGoogle)\s*\([^)]*\)[^{]*\{[^}]*\bauth\.\w+\(/
-// ponytail: quita comentarios con una regex, no con un parser; `//` tras `:` se respeta por las URLs ('https://…').
-// Un `/*` o `//` dentro de un string puede cortar código de más: eso solo hace que un login no se vea, nunca que sobre.
-const sinComentarios = (ts: string): string => ts.replace(/\/\*[\s\S]*?\*\/|(^|[^:\\])\/\/.*$/gm, '$1')
+// Comentarios y literales ('', "", `…`) en una sola pasada de izquierda a derecha: un `//` dentro de un string queda en el
+// string (las URLs) y el texto de un literal no cuenta como código. Los comentarios salen como espacio y los literales
+// como "".
+// ponytail: regex, no parser; un `${}` con backticks anidados o una regex con comillas puede cortar código de más: eso
+// solo hace que un login no se vea, nunca que sobre.
+const CODIGO_MUERTO = /\/\*[\s\S]*?\*\/|\/\/.*$|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\[\s\S]|[^`\\])*`/gm
+const soloCodigo = (ts: string): string => ts.replace(CODIGO_MUERTO, (m) => (m[0] === '/' ? ' ' : '""'))
 const LOGIN_DEPS = /^(@supabase\/ssr|@supabase\/auth-.+|better-auth|@clerk\/.+|next-auth|@auth\/.+)$/
 // Lo que se construye que pide cuentas de usuario (ids de la pregunta "que" de /maasy-vibe:start).
 const QUE_CON_LOGIN = new Set(['plataforma', 'dashboard'])
@@ -149,7 +153,7 @@ export function leerProyecto(packageJson: string | null, projectJson: string | n
     modo: texto(p.modo),
     que: texto(p.que),
     dominios: Array.isArray(p.domains) ? p.domains.length : 0,
-    login: HELPERS_LOGIN.test(sinComentarios(supabaseTs ?? '')) ? 'template' : deps.some((d) => LOGIN_DEPS.test(d)) ? 'sdk' : null
+    login: HELPERS_LOGIN.test(soloCodigo(supabaseTs ?? '')) ? 'template' : deps.some((d) => LOGIN_DEPS.test(d)) ? 'sdk' : null
   }
 }
 
