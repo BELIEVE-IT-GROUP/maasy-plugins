@@ -112,7 +112,7 @@ Claude te muestra cada herramienta que usa y pide permiso en las que publican. E
 
 El checklist vale solo para la publicación que revisó. Publicar de nuevo, empezar otra comprobación o cambiar de publicación lo borra, y el panel te pide comprobarlo otra vez con `/maasy-vibe:check`. El panel dice "Tu app está lista" solo cuando el checklist de la publicación actual salió completo.
 
-Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el login. Si tu código trae los helpers de login de la plantilla, lo da por hecho. Un helper comentado o con el cuerpo vacío no cuenta. Si solo encuentra una librería de autenticación instalada, no da la app por lista: te muestra "Comprueba el login" y, con un toque, Claude revisa que las personas puedan crear su cuenta, entrar y salir, y que las páginas privadas pidan sesión. Ninguna de las dos revisiones certifica la seguridad de tu app.
+Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el login. Si tu código trae los helpers de login de la plantilla, lo da por hecho. Un helper comentado, con el cuerpo vacío o escrito dentro de un texto entre comillas no cuenta. Si solo encuentra una librería de autenticación instalada, no da la app por lista: te muestra "Comprueba el login" y, con un toque, Claude revisa que las personas puedan crear su cuenta, entrar y salir, y que las páginas privadas pidan sesión. Ninguna de las dos revisiones certifica la seguridad de tu app.
 
 ## Límites
 

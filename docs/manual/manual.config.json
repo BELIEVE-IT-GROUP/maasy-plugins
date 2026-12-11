@@ -43,7 +43,7 @@
       "estado": "main"
     },
     "maasy-vibe": {
-      "version": "0.1.6+61ab8196",
+      "version": "0.1.6+d6eae758",
       "estado": "main"
     },
     "maasy-motion": {
@@ -175,7 +175,7 @@
       ]
     },
     "09-maasy-vibe.md": {
-      "sha": "65d083e468f3ff2ab8ff1e6c302c8838d88c6b52",
+      "sha": "d6671b718b18f4531f9b975e7b599ce8ed154183",
       "plugins": [
         "maasy-vibe"
       ],
