@@ -219,3 +219,14 @@ Apache-2.0 pide conservar el NOTICE del autor: por eso `impeccable` viaja con el
 La lista de qué viaja en el plugin y con qué archivo está en `plugin/skills-licencias.mjs`; el build del plugin
 falla si una carpeta de skills no aparece ahí o le falta su licencia. Un skill sin licencia publicada no entra al
 template: por eso se quitó `apple-design` (dickwu/apple-design-skill) el 2026-11-24.
+
+## unslop (agregado el 2026-12-10)
+
+| Skill | Origen | Licencia | Texto |
+|---|---|---|---|
+| `unslop` | [heydamir/unslop](https://github.com/heydamir/unslop), `skills/unslop`, commit `3e8d27c` | CC-BY-4.0 | `unslop/LICENSE` y `unslop/NOTICE.md` |
+
+Autor: Damir Sokolovsky ([@heydamir](https://x.com/heydamir)). CC BY 4.0 exige dar el crédito y decir qué se cambió:
+el crédito va al principio de `unslop/SKILL.md` y la lista de cambios en `unslop/NOTICE.md` (sin Playwright ni video
+de historia, el Explorador de Believable en lugar del script de captura, `design.md` como marca, tres de las cinco
+imágenes de referencia fuera). Esta licencia no es MIT ni Apache-2.0: la carpeta del skill lleva su propio texto.

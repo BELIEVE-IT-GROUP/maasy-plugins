@@ -1,8 +1,8 @@
 {
-  "version": "0.1.6+d6eae758",
+  "version": "0.1.7+6119a421",
   "archivos": {
     ".claude-plugin/icon.png": "525b0246b74605d2f3c2c5f70c94393f741864cf0d37eb3c6840e6b6dd6d76fb",
-    ".claude-plugin/plugin.json": "d95d4f49ac47eecc0d47d51cfdf13a1a3652a9267e86e987992e76dc4345ff53",
+    ".claude-plugin/plugin.json": "febcb8ea9978a9296c54b73e997fcc407b5d10b30efe95e804d74b37984dd74c",
     ".mcp.json": "6bc3ecde4b6691dc5ae8161b995cae838c173dc6fecc5c610e29c42bf0fc640a",
     "LICENSE": "86de1877c011429d20611235a8c4984608716c6587f90c798e2a88e2bb302510",
     "README.md": "621f3b2f09718fd4df753cdb5a01dd16e98ae765858237beaee50b0c1e9bc14e",
@@ -24,10 +24,10 @@
     "hooks/make-colors.d.ts": "8c24d70588648581434441047ac2215d6115c01a20a3197bade8a6c4b722a146",
     "hooks/make-colors.js": "50eabbf7adeb80e32d5b890d7f5f4f4e6de1f56c3ffd5f8ffb6c563876b2de14",
     "hooks/panel.tsx": "c4c3b1d1f5d81384d3f37a8d437ab0e6a573277d207e987377204f32d4573374",
-    "server/index.js": "60627d91a12fbe6a423672d99068a75e1b8fd080e16a0e55f1502b409026d440",
+    "server/index.js": "00db775631f470456b8015958f842d840015ffdefe2847d92853476ea114117c",
     "server/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
     "server/run.sh": "ca897d35a0e40a261cf6793402febd02f0d9d9abdc9186708d7bafbd5bea0481",
-    "skills/ATRIBUCIONES.md": "1b78e293b12fc4d0559e81ea1a0a383975e6f7f5eb5d8130b25afce5ef56bb6c",
+    "skills/ATRIBUCIONES.md": "603e501597d3469cac6d7eef90559e09cd968c3dea246ca3115726f8c176041c",
     "skills/LICENSE-athevon-genjutsu": "b37092034fa60870302c3ed67c29fb355ed87ee233c17d11076f0b3e8be970ac",
     "skills/LICENSE-blendi-dioramas": "b05b466c412416c1ca92ef68be6482f20734d52af333c3fb575c391bd1f9518a",
     "skills/LICENSE-emilkowalski-skills": "4ff5bdb7887ec1435c9cab0e8d1a7caee704d894d65c2a008ccc68b1cc2f260b",
