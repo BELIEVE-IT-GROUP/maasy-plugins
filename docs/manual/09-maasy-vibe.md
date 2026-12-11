@@ -37,6 +37,8 @@ Claude crea el proyecto con la plantilla de Maasy Vibe (TanStack Start, con cada
 
 Pide cambios con tus palabras: "agrega testimonios", "la sección de precios con tres planes". El trabajo se guarda con `git commit`; el proyecto trae un primer commit.
 
+Si una pantalla quedó con cara de hecha por IA (degradados morados, brillos, emojis de etiqueta, espaciado disparejo), pide "límpiala" o "unslop": Claude la revisa con la skill `unslop` y la corrige sin quitar funciones, contenido ni el orden de las secciones.
+
 ### 3. Publicar
 
 `/maasy-vibe:publish` compila el sitio y lo sube. Claude te da la dirección (`<id>.apps.believe-global.com`) y verifica que responde.

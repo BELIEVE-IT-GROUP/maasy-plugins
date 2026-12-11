@@ -43,7 +43,7 @@
       "estado": "main"
     },
     "maasy-vibe": {
-      "version": "0.1.7+6119a421",
+      "version": "0.1.8+53baecce",
       "estado": "main"
     },
     "maasy-motion": {
@@ -175,7 +175,7 @@
       ]
     },
     "09-maasy-vibe.md": {
-      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
+      "sha": "834439c2de5ac932acb90d9ea7df615ec81778ca",
       "plugins": [
         "maasy-vibe"
       ],
@@ -257,7 +257,7 @@
       ]
     },
     "17-si-algo-falla.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "834439c2de5ac932acb90d9ea7df615ec81778ca",
       "plugins": [
         "maasy",
         "maasy-vibe",
