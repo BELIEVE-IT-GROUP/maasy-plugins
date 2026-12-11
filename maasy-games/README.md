@@ -23,7 +23,7 @@ La primera vez que Claude llama a Maasy Games te pide entrar con tu cuenta de Ma
 | `/maasy-games:cambio` | Cambiar un juego que ya existe |
 | `/maasy-games:probar` | Probarlo y empaquetarlo en el servidor |
 | `/maasy-games:publicar` | Guardar la versión, sacar el link de prueba y mandarla a aprobar |
-| `/maasy-games:proponer` | Proponer la pauta del juego en Maasy Ads |
+| `/maasy-games:proponer` | Proponer la pauta del juego. Usa Maasy Ads, que todavía no está a la venta |
 | `/maasy-games:estado` | Ver cómo va |
 
 Lo que se publica necesita la aprobación de la persona dueña de la marca, en la sección Games de la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)).

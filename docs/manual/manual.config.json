@@ -81,7 +81,7 @@
   },
   "sources": {
     "01-que-es-maasy-en-claude.md": {
-      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -95,7 +95,7 @@
       ]
     },
     "02-instalacion-y-requisitos.md": {
-      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -110,7 +110,7 @@
       ]
     },
     "03-maasy-tu-cuenta-y-tu-marca.md": {
-      "sha": "b1ed6dc7180d1149a10bb63033c2c99fa7ab3c0a",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy"
       ],
@@ -124,7 +124,7 @@
       ]
     },
     "04-lo-que-maasy-sabe-de-tu-marca.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy"
       ],
@@ -134,7 +134,7 @@
       ]
     },
     "05-el-cerebro-de-tu-marca.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy"
       ],
@@ -144,7 +144,7 @@
       ]
     },
     "06-que-puedes-crear-con-tu-marca.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -157,7 +157,7 @@
       ]
     },
     "07-la-web-de-maasy.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy"
       ],
@@ -166,7 +166,7 @@
       ]
     },
     "08-planes-y-cobro.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy"
       ],
@@ -175,7 +175,7 @@
       ]
     },
     "09-maasy-vibe.md": {
-      "sha": "29f65732e1785e586127e47ccbb7511ac2fb26b7",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-vibe"
       ],
@@ -188,7 +188,7 @@
       ]
     },
     "10-maasy-motion.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-motion"
       ],
@@ -197,7 +197,7 @@
       ]
     },
     "11-maasy-lens.md": {
-      "sha": "b1ed6dc7180d1149a10bb63033c2c99fa7ab3c0a",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-lens"
       ],
@@ -206,7 +206,7 @@
       ]
     },
     "12-maasy-feed.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-feed"
       ],
@@ -215,7 +215,7 @@
       ]
     },
     "13-maasy-reply.md": {
-      "sha": "9891699f40000c1439f8a741fc8f17eb0cd5b43e",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-reply"
       ],
@@ -224,7 +224,7 @@
       ]
     },
     "14-maasy-aos.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy-aos"
       ],
@@ -241,10 +241,10 @@
         "maasy-games",
         "maasy-ads"
       ],
-      "sha": "b1ed6dc7180d1149a10bb63033c2c99fa7ab3c0a"
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c"
     },
     "16-privacidad-y-seguridad.md": {
-      "sha": "b1ed6dc7180d1149a10bb63033c2c99fa7ab3c0a",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy",
         "maasy-motion",
@@ -257,7 +257,7 @@
       ]
     },
     "17-si-algo-falla.md": {
-      "sha": "834439c2de5ac932acb90d9ea7df615ec81778ca",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -272,7 +272,7 @@
       ]
     },
     "18-glosario.md": {
-      "sha": "9891699f40000c1439f8a741fc8f17eb0cd5b43e",
+      "sha": "451779f989fcb647481792a77dd79db84ce8719c",
       "plugins": [],
       "paths": []
     }

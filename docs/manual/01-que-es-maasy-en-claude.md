@@ -41,7 +41,7 @@ Los plugins que hay hoy y su estado:
 | `maasy-reply` | Campañas de comentario a mensaje directo, en borrador | Disponible |
 | `maasy-aos` | Qué tan bien te leen y te recomiendan las IA | Disponible |
 | `maasy-games` | Juegos de marca que se juegan en el celular | Disponible |
-| `maasy-ads` | Revisar tu pauta, simular un plan y proponer tarjetas que apruebas tú | Disponible |
+| `maasy-ads` | Revisar tu pauta, simular un plan y proponer tarjetas que apruebas tú | `PRÓXIMAMENTE` |
 
 ## Qué hace Claude y qué haces tú
 
@@ -91,7 +91,7 @@ Maasy funciona en el chat de Claude y en la pestaña Code de la app de Claude (o
 | | Pestaña Code | Chat |
 |---|---|---|
 | Pedir piezas y dejarlas en tu canvas | Sí | Sí |
-| El panel con pestañas (Maasy, Feed, Ads, Games...) | Sí | No |
+| El panel con pestañas (Maasy, Feed, Reply, Games...) | Sí | No |
 | La carpeta de tu marca con su bitácora (`~/Maasy/<marca>/`) | Sí | No |
 | Motion, Lens y Vibe, que trabajan en tu computador | Sí | No |
 

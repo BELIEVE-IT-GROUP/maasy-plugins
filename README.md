@@ -37,7 +37,8 @@ Todos dependen del núcleo `maasy` y usan su sesión y su marca.
 | `maasy-reply` | Campañas de comentario a mensaje directo en Instagram, sin IA al correr | `/plugin install maasy-reply@maasy` |
 | `maasy-aos` | Si los agentes de IA pueden usar tu sitio y si los modelos te recomiendan | `/plugin install maasy-aos@maasy` |
 | `maasy-games` | Juegos de marca que se juegan en el celular | `/plugin install maasy-games@maasy` |
-| `maasy-ads` | Leer tu pauta, simular planes y proponer tarjetas que apruebas tú | `/plugin install maasy-ads@maasy` |
+
+**Próximamente:** `maasy-ads`, para revisar tu pauta, simular planes y proponer cambios que apruebas tú. Todavía no está a la venta.
 
 ## Manual
 
@@ -45,7 +46,7 @@ El manual completo, con cada plugin paso a paso: <https://files.believe-global.c
 
 ## Planes
 
-Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca (precio de lanzamiento). Se paga en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)), en **Cuenta y plan**, nunca en el chat.
+Gratis para una marca con su entrevista y su ADN; Pro, para que los plugins trabajen con tu marca, cuesta USD 29 al mes por marca, precio de lanzamiento hasta el 30 de enero de 2027. Se paga en la web de Maasy ([vibe.maasy.ai](https://vibe.maasy.ai)), en **Cuenta y plan**, nunca en el chat.
 
 ## Para quien contribuye
 

@@ -48,9 +48,8 @@ Cada uno se instala igual, con una línea, y se activa abriendo una conversació
 | Responder a tus clientes en redes | `/plugin install maasy-reply@maasy` |
 | Medir cómo te ven las IA | `/plugin install maasy-aos@maasy` |
 | Hacer un juego de marca | `/plugin install maasy-games@maasy` |
-| Revisar tu pauta y proponer cambios | `/plugin install maasy-ads@maasy` |
 
-> **Estado hoy:** en la tienda están `maasy`, `maasy-vibe`, `maasy-motion`, `maasy-lens`, `maasy-feed`, `maasy-reply`, `maasy-aos`, `maasy-games` y `maasy-ads`: son 9 plugins (capítulo 15).
+> **Estado hoy:** en la tienda están `maasy`, `maasy-vibe`, `maasy-motion`, `maasy-lens`, `maasy-feed`, `maasy-reply`, `maasy-aos` y `maasy-games`: son 8 plugins. Maasy Ads llega `PRÓXIMAMENTE` (capítulo 15).
 
 ## Qué ves después de instalar
 
@@ -60,7 +59,7 @@ El panel no hace nada hasta que usas Maasy por primera vez. Si no lo ves, escrib
 
 ## Iniciar sesión en cada plugin
 
-Tu cuenta de Maasy es una sola. Cada plugin con servidor propio te pide autorizarla la primera vez que Claude lo usa: el núcleo `maasy`, Feed, Reply, AOS, Games y Ads. Con todos instalados son seis autorizaciones, siempre con el mismo login de Maasy. Si la ventana no se abre, escribe `/mcp`, elige el servidor de ese plugin y pulsa **Authenticate**.
+Tu cuenta de Maasy es una sola. Cada plugin con servidor propio te pide autorizarla la primera vez que Claude lo usa: el núcleo `maasy`, Feed, Reply, AOS y Games. Con todos instalados son cinco autorizaciones, siempre con el mismo login de Maasy. Si la ventana no se abre, escribe `/mcp`, elige el servidor de ese plugin y pulsa **Authenticate**.
 
 Vibe, Motion y Lens corren en tu computador y no suman autorizaciones en `/mcp`. Para publicar, Vibe te pide entrar con `/maasy-vibe:login` (capítulo 9).
 

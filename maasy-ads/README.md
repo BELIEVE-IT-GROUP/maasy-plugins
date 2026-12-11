@@ -2,21 +2,13 @@
 
 Claude lee tu pauta, simula planes contra las reglas de gasto que fijaste y propone los cambios como tarjetas. Nada cambia en la plataforma publicitaria hasta que una persona aprueba la tarjeta en la web de Maasy. Claude nunca aplica ni publica.
 
-## Instalar
+## Estado
 
-```
-/plugin marketplace add BELIEVE-IT-GROUP/maasy-plugins
-/plugin install maasy-ads@maasy
-```
+**Próximamente.** Maasy Ads todavía no está a la venta ni en la tienda de plugins. Cuando llegue, aquí estarán los pasos para instalarlo.
 
-La primera vez que Claude llama a Maasy Ads te pide entrar con tu cuenta de Maasy. El plugin no guarda llaves ni tokens y pide solo dos permisos: leer (`ads:read`) y proponer (`ads:propose`). Aprobar queda en la web de Maasy.
+Va a necesitar el plugin `maasy` con una marca creada y una cuenta publicitaria conectada a tu marca, con sus reglas de gasto firmadas en la web de Maasy. El plugin no guarda llaves ni tokens: pide leer y proponer, y aprobar queda en la web de Maasy.
 
-## Requisitos
-
-- El plugin `maasy` con una marca creada. Se instala solo como dependencia.
-- Una cuenta publicitaria conectada a tu marca y su mandato (tus reglas de gasto) firmado. Las dos cosas se hacen en la web de Maasy ([vibe.maasy.ai/control/ads](https://vibe.maasy.ai/control/ads)), no en Claude. Hoy se conectan Google Ads, TikTok Ads y LinkedIn Ads; Meta todavía no aparece entre las opciones.
-
-## Comandos
+## Comandos que traerá
 
 | Comando | Qué hace |
 |---|---|

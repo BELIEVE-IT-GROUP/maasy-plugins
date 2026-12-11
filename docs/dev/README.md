@@ -38,6 +38,8 @@ Conecta el servidor MCP remoto de Maasy AOS (`https://beaos.believe-global.com/m
 
 ## maasy-ads
 
+Vive en el repo pero no está en `.claude-plugin/marketplace.json`: todavía no se vende. `scripts/ci/check.sh` lo lista en `FUERA_DE_TIENDA` y lo sigue validando. Para ponerlo a la venta, se agrega al marketplace y se quita de esa lista.
+
 Conecta el servidor MCP remoto de Maasy Ads (`https://ads.believe-global.com/mcp`). La sesión es OAuth de Maasy y la cuenta se identifica con el `sub` de Maasy, nunca con el correo. Scopes: `ads:read` y `ads:propose`. Aprobar es un permiso que solo tiene la web de Maasy.
 
 ## maasy-feed y maasy-reply
