@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.14 (2026-12-11)
+
+- Describe `maasy-vibe` 0.1.10. En el plan Pro, Claude crea y cambia las tablas de una app con cuentas, y te pregunta antes de borrar algo. Las cuentas son de cada app: la misma persona tiene una cuenta por app, y el correo de confirmación llega en español, con el nombre de la app. `/maasy-vibe:unpublish` ya quita una app con cuentas, borrando sus datos y sus cuentas solo si eliges borrar (capítulo 9).
+
 ## 1.4.13 (2026-12-11)
 
 - Describe `maasy-vibe` 0.1.9: una app con login o datos guardados ya se publica con su propio backend, en la misma publicación y sin configurar nada. Las apps con cuentas son del plan Pro; en el plan gratis Claude no publica una página de entrada que no funciona y da el enlace para activar Pro. Corrige el capítulo 9, que daba el login por hecho al publicar (capítulo 9).

@@ -51,6 +51,8 @@ Publicar de nuevo actualiza la misma app, no crea otra. El historial guarda cada
 
 **Apps con cuentas de usuario.** Si tu app tiene login o guarda datos (Claude los arma con los helpers de Supabase que trae la plantilla), al publicar Claude le crea su propio backend en la misma publicación y vuelve a compilar con esa configuración. No tienes que pedirlo ni configurar nada. Cada app tiene su base de datos, separada de la de tus otras apps.
 
+Las cuentas también son de cada app. Si la misma persona se registra en dos de tus apps, tiene dos cuentas, cada una con su clave, y la de una no sirve para entrar en la otra. El correo de confirmación le llega en español, con el nombre de la app, y el enlace la devuelve a esa app.
+
 Las apps con cuentas son del plan Pro. En el plan gratis Claude no publica una app con login, porque saldría una página de entrada que no funciona: te explica que es Pro y te da el enlace para activarlo en Cuenta y plan. Con Pro activo, publica de nuevo.
 
 Cuando la publicación responde, Claude te pregunta si manda la app al canvas de tu marca en Maasy. Solo con tu sí la envía, con la dirección publicada y los textos de cada sección, y te da el enlace. Ahí la apruebas o la descartas tú, en la web de Maasy. Si publicas de nuevo, la tarjeta se actualiza mientras siga pendiente.
@@ -97,9 +99,23 @@ Los dominios propios, los secretos de tu app, las herramientas MCP que expone y 
 
 Claude nunca te pide, te muestra ni escribe contraseñas: el acceso llega a tu correo. Borrar la tienda solo pasa si tú lo pides, después de una tarjeta que te muestra lo que se pierde.
 
+### Tablas y datos de tu app (Pro)
+
+Si tu app tiene cuentas o guarda datos, puedes pedirle a Claude que cree o cambie sus tablas: "agrega una tabla de pedidos", "que cada usuario vea solo sus notas". Claude lo hace con `vibe_sql`, en la base de esa app y en ninguna otra. Si algo falla a mitad, no queda nada a medias.
+
+Toda tabla nueva nace protegida, pero abierta para cualquier usuario de la app. Para datos por usuario, Claude cambia esas reglas (las políticas RLS) por unas que digan quién ve qué.
+
+Borrar es otra cosa. Si lo que pides borra una tabla, vacía datos o quita una regla de acceso, Claude te muestra exactamente qué va a correr y te pregunta antes. Lo borrado no se recupera.
+
+Esto es del plan Pro. En el plan gratis, Claude te deja el enlace para activarlo.
+
 ### Despublicar
 
-`/maasy-vibe:unpublish` pide tu confirmación y borra el sitio publicado. El código no se toca. Libera el cupo de tu plan, y si publicas de nuevo la app sale en una dirección distinta. Una app con backend o con dominio propio todavía no se despublica así: el mensaje te dice qué quitar primero.
+`/maasy-vibe:unpublish` pide tu confirmación y borra el sitio publicado. El código no se toca. Libera el cupo de tu plan, y si publicas de nuevo la app sale en una dirección distinta.
+
+Si la app tiene cuentas o datos, se borra todo: el sitio, la base de datos, las cuentas de sus usuarios, sus archivos y funciones. Claude te lo pregunta antes con esas palabras, y solo sigue si eliges borrar. No se puede deshacer. Tu código queda intacto en tu carpeta: si publicas otra vez, la app sale en una dirección nueva y con una base vacía.
+
+Si la app tiene un dominio propio conectado, primero hay que desconectarlo.
 
 ## El Incubator
 
@@ -123,7 +139,7 @@ Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el l
 ## Límites
 
 - **Plan gratis de Maasy:** 1 app publicada, con el sello "Built with Maasy" abajo a la derecha, y sin cuentas de usuario.
-- **Plan Pro de Maasy:** 5 apps publicadas, sin sello, y con cuentas de usuario: cada app con login sale con su propio backend.
+- **Plan Pro de Maasy:** 5 apps publicadas, sin sello, y con cuentas de usuario: cada app con login sale con su propio backend y sus propias cuentas.
 - El plan es el del dueño de la marca: un colaborador con asiento en una marca Pro también publica sin sello.
 - Si el cupo se llena, Claude muestra el mensaje y te dice cómo liberar uno (por ejemplo, despublicando otra app).
 - La app vive en el borde de Believe (`apps.believe-global.com`). Los dominios propios se conectan en la web de Maasy.
@@ -137,6 +153,8 @@ Si tu app lleva cuentas (una plataforma o un panel), el panel también mira el l
 **Publiqué y no veo mis cambios.** Compila de nuevo (`npm run build`) y publica otra vez. `/maasy-vibe:publish` lo hace por ti.
 
 **La vista previa en el canvas de Maasy sale en blanco.** Si tu app limita en qué páginas se puede mostrar (`frame-ancestors` en `public/_headers.json`), esa lista tiene que incluir `https://vibe.maasy.ai` y `https://maasy.ai`, además de `'self'`. Pídele a Claude que lo agregue y publica de nuevo.
+
+**Alguien dice que su clave no sirve en otra de mis apps.** Es lo esperado: cada app tiene sus propias cuentas. Esa persona se registra también en la otra app, con el mismo correo si quiere.
 
 **Mi app con login dice "supabaseUrl is required".** Se publicó sin backend, con una versión de `maasy-vibe` anterior a la 0.1.9. Actualiza el plugin y publica de nuevo con `/maasy-vibe:publish`: en el plan Pro le crea el backend y vuelve a compilar.
 
