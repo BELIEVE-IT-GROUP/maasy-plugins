@@ -1,5 +1,5 @@
 ---
-description: "Abre una marca: su carpeta, lo que ya hay en tu Canvas y qué mover ahora / Open a brand: its folder, your Canvas and what to do next"
+description: "Abre una marca: su carpeta, lo que ya hay en tu Canvas y qué mover ahora"
 argument-hint: "[marca]"
 allowed-tools: AskUserQuestion, Read, Write, Edit, Bash(pwd), Bash(ls:*), Bash(mkdir -p:*), Bash(git init:*)
 ---

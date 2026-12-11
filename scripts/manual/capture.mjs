@@ -28,7 +28,6 @@ const BASE = 'https://files.believe-global.com/maasy/mockups/'
 // frame: n-ésimo marco de Claude Desktop (.cd) de la página. clip: recorte fijo desde el borde superior de la página.
 export const SCENES = [
   { name: 'instalar-plugin', url: 'plugin-maasy/01-instalar.html', frame: 0 },
-  { name: 'alta', url: 'plugin-maasy/02-alta.html', frame: 0 },
   { name: 'entrevista-tarjetas', url: 'plugin-maasy/03-entrevista.html', frame: 0 },
   { name: 'subir-archivos', url: 'plugin-maasy/04-assets.html', frame: 0 },
   { name: 'marca-creada', url: 'plugin-maasy/05-marca.html', frame: 0 },

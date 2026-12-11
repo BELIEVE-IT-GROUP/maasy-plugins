@@ -17,7 +17,7 @@
     {
       "name": "maasy-aos",
       "source": "./maasy-aos",
-      "description": "Audita si los agentes de IA pueden operar tu sitio y mide si los modelos te recomiendan. Requiere el plugin maasy y un plan de pago.",
+      "description": "Audita si los agentes de IA pueden operar tu sitio y mide si los modelos te recomiendan. Requiere el plugin maasy y el plan Pro.",
       "category": "marketing"
     },
     {
@@ -41,7 +41,7 @@
     {
       "name": "maasy-feed",
       "source": "./maasy-feed",
-      "description": "Maasy Feed: planea y escribe el Instagram orgánico de tus marcas de Maasy desde Claude. BeFeed guarda las semanas y las piezas; aprobar y publicar los haces tú en el panel.",
+      "description": "Maasy Feed: planea y escribe el Instagram orgánico de tus marcas de Maasy desde Claude. Maasy Feed guarda las semanas y las piezas; aprobar y publicar los haces tú en la web de Maasy.",
       "category": "marketing"
     },
     {
@@ -54,9 +54,9 @@
       "name": "maasy-games",
       "source": "./maasy-games",
       "description": "Maasy Games en Claude: juegos de marca jugables en el celular, probados y empaquetados por Maasy.",
-        "category": "marketing"
-      },
-      {
+      "category": "marketing"
+    },
+    {
       "name": "maasy-ads",
       "source": "./maasy-ads",
       "description": "Maasy Ads en Claude: lee tu pauta, simula planes y propone tarjetas que apruebas tú.",

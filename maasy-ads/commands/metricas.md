@@ -1,6 +1,6 @@
 ---
-description: "Mira las métricas de tu pauta / See your ads metrics"
-argument-hint: "[marca o periodo / brand or period]"
+description: "Mira las métricas de tu pauta"
+argument-hint: "[marca o periodo]"
 allowed-tools: mcp__plugin_maasy-ads_ads__metricas
 ---
 

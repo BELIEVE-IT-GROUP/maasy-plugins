@@ -1,6 +1,6 @@
 ---
-description: Publica el perfil firmado / Publish the signed profile
-argument-hint: "[marca / brand]"
+description: Publica el perfil firmado
+argument-hint: "[marca]"
 allowed-tools: mcp__plugin_maasy-aos_beaos__get_aos_recipe, mcp__plugin_maasy-aos_beaos__list_brands, mcp__plugin_maasy-aos_beaos__get_brand, mcp__plugin_maasy-aos_beaos__list_claims, mcp__plugin_maasy-aos_beaos__generate_agent_assets, mcp__plugin_maasy-aos_beaos__publish_agent_assets, AskUserQuestion
 ---
 

@@ -35,8 +35,6 @@ La primera vez, Claude abre una ventana del navegador para que entres con Google
 
 Si la ventana no se abre, o la sesión no continúa, haz esto a mano: escribe `/mcp`, elige el servidor de Maasy que aparezca (**maasy**, el conector de tu cuenta o el nombre que le ponga la app), elige **Authenticate** y después vuelve a escribir `/maasy:start`.
 
-![Diseño aprobado: el alta de la cuenta dentro de Claude, con el panel a la derecha. En lo publicado el plan gratis no vence y no hay prueba de 14 días.](img/capturas/alta.png)
-
 Con tu cuenta gratis tienes una marca. Si ya la usaste, Claude te lo dice antes de empezar y te enlaza a los planes.
 
 ### 2. La entrevista en tarjetas

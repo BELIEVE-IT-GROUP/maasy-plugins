@@ -1,6 +1,6 @@
 ---
-description: "Simula un plan sin escribir nada / Simulate a plan without writing anything"
-argument-hint: "[marca, objetivo y presupuesto / brand, goal and budget]"
+description: "Simula un plan sin escribir nada"
+argument-hint: "[marca, objetivo y presupuesto]"
 allowed-tools: mcp__plugin_maasy-ads_ads__mandato, mcp__plugin_maasy-ads_ads__simular_plan_canal, mcp__plugin_maasy-ads_ads__simular_plan
 ---
 

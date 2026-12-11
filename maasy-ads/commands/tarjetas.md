@@ -1,6 +1,6 @@
 ---
-description: "Revisa tus tarjetas pendientes / Review your pending cards"
-argument-hint: "[marca / brand]"
+description: "Revisa tus tarjetas pendientes"
+argument-hint: "[marca]"
 allowed-tools: mcp__plugin_maasy-ads_ads__decisiones
 ---
 
