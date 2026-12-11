@@ -58,6 +58,12 @@ El plugin `maasy` agrega un panel al lado de la conversación y una franja peque
 
 El panel no hace nada hasta que usas Maasy por primera vez. Si no lo ves, escribe `/maasy-panel`.
 
+## Iniciar sesión en cada plugin
+
+Tu cuenta de Maasy es una sola. Cada plugin con servidor propio te pide autorizarla la primera vez que Claude lo usa: el núcleo `maasy`, Feed, Reply, AOS, Games y Ads. Con todos instalados son seis autorizaciones, siempre con el mismo login de Maasy. Si la ventana no se abre, escribe `/mcp`, elige el servidor de ese plugin y pulsa **Authenticate**.
+
+Vibe, Motion y Lens corren en tu computador y no suman autorizaciones en `/mcp`. Para publicar, Vibe te pide entrar con `/maasy-vibe:login` (capítulo 9).
+
 ## Si además tienes el conector de Maasy en tu cuenta
 
 Algunas personas tienen Maasy conectado en **claude.ai** (la sección de conectores de su cuenta) además del plugin. Los dos llevan al mismo servidor y a la misma cuenta, así que Claude Code usa uno solo: se queda con el de tu cuenta y descarta el del plugin. En `/mcp` puede aparecer como **Maasy MCP** o con el nombre que le ponga la app de escritorio (a veces un identificador). Lo reconoces porque sus herramientas se llaman `maasy_*`. No es un error y no hay que hacer nada: no pierdes funciones ni tu marca.
@@ -65,7 +71,7 @@ Algunas personas tienen Maasy conectado en **claude.ai** (la sección de conecto
 Qué ves en ese caso:
 
 - **Los comandos funcionan igual.** `/maasy:start`, `/maasy:marca` y `/maasy:borrar` llaman a las herramientas de Maasy vengan del plugin o del conector.
-- **La sesión se inicia una sola vez.** En `/mcp` ves un solo servidor de Maasy. Si es el de tu cuenta, ahí eliges **Authenticate**.
+- **El núcleo se autoriza una sola vez.** En `/mcp` ves un solo servidor de Maasy para el núcleo. Si es el de tu cuenta, ahí eliges **Authenticate**. Los plugins con servidor propio siguen pidiendo su autorización aparte, como se explica arriba.
 - **Claude pide permiso la primera vez.** Cuando las herramientas vienen del conector, Claude Code no las deja pasar sin que las apruebes. Es normal: aprueba la tarjeta y el comando sigue. Con el servidor del plugin no hace falta, porque ya viene aprobado.
 - **El panel se enciende igual.** Reconoce el conector de Maasy de tu cuenta, y el que la app de escritorio nombra con un identificador cuando es el mismo servidor del plugin: las pestañas Crear y Cuenta, la franja de la entrevista y las pestañas de los otros plugins se actualizan con lo que devuelven. Las herramientas `maasy_*` que vengan de otro plugin o de otro conector no cambian tu marca ni las pestañas.
 

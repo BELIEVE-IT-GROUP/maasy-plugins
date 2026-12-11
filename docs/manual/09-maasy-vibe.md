@@ -27,7 +27,7 @@ Escribe `/maasy-vibe:start`, con o sin una idea: `/maasy-vibe:start una landing 
 
 ![Diseño aprobado: las tarjetas de /maasy-vibe:start y el panel con el estado del proyecto.](img/capturas/vibe-elegir.png)
 
-Si ya estás dentro de una carpeta con tu proyecto, Claude lo detecta. Si la carpeta tiene archivos que la plantilla pisaría, Claude no borra ni mueve nada: te muestra la lista y te pregunta qué hacer.
+Si ya estás dentro de una carpeta con tu proyecto, Claude lo detecta. Si la carpeta tiene archivos que la plantilla pisaría, Claude no borra ni mueve nada: te muestra la lista y te pregunta qué hacer. Si crear el proyecto falla a mitad de camino (no hay un puerto libre, se corta la instalación), Claude borra lo que alcanzó a copiar, deja tus archivos donde estaban y puedes volver a intentarlo.
 
 ### 2. Crear y ver
 

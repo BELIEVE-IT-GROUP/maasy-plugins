@@ -6,7 +6,7 @@ La idea es sencilla. Tu marca y su memoria viven en Maasy. Claude es la interfaz
 
 ## Cómo está armado
 
-Hay un plugin núcleo, `maasy`, y un plugin por cada producto. Todos dependen del núcleo: usan su sesión, su marca y su panel. No hay que iniciar sesión otra vez en cada uno.
+Hay un plugin núcleo, `maasy`, y un plugin por cada producto. Todos dependen del núcleo: usan su marca y su panel. La cuenta de Maasy es una sola, pero cada plugin con servidor propio pide autorizarla una vez (capítulo 2).
 
 ```figura
 <figure class="vx-fig" data-alt="Un plugin núcleo, maasy, en el centro. Arriba, un plugin por producto: Vibe, Motion, Lens, Feed, Reply y AOS. Abajo, el cerebro de tu marca en Maasy.">

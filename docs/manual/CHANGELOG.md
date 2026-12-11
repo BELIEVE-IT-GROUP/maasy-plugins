@@ -8,6 +8,11 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.11 (2026-12-10)
+
+- Corrige el inicio de sesión: la cuenta de Maasy es una sola, pero cada plugin con servidor propio pide autorizarla una vez. Con los 9 plugins son seis autorizaciones (`maasy`, Feed, Reply, AOS, Games y Ads), siempre con el mismo login (capítulos 1 y 2).
+- Describe `maasy-vibe` 0.1.7. Si crear el proyecto falla a mitad de camino, Claude borra lo que alcanzó a copiar, deja tus archivos y puedes reintentar. Cuando tu computador no deja abrir puertos, el mensaje lo dice en vez de culpar a puertos ocupados (capítulos 9 y 17).
+
 ## 1.4.10 (2026-12-10)
 
 - Describe `maasy-vibe` 0.1.6. Con dos publicaciones a la vez, desde el panel o desde el chat, el panel dice "Publicando…" hasta que terminan las dos y solo entonces revisa el checklist (capítulo 9).

@@ -43,7 +43,7 @@
       "estado": "main"
     },
     "maasy-vibe": {
-      "version": "0.1.6+d6eae758",
+      "version": "0.1.7+6119a421",
       "estado": "main"
     },
     "maasy-motion": {
@@ -81,7 +81,7 @@
   },
   "sources": {
     "01-que-es-maasy-en-claude.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -95,7 +95,7 @@
       ]
     },
     "02-instalacion-y-requisitos.md": {
-      "sha": "c01a3c09557c24c210863cb365922906b572385b",
+      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
       "plugins": [
         "maasy",
         "maasy-vibe",
@@ -175,7 +175,7 @@
       ]
     },
     "09-maasy-vibe.md": {
-      "sha": "d6671b718b18f4531f9b975e7b599ce8ed154183",
+      "sha": "125d5d2b9c2f714da65d8ce03871f3b6b8433c56",
       "plugins": [
         "maasy-vibe"
       ],
