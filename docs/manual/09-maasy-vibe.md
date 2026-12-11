@@ -108,7 +108,7 @@ Si la herramienta dice que el Incubator todavía no está disponible para tu cue
 
 ## Qué ves en pantalla
 
-Claude te muestra cada herramienta que usa y pide permiso en las que publican. El panel tiene la pestaña **Vibe** con el proyecto, el siguiente paso, el historial de versiones y un checklist de producción. La franja sobre el cuadro de texto dice en qué modo estás y, mientras trabaja, "Publicando…" o "Comprobando el checklist…". Esto vale también cuando le pides a Claude en el chat que revise o publique: el panel muestra siempre la revisión más reciente que se pidió, y una revisión que empezó antes de publicar ya no cuenta.
+Claude te muestra cada herramienta que usa y pide permiso en las que publican. El panel tiene la pestaña **Vibe** con el proyecto, el siguiente paso, el historial de versiones y un checklist de producción. La franja sobre el cuadro de texto dice en qué modo estás y, mientras trabaja, "Publicando…" o "Comprobando el checklist…". Esto vale también cuando le pides a Claude en el chat que revise o publique: el panel muestra siempre la revisión más reciente que se pidió, y una revisión que empezó antes de publicar ya no cuenta. Si hay dos publicaciones a la vez, sigue diciendo "Publicando…" hasta que terminan las dos.
 
 El checklist vale solo para la publicación que revisó. Publicar de nuevo, empezar otra comprobación o cambiar de publicación lo borra, y el panel te pide comprobarlo otra vez con `/maasy-vibe:check`. El panel dice "Tu app está lista" solo cuando el checklist de la publicación actual salió completo.
 
