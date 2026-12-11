@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.12 (2026-12-10)
+
+- Describe `maasy-vibe` 0.1.8, que reemplaza a la 0.1.7 publicada: esa salió sin la skill `unslop`. La 0.1.8 trae las dos cosas, la creación de proyecto que no deja la carpeta a medias y `unslop`, que limpia una pantalla con cara de hecha por IA sin cambiar lo que hace (capítulos 9 y 17).
+
 ## 1.4.11 (2026-12-10)
 
 - Corrige el inicio de sesión: la cuenta de Maasy es una sola, pero cada plugin con servidor propio pide autorizarla una vez. Con los 9 plugins son seis autorizaciones (`maasy`, Feed, Reply, AOS, Games y Ads), siempre con el mismo login (capítulos 1 y 2).
