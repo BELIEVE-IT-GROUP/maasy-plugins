@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.4.17 (2026-12-11)
+
+- Describe `maasy-ads` 0.2.3, que solo cambia textos: sin cuentas publicitarias, `/maasy-ads:start` te manda a conectarlas en vibe.maasy.ai/control/ads en vez de decir que llega pronto, y las tarjetas se aprueban ahí, en **Tarjetas pendientes** (capítulo 15).
+
 ## 1.4.16 (2026-12-11)
 
 - **Precio de lanzamiento con fecha.** Pro cuesta USD 29 al mes por marca hasta el 30 de enero de 2027. Después de esa fecha el precio puede cambiar (capítulo 8).
