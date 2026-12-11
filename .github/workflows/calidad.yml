@@ -16,13 +16,14 @@ concurrency:
   group: calidad-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # Fijada: plugin validate y plugin test cambian con Claude Code. Subirla a mano después de probarla.
+  CLAUDE_CODE_VERSION: 2.1.339
+
 jobs:
   plugins:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      # Fijada: plugin validate y plugin test cambian con Claude Code. Subirla a mano después de probarla.
-      CLAUDE_CODE_VERSION: 2.1.339
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,10 +63,11 @@ jobs:
   # Reconstruye maasy-vibe en el commit de believable que declara su sello (<base>+<commit>) y compara el bundle y cada
   # archivo de build.json. believable es privado: se clona con BELIEVABLE_DEPLOY_KEY, una deploy key SSH de solo
   # lectura. En push a main, a mano y en PR del propio repo, sin la llave el job falla; solo un PR desde un fork (que no
-  # recibe secretos) lo salta con un aviso.
+  # recibe secretos) lo salta con un aviso. En ese mismo clon corre las pruebas del origen del plugin y después compila la
+  # plantilla que copia /maasy-vibe:new.
   vibe-fuente:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       LLAVE: ${{ secrets.BELIEVABLE_DEPLOY_KEY }}
       EVENTO: ${{ github.event_name }}
@@ -102,7 +104,24 @@ jobs:
         if: steps.acceso.outputs.si
         with:
           node-version: 20
-      # vibe-bundle.mjs instala las dependencias exactas del package-lock del commit en su propia copia temporal.
-      - name: Reconstruir maasy-vibe y comparar con build.json
+      - name: Claude Code
         if: steps.acceso.outputs.si
+        run: |
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+      # Cada paso corre aunque falle el anterior, para ver todo lo roto en una pasada. vibe-bundle.mjs instala las
+      # dependencias exactas del package-lock del commit en su propia copia temporal.
+      - name: Reconstruir maasy-vibe y comparar con build.json
+        if: ${{ !cancelled() && steps.acceso.outputs.si }}
         run: BELIEVABLE_DIR=believable node scripts/ci/vibe-bundle.mjs
+      # Para las pruebas, las dependencias del commit en el clon mismo. Sin postinstall: ninguna prueba del plugin lo usa.
+      - name: Dependencias de believable
+        if: ${{ !cancelled() && steps.acceso.outputs.si }}
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: believable
+      - name: Pruebas del origen de maasy-vibe (vitest tests/plugin-* y claude plugin test)
+        if: ${{ !cancelled() && steps.acceso.outputs.si }}
+        run: BELIEVABLE_DIR=believable scripts/ci/check.sh vibe-origen
+      - name: Plantilla de maasy-vibe (npm install, typecheck y build)
+        if: ${{ !cancelled() && steps.acceso.outputs.si }}
+        run: scripts/ci/check.sh plantilla
