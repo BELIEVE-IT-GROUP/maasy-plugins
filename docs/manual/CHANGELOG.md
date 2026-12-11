@@ -8,6 +8,10 @@ Cómo se numera:
 - **Segundo número**: un capítulo nuevo o una capacidad nueva documentada (por ejemplo, un plugin que llega a la tienda).
 - **Tercer número**: correcciones, precisiones y pantallas rehechas.
 
+## 1.5.1 (2026-12-11)
+
+- **Pro con varias marcas es una sola suscripción.** El capítulo 8 decía que tres marcas Pro eran tres suscripciones. Son una sola, con USD 29 al mes por cada marca en la misma factura (tres marcas, USD 87 al mes).
+
 ## 1.5.0 (2026-12-11)
 
 - **Plan Agencia.** Agencia 5 cuesta USD 99 al mes con hasta 5 marcas y Agencia 10, USD 199 al mes con hasta 10. Cada marca extra suma USD 19 al mes. Es lo mismo que Pro, sin créditos de IA, y son precios de lanzamiento hasta el 30 de enero de 2027. Dentro de las marcas incluidas, crear una marca no pide confirmar un cobro. Pasar de Pro a Agencia con la suscripción activa se pide por escrito a soporte@maasy.ai (capítulo 8).
